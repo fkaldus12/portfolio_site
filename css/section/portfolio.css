@@ -1,0 +1,1187 @@
+/* ========================================
+   PORTFOLIO
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background-color: #f4f0e5;
+
+    font-family: "WantedSansVariable", sans-serif;
+    color: #333;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+.portfolio_page [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   PORTFOLIO PAGE
+======================================== */
+
+.portfolio_page {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background-color: rgba(0, 0, 0, 0.12);
+
+    z-index: 900;
+}
+
+/* ========================================
+   INNER
+======================================== */
+
+.portfolio_inner {
+    position: absolute;
+
+    width: 1920px;
+    height: 910px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* ========================================
+   FINDER
+======================================== */
+
+.portfolio_finder {
+    /* 전체 창 크기 */
+    --finder-width: 993.27px;
+    --finder-height: 615.15px;
+
+    /* 사이드바 크기 */
+    --sidebar-width: 250px;
+
+    /* 상단 툴바 높이 */
+    --toolbar-height: 60px;
+
+    /* 중앙 폴더 크기 */
+    --folder-width: 124px;
+
+    position: absolute;
+
+    width: var(--finder-width);
+    height: var(--finder-height);
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: grid;
+
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+
+    grid-template-rows:
+        var(--toolbar-height)
+        minmax(0, 1fr)
+        31px
+        33px;
+
+    background-color: #fff;
+
+    /* 배경과 선 분리 */
+    border: none;
+    border-radius: 22px;
+
+    /* 내부 색상 바깥으로 삐져나오는 현상 방지 */
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+/* ========================================
+   HAND DRAWN FRAME
+======================================== */
+
+.portfolio_frame {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 10;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 외곽선 */
+.portfolio_frame .frame_outer {
+    fill: none;
+
+    stroke: #333;
+    stroke-width: 2.3px;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 내부 구분선 */
+.portfolio_frame .frame_line {
+    fill: none;
+
+    stroke: #333;
+    stroke-width: 2.2px;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.portfolio_sidebar {
+    position: relative;
+
+    grid-column: 1;
+    grid-row: 1 / -1;
+
+    min-width: 0;
+
+    padding: 23px 22px;
+
+    background-color: #e5e5e5;
+
+    z-index: 1;
+}
+
+/* ========================================
+   WINDOW CONTROLS
+======================================== */
+
+.portfolio_window_controls {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    height: 15px;
+
+    margin-bottom: 25px;
+}
+
+.portfolio_window_controls > * {
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+}
+
+.portfolio_window_close {
+    position: relative;
+
+    padding: 0;
+
+    border: none;
+
+    background-color: #ec6663;
+
+    cursor: pointer;
+}
+
+.portfolio_window_close::after {
+    content: "×";
+
+    position: absolute;
+    inset: 0;
+
+    font-size: 12px;
+    line-height: 14px;
+    text-align: center;
+
+    color: #8e2525;
+}
+
+.portfolio_window_yellow {
+    background-color: #ffca65;
+}
+
+.portfolio_window_green {
+    background-color: #35bd53;
+}
+
+/* ========================================
+   SIDEBAR GROUP
+======================================== */
+
+.portfolio_sidebar_group {
+    margin-bottom: 24px;
+}
+
+.portfolio_sidebar_title {
+    margin: 0 0 10px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    color: #999;
+}
+
+/* ========================================
+   CATEGORY
+======================================== */
+
+.portfolio_category {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    height: 31px;
+
+    padding: 0 3px;
+
+    gap: 7px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: transparent;
+
+    font-size: 16px;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+/* 카테고리 이미지 공간
+   모든 아이콘 22 x 21px */
+
+.portfolio_category_icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 21px;
+
+    min-width: 22px;
+    flex: 0 0 22px;
+}
+
+.portfolio_category_icon img {
+    display: block;
+
+    width: 22px;
+    height: 21px;
+
+    object-fit: contain;
+}
+
+/* 선택된 카테고리 */
+.portfolio_category.is_active {
+    background-color: #d4d4d4;
+}
+
+.portfolio_category.is_active::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 1px;
+
+    border: 1.3px solid #999;
+    border-radius: 10px 8px 9px 11px;
+
+    pointer-events: none;
+}
+
+/* Hover */
+.portfolio_category:not(.portfolio_unavailable):hover {
+    background-color: rgba(0, 0, 0, 0.045);
+}
+
+/* ========================================
+   ICLOUD UNAVAILABLE
+======================================== */
+
+.portfolio_unavailable {
+    cursor: default;
+}
+
+/* ========================================
+   ICLOUD CLICK INTERACTION
+======================================== */
+
+.portfolio_spark {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 1px;
+    height: 1px;
+
+    z-index: 30;
+
+    pointer-events: none;
+}
+
+.portfolio_spark i {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    display: block;
+
+    width: var(--ray-length);
+    height: 1.5px;
+
+    background-color: #333;
+
+    border-radius: 2px;
+
+    transform-origin: left center;
+
+    transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(0);
+
+    opacity: 0;
+
+    animation: portfolio_spark_line 550ms ease-out forwards;
+}
+
+@keyframes portfolio_spark_line {
+    0% {
+        opacity: 0;
+
+        transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(0);
+    }
+
+    35% {
+        opacity: 1;
+
+        transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(0.4);
+    }
+}
+
+/* ========================================
+   TOP TOOLBAR
+======================================== */
+
+.portfolio_toolbar {
+    position: relative;
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+
+    padding: 0 25px;
+
+    background-color: #f8f8f8;
+
+    z-index: 2;
+}
+
+/* 왼쪽 영역 */
+.portfolio_toolbar_left {
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    min-width: 0;
+}
+
+/* 오른쪽 영역 */
+.portfolio_toolbar_right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 17px;
+
+    flex-shrink: 0;
+}
+
+/* ========================================
+   TOOLBAR BUTTON
+======================================== */
+
+.portfolio_toolbar_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    height: 28px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.portfolio_toolbar_button:hover {
+    opacity: 0.7;
+}
+
+/* ========================================
+   TOOLBAR IMAGE COMMON
+======================================== */
+
+.toolbar_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.toolbar_icon img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* ========================================
+   TOP ICON INDIVIDUAL SIZE
+
+   각각의 이미지 크기는 여기서 수정
+======================================== */
+
+/* 1. 뒤로 */
+.icon_back {
+    width: 18px;
+    height: 22px;
+}
+
+/* 2. 앞으로 */
+.icon_next {
+    width: 18px;
+    height: 22px;
+}
+
+/* 3. 격자 */
+.icon_grid {
+    width: 22px;
+    height: 22px;
+}
+
+/* 4. 정렬 화살표 */
+.icon_sort {
+    width: 10px;
+    height: 20px;
+
+    margin-left: -12px;
+}
+
+/* 5. 보기 아이콘 */
+.icon_view {
+    width: 22px;
+    height: 22px;
+}
+
+/* 6. 보기 드롭다운 */
+.icon_view_arrow {
+    width: 9px;
+    height: 18px;
+
+    margin-left: 2px;
+}
+
+/* 보기 버튼 간격 */
+.portfolio_view_button {
+    display: flex;
+    align-items: center;
+
+    gap: 2px;
+}
+
+/* 7. 공유 */
+.icon_share {
+    width: 21px;
+    height: 22px;
+}
+
+/* 8. 태그 */
+.icon_tag {
+    width: 21px;
+    height: 22px;
+}
+
+/* 9. 더보기 */
+.icon_more {
+    width: 22px;
+    height: 22px;
+}
+
+/* 10. 더보기 드롭다운 */
+.icon_more_arrow {
+    width: 9px;
+    height: 18px;
+
+    margin-left: -12px;
+}
+
+/* 11. 검색 */
+.icon_search {
+    width: 22px;
+    height: 22px;
+}
+
+/* ========================================
+   CURRENT TITLE
+======================================== */
+
+.portfolio_current_title {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 650;
+
+    white-space: nowrap;
+}
+
+/* ========================================
+   SEARCH AREA
+======================================== */
+
+.portfolio_search_area {
+    position: absolute;
+
+    top: var(--toolbar-height);
+    right: 0;
+
+    width: calc(100% - var(--sidebar-width));
+
+    padding: 12px 24px;
+
+    background-color: #fff;
+
+    z-index: 5;
+}
+
+.portfolio_search_input {
+    display: block;
+
+    width: 100%;
+    height: 35px;
+
+    padding: 0 12px;
+
+    border: 1px solid #aaa;
+    border-radius: 7px;
+
+    background-color: #f8f8f8;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.portfolio_search_input:focus {
+    border-color: #777;
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.portfolio_content {
+    grid-column: 2;
+    grid-row: 2;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 64px 22px 30px;
+
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    background-color: #fff;
+
+    z-index: 1;
+}
+
+/* ========================================
+   ITEMS GRID
+======================================== */
+
+.portfolio_items {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    column-gap: 12px;
+    row-gap: 35px;
+
+    align-content: start;
+}
+
+/* ========================================
+   ITEM
+======================================== */
+
+.portfolio_item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 20px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+/* 폴더 이미지 */
+.portfolio_item_image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--folder-width);
+    height: 98px;
+
+    flex: 0 0 98px;
+
+    transition: transform 250ms ease;
+}
+
+.portfolio_item_image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* 이미지 없을 때 폴더 */
+.portfolio_folder_fallback {
+    position: relative;
+
+    display: block;
+
+    width: 108px;
+    height: 80px;
+}
+
+.portfolio_folder_fallback::before {
+    content: "";
+
+    position: absolute;
+
+    left: 5px;
+    top: 1px;
+
+    width: 43px;
+    height: 19px;
+
+    background-color: #5c8aca;
+
+    border: 2px solid #222;
+    border-bottom: none;
+
+    border-radius: 10px 9px 0 0;
+}
+
+.portfolio_folder_fallback::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 14px;
+
+    width: 108px;
+    height: 65px;
+
+    background-color: #5c8aca;
+
+    border: 2.5px solid #222;
+
+    border-radius: 5px 13px 9px 8px;
+}
+
+/* 폴더 이름 */
+.portfolio_item_name {
+    display: block;
+
+    max-width: 100%;
+
+    padding: 3px 6px;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    text-align: center;
+    word-break: keep-all;
+
+    border-radius: 5px;
+
+    transition: background-color 200ms ease;
+}
+
+.portfolio_item:hover .portfolio_item_image {
+    transform: translateY(-4px) rotate(-1deg);
+}
+
+.portfolio_item:hover .portfolio_item_name {
+    background-color: #eae1c9;
+}
+
+/* 작업물 썸네일 대체 */
+.portfolio_file_fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 85px;
+
+    border: 1.5px solid #555;
+    border-radius: 5px 9px 5px 5px;
+
+    background-color: #f4f0e5;
+
+    font-size: 27px;
+    color: #777;
+}
+
+/* ========================================
+   LIST VIEW
+======================================== */
+
+.portfolio_items.is_list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.portfolio_items.is_list .portfolio_item {
+    flex-direction: row;
+    justify-content: flex-start;
+
+    gap: 18px;
+
+    padding: 7px 10px;
+
+    border-radius: 6px;
+}
+
+.portfolio_items.is_list .portfolio_item:hover {
+    background-color: #f0ede5;
+}
+
+.portfolio_items.is_list .portfolio_item_image {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+}
+
+.portfolio_items.is_list .portfolio_item_name {
+    font-size: 15px;
+    text-align: left;
+}
+
+.portfolio_empty {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    font-size: 15px;
+    color: #999;
+}
+
+/* ========================================
+   BOTTOM PATH
+======================================== */
+
+.portfolio_path {
+    position: relative;
+
+    grid-column: 2;
+    grid-row: 3;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+
+    padding: 0 23px;
+
+    background-color: #fff;
+
+    z-index: 2;
+}
+
+.portfolio_path button {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    font-size: 12px;
+
+    cursor: pointer;
+}
+
+/* 경로 아이콘 16 x 15 */
+.portfolio_path img {
+    display: block;
+
+    width: 16px;
+    height: 15px;
+
+    object-fit: contain;
+}
+
+.portfolio_path_arrow {
+    color: #999;
+    font-size: 13px;
+}
+
+/* ========================================
+   STATUS
+======================================== */
+
+.portfolio_status {
+    position: relative;
+
+    grid-column: 2;
+    grid-row: 4;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f8f8f8;
+
+    z-index: 2;
+}
+
+.portfolio_item_count {
+    font-size: 12px;
+    color: #999;
+}
+
+/* ========================================
+   SIZE RANGE
+======================================== */
+
+.portfolio_size_range {
+    position: absolute;
+
+    right: 27px;
+
+    width: 84px;
+    height: 4px;
+
+    appearance: none;
+
+    background-color: #333;
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.portfolio_size_range::-webkit-slider-thumb {
+    appearance: none;
+
+    width: 14px;
+    height: 14px;
+
+    background-color: #fff;
+
+    border: 1.5px solid #333;
+    border-radius: 50%;
+}
+
+.portfolio_size_range::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+
+    background-color: #fff;
+
+    border: 1.5px solid #333;
+    border-radius: 50%;
+}
+
+/* ========================================
+   DETAIL OVERLAY
+======================================== */
+
+.portfolio_detail_overlay {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.08);
+
+    z-index: 30;
+}
+
+/* ========================================
+   DETAIL WINDOW
+======================================== */
+
+.portfolio_detail_window {
+    position: relative;
+
+    width: 1185px;
+    height: 657px;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #fff;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    animation: portfolio_detail_appear 350ms ease both;
+}
+
+@keyframes portfolio_detail_appear {
+    from {
+        opacity: 0;
+        transform: scale(0.97) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* ========================================
+   DETAIL HEADER
+======================================== */
+
+.portfolio_detail_header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    height: 67px;
+
+    padding: 0 28px;
+
+    background-color: #f1f1ef;
+
+    border-bottom: 2px solid #333;
+}
+
+.portfolio_detail_header h2 {
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.portfolio_detail_back,
+.portfolio_detail_close {
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.portfolio_detail_back {
+    font-size: 15px;
+}
+
+.portfolio_detail_close {
+    font-size: 28px;
+}
+
+/* ========================================
+   DETAIL CONTENT
+======================================== */
+
+.portfolio_detail_content {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr;
+
+    gap: 35px;
+
+    flex: 1;
+    min-height: 0;
+
+    padding: 40px;
+
+    overflow: auto;
+}
+
+/* 상세 이미지 */
+.portfolio_detail_visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 400px;
+
+    background-color: #f3f0e9;
+}
+
+.portfolio_detail_image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-height: 480px;
+
+    object-fit: contain;
+}
+
+.portfolio_detail_placeholder {
+    font-size: 15px;
+    color: #999;
+}
+
+/* 상세 설명 */
+.portfolio_detail_info {
+    padding-top: 20px;
+}
+
+.portfolio_detail_category {
+    font-size: 14px;
+    color: #5c8aca;
+}
+
+.portfolio_detail_name {
+    margin: 10px 0 22px;
+
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: 650;
+}
+
+.portfolio_detail_description {
+    margin-bottom: 30px;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    white-space: pre-line;
+    word-break: keep-all;
+}
+
+.portfolio_detail_meta {
+    font-size: 14px;
+}
+
+.portfolio_detail_meta > div {
+    display: grid;
+
+    grid-template-columns: 85px 1fr;
+
+    margin-bottom: 12px;
+}
+
+.portfolio_detail_meta dt {
+    font-weight: 600;
+}
+
+.portfolio_detail_meta dd {
+    margin: 0;
+    color: #777;
+}
+
+.portfolio_detail_link {
+    display: inline-block;
+
+    margin-top: 24px;
+    padding: 12px 20px;
+
+    background-color: #eae1c9;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    color: #333;
+
+    text-decoration: none;
+}
+
+/* ========================================
+   FOCUS
+======================================== */
+
+.portfolio_page button:focus-visible,
+.portfolio_page input:focus-visible {
+    outline: 2px solid #5c8aca;
+    outline-offset: 3px;
+}

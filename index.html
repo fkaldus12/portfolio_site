@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>메인페이지</title>
+
+        <!-- ========================================
+        CSS
+        모든 스타일은 style.css에서 관리
+    ======================================== -->
+
+        <link rel="stylesheet" href="./css/style.css" />
+
+        <!-- ========================================
+        JAVASCRIPT
+        실행 순서 유지
+    ======================================== -->
+
+        <!-- Lenis : 부드러운 스크롤 -->
+        <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
+
+        <!-- HOME : 메인페이지 -->
+        <script src="./js/home.js" defer></script>
+
+        <!-- HEADER : 헤더 애니메이션 -->
+        <script src="./js/header.js" defer></script>
+
+        <!-- NOTE : 노트페이지 -->
+        <script src="./js/note.js" defer></script>
+
+        <!-- CONTACT : 컨택트페이지 -->
+        <script src="./js/contact.js" defer></script>
+    </head>
+
+    <body>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="inner">
+                <a href="/index.html" class="logo">
+                    <img src="/img/logo.png" alt="메인 로고" />
+                </a>
+
+                <nav class="header-nav">
+                    <!-- BACK -->
+                    <a href="#home" class="nav-item nav-back" data-note-back data-note-only hidden>
+                        <span class="back-icon" aria-hidden="true">
+                            <svg class="back-arrow" viewBox="0 0 120 32">
+                                <!-- 아래로 처졌다가 고리를 만들고 올라가는 선 -->
+                                <path
+                                    class="back-line"
+                                    d="M 91 12
+           C 91 19 96 21 102 19
+           C 108 17 107 9 103 9
+           C 98 9 97 17 102 18
+           C 106 20 111 15 114 12"
+                                />
+
+                                <!-- 왼쪽 위를 향하는 비대칭 화살표 머리 -->
+                                <path class="back-head" d="M 88 18 L 91 12 Q 94 16 97 15" />
+                            </svg>
+
+                            <!-- 화살표 머리 -->
+                            <path class="back-head" d="M 89 21 L 92 17 L 95 21" />
+                        </span>
+
+                        <span>Back</span>
+                    </a>
+                    <!-- about -->
+                    <a href="/html/about.html" class="nav-item nav-about">
+                        <span class="about-icon" aria-hidden="true">
+                            <!-- 눈동자를 제거한 눈 테두리 이미지 -->
+                            <img src="/img/about_outline.png" alt="" />
+
+                            <!-- 왼쪽 눈동자 -->
+                            <span class="eye eye-left">
+                                <span class="pupil"></span>
+                            </span>
+
+                            <!-- 오른쪽 눈동자 -->
+                            <span class="eye eye-right">
+                                <span class="pupil"></span>
+                            </span>
+                        </span>
+
+                        <span>About</span>
+                    </a>
+                    <!-- portfolio -->
+                    <a href="/html/portfolio.html" class="nav-item nav-portfolio">
+                        <img src="/img/port_img.png" alt="" />
+                        <span>Portfolio</span>
+                    </a>
+                    <!-- work -->
+                    <a href="/html/work.html" class="nav-item nav-work">
+                        <img src="/img/work_img.png" class="work-hammer" alt="" />
+
+                        <span class="work-text" aria-hidden="true"
+                            ><span>W</span><span>o</span><span>r</span><span>k</span></span
+                        >
+                    </a>
+                    <!-- ========================================
+    HEADER CONTACT
+======================================== -->
+
+                    <a href="#contact" class="nav-item nav-contact" data-contact-open>
+                        <!-- 헤더 하트 아이콘 영역 -->
+                        <span class="contact-icon">
+                            <!-- 기본 상태 : 검정색 테두리 하트 -->
+                            <img src="./img/contact_img.png" class="icon-default" alt="" />
+
+                            <!-- 호버 및 활성화 상태 : 분홍색 하트 -->
+                            <img src="./img/contact_hover_img.png" class="icon-hover" alt="" />
+                        </span>
+
+                        <!-- 메뉴 이름 -->
+                        <span>Contact</span>
+                    </a>
+                    <!-- NOTE -->
+                    <a href="#note" class="nav-item nav-note" data-note-open>
+                        <img src="/img/note_img.png" alt="" />
+
+                        <span class="note-text">
+                            Note
+
+                            <!-- 낙서하는 선 -->
+                            <svg
+                                class="note-scribble"
+                                viewBox="0 0 100 34"
+                                preserveAspectRatio="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M 2 17
+       L 80 8
+       L 15 26
+       L 92 14
+       L 28 29
+       L 98 20"
+                                    pathLength="1"
+                                />
+                            </svg>
+                        </span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+        <!-- HEADER 끝-->
+
+        <section id="home" class="home">
+            <div class="home_sticky">
+                <div class="inner home_inner">
+                    <!-- 콜라주 이미지 -->
+                    <div class="home_collage">
+                        <!-- 공책 -->
+                        <img
+                            class="home_item"
+                            data-item="notebook"
+                            src="./img/home/notebook.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 연필 -->
+                        <img
+                            class="home_item"
+                            data-item="pencil"
+                            src="./img/home/pencil.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 핸드폰 -->
+                        <img
+                            class="home_item"
+                            data-item="phone"
+                            src="./img/home/phone01.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 와이어프레임 종이 -->
+                        <img
+                            class="home_item"
+                            data-item="wireframe"
+                            src="./img/home/wireframe.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 메모지 -->
+                        <img
+                            class="home_item"
+                            data-item="memo"
+                            src="./img/home/memo.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 마우스 -->
+                        <img
+                            class="home_item"
+                            data-item="mouse"
+                            src="./img/home/mouse.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 하늘색 파일 -->
+                        <img
+                            src="img/main/blue_folder.png"
+                            class="home_item"
+                            data-portfolio-object
+                            alt="Portfolio"
+                        />
+
+                        <!-- 왼쪽 펜 -->
+                        <img
+                            class="home_item"
+                            data-item="pen"
+                            src="./img/home/pen.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- USB -->
+                        <img
+                            class="home_item"
+                            data-item="usb"
+                            src="./img/home/usb.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 전구 -->
+                        <img
+                            class="home_item"
+                            data-item="bulb"
+                            src="./img/home/bulb.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 컴퓨터 -->
+                        <img
+                            class="home_item"
+                            data-item="computer"
+                            src="./img/home/computer.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- Ctrl + S -->
+                        <img
+                            class="home_item"
+                            data-item="ctrl"
+                            src="./img/home/ctrl-s.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 뒤쪽 영화 필름 -->
+                        <img
+                            class="home_item"
+                            data-item="film2"
+                            src="./img/home/film.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 가위 -->
+                        <img
+                            class="home_item"
+                            data-item="scissors"
+                            src="./img/home/scissors.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 앞쪽 영화 필름 -->
+                        <img
+                            class="home_item"
+                            data-item="film"
+                            src="./img/home/film.png"
+                            alt=""
+                            draggable="false"
+                        />
+                    </div>
+
+                    <!-- 중앙 문구 -->
+                    <h1 class="home_intro">
+                        <span>Hi, my name is Miyeon, and I</span>
+
+                        <span class="home_word">
+                            <!-- Design -->
+                            <span class="home_word_pair is_active" data-word="design">
+                                <img src="./img/home/design-1.png" alt="design" />
+                                <img src="./img/home/design-2.png" alt="" />
+                            </span>
+
+                            <!-- Sketch -->
+                            <span class="home_word_pair" data-word="sketch">
+                                <img src="./img/home/sketch-1.png" alt="sketch" />
+                                <img src="./img/home/sketch-2.png" alt="" />
+                            </span>
+
+                            <!-- Build -->
+                            <span class="home_word_pair" data-word="build">
+                                <img src="./img/home/build-1.png" alt="build" />
+                                <img src="./img/home/build-2.png" alt="" />
+                            </span>
+                        </span>
+
+                        <span>website !</span>
+                    </h1>
+
+                    <!-- Scroll 말풍선 쫄라맨 -->
+                    <img
+                        class="home_guide"
+                        src="./img/home/stickman-scroll.png"
+                        alt="Scroll"
+                        draggable="false"
+                    />
+
+                    <!-- 클릭 시 나타나는 마우스 효과 -->
+                    <div class="home_sparks" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+        <!-- NOTE -->
+        <section id="note" class="note" hidden>
+            <!-- 어두운 배경 -->
+            <div class="note_backdrop"></div>
+
+            <div class="inner note_inner">
+                <!-- 메모지 영역 -->
+                <div class="note_paper">
+                    <!-- 메모지 이미지 -->
+                    <img
+                        class="note_memo"
+                        src="./img/home/memo.png"
+                        alt="메모지"
+                        draggable="false"
+                    />
+
+                    <!-- 안내 문구 -->
+                    <div class="note_text">
+                        <!-- 영어 문구 -->
+                        <img
+                            class="note_text_en"
+                            src="./img/note/draw_your_ideas_english.webp"
+                            alt=""
+                        />
+
+                        <!-- 한글 문구 -->
+                        <img
+                            class="note_text_kr"
+                            src="./img/note/draw_your_ideas_korean.webp"
+                            alt=""
+                        />
+                    </div>
+
+                    <!-- 실제로 그림을 그리는 영역 -->
+                    <canvas class="note_canvas"></canvas>
+
+                    <!-- 마우스를 따라 움직이는 연필 -->
+                    <img class="note_pencil" src="./img/home/pencil.png" alt="" draggable="false" />
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+    CONTACT
+======================================== -->
+
+        <section id="contact" class="contact" hidden>
+            <!-- 어두운 배경 -->
+            <div class="contact_backdrop"></div>
+
+            <div class="inner contact_inner">
+                <!-- 핸드폰 영역 -->
+
+                <div class="contact_phone">
+                    <!-- 화면 OFF : 메인페이지와 동일한 꺼진 핸드폰 -->
+                    <img
+                        class="contact_phone_off"
+                        src="./img/home/phone01.png"
+                        alt=""
+                        draggable="false"
+                    />
+
+                    <!-- 핸드폰 전원이 켜지는 영역 -->
+                    <div class="contact_power">
+                        <!-- 화면 ON : 흰색 화면이 있는 핸드폰 -->
+
+                        <img
+                            class="contact_phone_on"
+                            src="./img/contact/phone_on_aligned.png"
+                            alt=""
+                            draggable="false"
+                        />
+
+                        <!-- 내부 입력 화면 -->
+
+                        <div class="contact_screen">
+                            <form class="contact_form" autocomplete="off">
+                                <!-- 상단 메뉴 -->
+
+                                <div class="contact_toolbar">
+                                    <button type="button" class="contact_cancel">Cancel</button>
+
+                                    <strong>New Message</strong>
+
+                                    <button type="button" class="contact_send" aria-disabled="true">
+                                        Send
+                                    </button>
+                                </div>
+
+                                <!-- 보내는 사람 -->
+
+                                <label class="contact_row">
+                                    <span>보내는 사람</span>
+                                    <span>:</span>
+
+                                    <input type="text" placeholder="이름 / 이메일 주소" />
+                                </label>
+
+                                <!-- 받는 사람 -->
+
+                                <label class="contact_row">
+                                    <span>받는 사람</span>
+                                    <span>:</span>
+
+                                    <input type="email" value="fkaldus12@naver.com" readonly />
+                                </label>
+
+                                <!-- 회사명 -->
+
+                                <label class="contact_row">
+                                    <span>회사명</span>
+                                    <span>:</span>
+
+                                    <input type="text" placeholder="소속 회사 또는 기관" />
+                                </label>
+
+                                <!-- 연락 목적 -->
+
+                                <label class="contact_row">
+                                    <span>연락 목적</span>
+                                    <span>:</span>
+
+                                    <input type="text" placeholder="채용 제안 / 면접 문의 / 기타" />
+                                </label>
+
+                                <!-- 메시지 입력 -->
+
+                                <div class="contact_message">
+                                    <textarea aria-label="메시지 내용" placeholder=" "></textarea>
+
+                                    <div class="contact_message_hint" aria-hidden="true">
+                                        <strong>
+                                            혹시 좋은 소식인가요?
+                                            <img
+                                                class="massage_icon"
+                                                src="img/contact/icons8.png"
+                                                alt=""
+                                            />
+                                        </strong>
+
+                                        <span> 오늘의 가장 반가운 알림이 되어주세요. </span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Send 클릭 효과 -->
+
+            <div class="home_sparks contact_sparks" aria-hidden="true"></div>
+        </section>
+
+        <!-- CONTACT 끝 -->
+    </body>
+</html>

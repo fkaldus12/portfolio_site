@@ -1,0 +1,471 @@
+/* HEADER */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    background-color: transparent;
+    z-index: 1000;
+}
+
+/* HEADER INNER */
+.header .inner {
+    width: 100%;
+    height: 100%;
+    padding: 0 50px;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LOGO */
+.header .logo {
+    display: block;
+    flex-shrink: 0;
+}
+
+.header .logo img {
+    display: block;
+    width: 90px;
+    height: auto;
+}
+
+/* NAV */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--nav-gap);
+}
+
+/* NAV ITEM */
+.header-nav .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* 아이콘과 메뉴 이름 사이 간격 */
+
+    height: var(--nav-height);
+    padding: 0 25px 0 20px; /* 박스 내부 상하, 좌우 여백 */
+
+    box-sizing: border-box;
+
+    background-color: var(--nav-bg);
+    border-radius: 30px;
+
+    font-size: 17px;
+    font-weight: 750;
+    color: #222;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background-color 0.3s ease;
+}
+
+/* NAV ICON */
+.header-nav .nav-item img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transform: scale(2.2);
+}
+
+/* HOVER */
+.header-nav .nav-item:hover {
+    background-color: var(--nav-active-bg);
+}
+
+/* BACK - 기본 숨김 */
+.header-nav .nav-back {
+    display: none;
+}
+
+/* ==============================
+   BACK ICON ANIMATION
+   꼬여 있는 선이 왼쪽으로 풀리는 효과
+============================== */
+
+/* 화살표가 차지하는 실제 공간 */
+.nav-back .back-icon {
+    position: relative;
+    display: block;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+/* 화살표 전체 크기 및 위치 */
+.nav-back .back-arrow {
+    position: absolute;
+    display: block;
+
+    top: 50%;
+    right: -5px;
+
+    /* 화살표 전체 크기 */
+    width: 156px;
+    height: 41.6px;
+
+    /* 부모 요소 크기에 맞춰 축소되는 현상 방지 */
+    max-width: none;
+    max-height: none;
+
+    transform: translateY(-50%);
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* 화살표 선 디자인 */
+.nav-back .back-arrow path {
+    fill: none;
+    stroke: #171717;
+    stroke-width: 1.9; /* 선 두께 */
+
+    /* 손으로 그린 듯한 둥근 끝부분 */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    /* 화살표가 자연스럽게 풀리는 속도 */
+    transition: d 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 호버 시 꼬여 있는 선 풀기 */
+.nav-back:hover .back-line {
+    d: path(
+        "M 60 17 C 66 12 72 13 79 17 C 85 22 91 23 97 19 C 103 14 106 11 110 15 C 111 16 113 16 114 17"
+    );
+}
+
+/* 호버 시 화살표 머리 이동 */
+.nav-back:hover .back-head {
+    d: path("M 66 11 L 60 17 Q 63 20 66 22");
+}
+
+/* 상세 페이지 및 NOTE 페이지 BACK 노출 */
+body.is-detail .header-nav .nav-back,
+body.note_is_open .header-nav .nav-back {
+    display: flex;
+}
+
+/* 현재 페이지 메뉴 활성화 */
+body[data-page="about"] .nav-about,
+body[data-page="portfolio"] .nav-portfolio,
+body[data-page="work"] .nav-work,
+body[data-page="contact"] .nav-contact,
+body[data-page="note"] .nav-note {
+    background-color: var(--nav-active-bg);
+}
+
+/* CONTACT ICON */
+.nav-contact .contact-icon {
+    position: relative;
+    display: block;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.nav-contact .contact-icon img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* 기본 상태 */
+.nav-contact .icon-default {
+    opacity: 1;
+}
+
+.nav-contact .icon-hover {
+    opacity: 0;
+}
+
+/* 호버 상태 */
+.nav-contact:hover .icon-default {
+    opacity: 0;
+}
+
+.nav-contact:hover .icon-hover {
+    opacity: 1;
+}
+
+/* ==============================
+   PORTFOLIO ICON ANIMATION
+   호버 시 별 아이콘 무한 회전
+============================== */
+
+/* Portfolio 메뉴에 마우스를 올렸을 때 */
+.header-nav .nav-portfolio:hover img {
+    /*
+        portfolio-spin : 실행할 애니메이션 이름
+        1s             : 한 바퀴 회전 시간 (값이 작을수록 빠름)
+        linear         : 일정한 속도로 회전
+        infinite       : 호버하는 동안 무한 반복
+    */
+    animation: portfolio-spin 1.5s cubic-bezier(0.15, 0.8, 0.2, 1) infinite;
+}
+
+/* 별 아이콘 회전 애니메이션 */
+@keyframes portfolio-spin {
+    /* 시작 상태 */
+    from {
+        transform: scale(2.2) rotate(0deg);
+    }
+
+    /* 종료 상태 */
+    to {
+        transform: scale(2.2) rotate(720deg);
+    }
+
+    /*
+        scale(2.2)    : 기존 아이콘 확대 크기 유지
+        rotate(0deg)  : 회전 시작 각도
+        rotate(360deg): 시계 방향으로 한 바퀴 회전
+        rotate(-360deg): 반시계 방향으로 한 바퀴 회전
+    */
+}
+
+/* ==============================
+   WORK ICON ANIMATION
+   망치로 글자를 때려 아래로 떨어뜨리기
+============================== */
+
+.header-nav .nav-work {
+    /* 박스 밖으로 떨어진 글자 숨기기 */
+    overflow: hidden;
+}
+
+/* 망치 회전 중심점 설정 */
+.header-nav .nav-work .work-hammer {
+    /* 망치 손잡이 아래쪽을 기준으로 회전 */
+    transform-origin: 50% 75%;
+}
+
+/* Work 글자 전체 영역 */
+.work-text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* 각각의 알파벳 */
+.work-text span {
+    display: inline-block;
+    transform-origin: center bottom;
+}
+
+/* 알파벳별 기울기 설정 */
+.work-text span:nth-child(1) {
+    --tilt: -15deg;
+    --sink: 3px;
+}
+
+.work-text span:nth-child(2) {
+    --tilt: 12deg;
+    --sink: -5px;
+}
+
+.work-text span:nth-child(3) {
+    --tilt: -8deg;
+    --sink: 2px;
+}
+
+.work-text span:nth-child(4) {
+    --tilt: 18deg;
+    --sink: 5px;
+}
+
+/* 망치의 기본 위치 유지 */
+.header-nav .nav-work .work-hammer {
+    position: relative;
+
+    top: -1px; /* 위아래 위치 조절 */
+    left: 0px; /* 좌우 위치 조절 */
+
+    transform-origin: center center;
+}
+
+/* 호버 시 망치 애니메이션 실행 */
+.header-nav .nav-work:hover .work-hammer {
+    /*
+        hammer-hit  : 실행할 애니메이션 이름
+        0.8s        : 망치질 한 번에 걸리는 시간
+        ease-in-out : 자연스러운 가속 및 감속
+        infinite    : 호버하는 동안 무한 반복
+    */
+    animation: hammer-hit 0.8s ease-in-out infinite;
+}
+@keyframes hammer-hit {
+    /* 기본 위치 */
+    0%,
+    100% {
+        transform: scale(2.2) rotate(0deg);
+    }
+
+    /* 망치를 뒤로 들어 올리기 */
+    20% {
+        transform: scale(2.2) rotate(-25deg);
+    }
+
+    /* 오른쪽 글자를 내리치기 */
+    40% {
+        transform: translateX(5px) scale(2.2) rotate(55deg);
+    }
+
+    /* 망치 반동 */
+    60% {
+        transform: scale(2.2) rotate(-10deg);
+    }
+}
+
+/* 호버 시 각 알파벳 애니메이션 실행 */
+.header-nav .nav-work:hover .work-text span {
+    /*
+        3.2s : 망치질 4번에 걸쳐 글자가 사라지는 시간
+        forwards : 사라진 상태를 유지
+    */
+    animation: work-fall 3.2s linear forwards;
+}
+
+@keyframes work-fall {
+    /* 시작 상태 */
+    0%,
+    9% {
+        transform: translateY(0) rotate(0deg) scaleY(1);
+    }
+
+    /* 첫 번째 망치질 */
+    10%,
+    34% {
+        transform: translateY(3px) rotate(var(--tilt)) scaleY(0.85);
+    }
+
+    /* 두 번째 망치질 */
+    35%,
+    59% {
+        transform: translateY(calc(9px + var(--sink))) rotate(var(--tilt)) scaleY(0.75);
+    }
+
+    /* 세 번째 망치질 */
+    60%,
+    84% {
+        transform: translateY(calc(18px + var(--sink))) rotate(var(--tilt)) scaleY(0.65);
+    }
+
+    /* 네 번째 망치질 - 아래로 사라짐 */
+    85%,
+    100% {
+        transform: translateY(45px) rotate(var(--tilt)) scaleY(0.5);
+    }
+}
+
+/* ==============================
+   ABOUT ICON ANIMATION
+   마우스 위치에 따라 눈동자 움직이기
+============================== */
+
+/* 눈 아이콘 전체 영역 */
+.nav-about .about-icon {
+    position: relative;
+    display: block;
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+/* 각각의 눈 중심 위치 */
+.nav-about .eye {
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+/* 왼쪽 눈동자 중심 위치 */
+.nav-about .eye-left {
+    left: 24%;
+    top: 55%;
+}
+
+/* 오른쪽 눈동자 중심 위치 */
+.nav-about .eye-right {
+    left: 75%;
+    top: 53%;
+}
+
+/* 눈동자 크기 및 모양 */
+.nav-about .pupil {
+    position: absolute;
+    width: 3.5px;
+    height: 4.5px;
+    top: -2.25px;
+    left: -1.75px;
+
+    background-color: #222;
+    border-radius: 48% 52% 55% 45%;
+    transition: transform 0.08s ease-out;
+}
+
+/* ==============================
+   NOTE ICON ANIMATION
+   호버 시 글자 위에 낙서 그리기
+============================== */
+
+/* Note 글자 영역 */
+.nav-note .note-text {
+    position: relative;
+    display: inline-block;
+}
+
+/* 낙서 선 위치 및 크기 */
+.nav-note .note-scribble {
+    position: absolute;
+
+    top: 50%; /* 낙서 세로 위치 */
+    left: -8px; /* 낙서 시작 위치 */
+
+    width: calc(100% + 16px); /* 낙서 가로 길이 */
+    height: 17px; /* 낙서 세로 높이 */
+
+    transform: translateY(-50%);
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* 낙서 선 디자인 */
+.nav-note .note-scribble path {
+    fill: none;
+    stroke: #333;
+
+    /* 낙서 선 두께 */
+    stroke-width: 1.6;
+
+    /* 선 끝과 모서리를 둥글게 처리 */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    /* SVG 크기와 관계없이 선 두께 유지 */
+    vector-effect: non-scaling-stroke;
+
+    /* 기본 상태에서는 선 숨기기 */
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+
+    /* 마우스가 벗어나면 선이 사라지는 시간 */
+    transition: stroke-dashoffset 0.3s ease;
+}
+
+/* 호버 시 낙서 그리기 */
+.nav-note:hover .note-scribble path {
+    stroke-dashoffset: 0;
+
+    /* 낙서가 그려지는 시간 */
+    transition: stroke-dashoffset 0.45s ease-in-out;
+}

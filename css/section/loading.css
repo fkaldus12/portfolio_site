@@ -1,0 +1,203 @@
+/* ========================================
+   LOADING
+======================================== */
+
+body.is-loading {
+    overflow: hidden;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: transparent;
+    transition: opacity 0.85s;
+}
+
+#loading .inner {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========================================
+   CENTER
+======================================== */
+
+#loading .center {
+    position: relative;
+    width: min(518px, 100%);
+    aspect-ratio: 518 / 354;
+}
+
+/* ========================================
+   CIRCLE
+======================================== */
+
+#loading .circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: translateX(-4.8%);
+}
+
+#loading .circle path {
+    stroke: #414040;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+#loading.start .circle path {
+    animation: draw 2.2s linear forwards;
+}
+
+/* ========================================
+   LOADING IMAGE
+======================================== */
+
+.loading-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 121px;
+    height: 40px;
+    object-fit: contain;
+
+    transform: translate(-50%, -50%);
+}
+
+/* ========================================
+   WALKER
+======================================== */
+
+.walker-area {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.walker-area .inner {
+    height: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.walker {
+    position: relative;
+    left: 0;
+    bottom: 15px;
+
+    width: 69px;
+    height: 176px;
+    flex-shrink: 0;
+
+    color: #393831;
+}
+
+.walker svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    stroke: currentColor;
+    stroke-width: 1.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 오른쪽 이동 */
+
+.walker.right {
+    animation: walk-right 2.2s linear forwards;
+}
+
+/* 왼쪽 이동 */
+
+.walker.left {
+    animation: walk-left 3.8s linear forwards;
+}
+
+.walker.left svg {
+    transform: scaleX(-1);
+}
+
+/* 이동 종료 */
+
+.walker.stop {
+    left: 0;
+    animation: none;
+}
+
+.walker.stop svg {
+    transform: none;
+}
+
+.walker-area.end {
+    z-index: 20;
+}
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+/* 원 그리기 */
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* 오른쪽으로 조금만 이동 */
+
+@keyframes walk-right {
+    from {
+        left: 0;
+    }
+
+    to {
+        left: 220px;
+    }
+}
+
+/* 처음 위치로 돌아오기 */
+
+@keyframes walk-left {
+    from {
+        left: 220px;
+    }
+
+    to {
+        left: 0;
+    }
+}
+
+/* ========================================
+   MAIN TRANSITION
+======================================== */
+
+#loading.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.is-loading #main {
+    opacity: 0;
+    visibility: hidden;
+}
+
+body.is-loading #main.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.85s;
+}
