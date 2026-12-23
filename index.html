@@ -115,21 +115,6 @@
                         >
                             <path
                                 stroke-width="5"
-                                d="M252 303C190 304 135 278 120 235 97 170 143 112 222 88c87-26 203-22 285 8 64 24 91 70 73 120-20 56-83 78-160 87-57 7-109 1-144-13l-62 76c7-29 19-49 38-63Z"
-                            />
-                            <g stroke-width="5.5" transform="translate(0 -40)">
-                                <path
-                                    d="M230 221c12-20 45-27 58-12 11 13-7 26-30 35-22 9-35 20-27 34 8 16 37 16 56-1"
-                                />
-                                <path d="M342 242c-8-8-23-9-32 2-12 14-9 33 5 38 10 4 21-1 27-10" />
-                                <path d="M356 279c-2-15-1-29 3-42m0 21c7-17 18-24 28-20" />
-                                <path
-                                    d="M408 239c-16-3-26 11-24 26 2 16 18 22 30 12 13-11 12-34-6-38Z"
-                                />
-                                <path d="M444 276c3-24 7-48 12-67m8 67c3-24 7-48 12-67" />
-                            </g>
-                            <path
-                                stroke-width="5"
                                 d="M196 452c0-32 22-58 54-59 34-1 58 24 57 57-1 35-27 59-59 59-31 0-52-23-52-57Z"
                             />
                             <circle cx="225" cy="447" r="3.5" fill="#41413d" stroke="none" />
@@ -153,11 +138,17 @@
             </div>
         </div>
 
+        <img
+            class="home_scroll_bubble"
+            src="./img/home/scroll-bubble.svg?v=2"
+            alt="Scroll Down"
+            draggable="false"
+        />
         <div id="main">
             <!-- HEADER -->
             <header class="header">
                 <div class="inner">
-                    <a href="/index.html" class="logo">
+                    <a href="./index.html" class="logo" aria-label="메인페이지로 이동">
                         <img src="./img/logo.png" alt="메인 로고" />
                     </a>
 
@@ -195,7 +186,7 @@
                             <span>Back</span>
                         </a>
                         <!-- about -->
-                        <a href="#about" class="nav-item nav-about" data-about-open>
+                        <a href="./about.html" class="nav-item nav-about" data-about-open>
                             <span class="about-icon" aria-hidden="true">
                                 <!-- 눈동자를 제거한 눈 테두리 이미지 -->
                                 <img src="./img/about_outline.png" alt="" />
@@ -441,14 +432,6 @@
                             <span>website !</span>
                         </h1>
 
-                        <!-- Scroll 말풍선 쫄라맨 -->
-                        <img
-                            class="home_guide"
-                            src="./img/home/stickman-scroll.svg?v=4"
-                            alt="Scroll"
-                            draggable="false"
-                        />
-
                         <!-- 클릭 시 나타나는 마우스 효과 -->
                         <div class="home_sparks" aria-hidden="true"></div>
                     </div>
@@ -638,9 +621,11 @@
                             <span class="work_star">
                                 <img src="./img/work/star.png" alt="Star" />
                             </span>
-                            <span class="work_hint">
-                                <span class="work_letters">Click to open project</span>
-                            </span>
+                            <img
+                                class="work_hint"
+                                src="./img/work/scroll-explore.svg"
+                                alt="Scroll to explore"
+                            />
                         </div>
 
                         <button class="work_box" type="button">
@@ -751,8 +736,14 @@
                     <!-- WORK INTRO -->
                     <div class="work_intro" hidden>
                         <h2 class="work_intro_title" aria-label="About the project">
-                            <img src="./img/work/about-project01.png" alt="" />
-                            <img src="./img/work/about-project02.png" alt="" />
+                            <button
+                                type="button"
+                                class="work_intro_link"
+                                aria-label="프로젝트 상세 페이지 열기"
+                            >
+                                <img src="./img/work/about-project01.png" alt="" />
+                                <img src="./img/work/about-project02.png" alt="" />
+                            </button>
                         </h2>
 
                         <div class="work_intro_text">
@@ -1767,8 +1758,8 @@
                 <div class="work_scroll">
                     <img
                         class="work_guide"
-                        src="./img/home/stickman-scroll.svg?v=4"
-                        alt="Scroll"
+                        src="./img/home/stickman-hello.svg"
+                        alt="Hello"
                         draggable="false"
                     />
                 </div>
@@ -1882,7 +1873,7 @@
                                         <span class="portfolio_category_icon">
                                             <img src="img/portfolio/folder_small.png" alt="" />
                                         </span>
-                                        <span>Web Design</span>
+                                        <span>Web Site</span>
                                     </button>
 
                                     <button
@@ -1893,7 +1884,7 @@
                                         <span class="portfolio_category_icon">
                                             <img src="img/portfolio/folder_small.png" alt="" />
                                         </span>
-                                        <span>Graphic Design</span>
+                                        <span>Banner &amp; Poster</span>
                                     </button>
 
                                     <button
@@ -1904,7 +1895,7 @@
                                         <span class="portfolio_category_icon">
                                             <img src="img/portfolio/folder_small.png" alt="" />
                                         </span>
-                                        <span>Detail Page</span>
+                                        <span>Detail Page Design</span>
                                     </button>
 
                                     <button
@@ -1916,23 +1907,6 @@
                                             <img src="img/portfolio/folder_small.png" alt="" />
                                         </span>
                                         <span>Video</span>
-                                    </button>
-                                </div>
-
-                                <!-- ICLOUD -->
-                                <div class="portfolio_sidebar_group">
-                                    <p class="portfolio_sidebar_title">iCloud</p>
-
-                                    <button
-                                        type="button"
-                                        class="portfolio_category portfolio_unavailable"
-                                        data-folder="archive"
-                                        aria-disabled="true"
-                                    >
-                                        <span class="portfolio_category_icon">
-                                            <img src="img/portfolio/cloud.png" alt="" />
-                                        </span>
-                                        <span>iCloud Drive</span>
                                     </button>
                                 </div>
 
@@ -2059,7 +2033,7 @@
                                 />
                             </div>
 
-                            <!-- ICLOUD CLICK EFFECT -->
+                            <!-- INACTIVE ICON CLICK EFFECT -->
                             <div class="home_sparks" aria-hidden="true"></div>
                         </div>
                     </div>
@@ -2125,7 +2099,7 @@
 
                                     <!-- 프로젝트 유형 -->
                                     <p class="portfolio_detail_project_type">
-                                        Team Project · Brand Archive Website
+                                        Brand Archive Website
                                     </p>
 
                                     <!-- 제작 일정 -->
@@ -2213,7 +2187,7 @@
                             <video
                                 class="portfolio_video_player"
                                 controls
-                                controlslist="nofullscreen nodownload noplaybackrate noremoteplayback"
+                                controlslist="nodownload noplaybackrate noremoteplayback"
                                 disablepictureinpicture
                                 playsinline
                                 preload="metadata"

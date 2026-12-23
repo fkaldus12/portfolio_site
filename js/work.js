@@ -16,7 +16,7 @@ const workShape = document.querySelector("#work_shape");
 const workLine = document.querySelector(".work_line");
 
 const workDots = document.querySelectorAll(".work_dot");
-const workLetters = document.querySelector(".work_letters");
+
 
 const workIntro = document.querySelector(".work_intro");
 const workDetail = document.querySelector(".work_detail");
@@ -82,7 +82,20 @@ let workFrameId = null;
 let workWheelTimer = null;
 
 // 화면 전환 타이머
-let workIntroTimer = null;
+let slideAnimation = null;
+const workTrack = workPage.querySelector(".work_inner");
+workTrack.className = "work_track";
+const workPanels = [workCard, workIntro, workDetail].map((content) => {
+  const panel = document.createElement("div");
+  panel.className = "work_panel";
+  const inner = document.createElement("div");
+  inner.className = "work_inner";
+  inner.append(content);
+  panel.append(inner);
+  workTrack.append(panel);
+  return panel;
+});
+let lastWorkWheel = -Infinity;
 
 // 휠 누적값
 let workWheel = 0;
@@ -167,24 +180,6 @@ const workUp = `
 `;
 
 /* ========================================
-   05. TOP TEXT LETTER ANIMATION
-======================================== */
-
-const workText = workLetters.textContent.trim();
-
-workLetters.textContent = "";
-
-workText.split("").forEach((letter, index) => {
-  const span = document.createElement("span");
-
-  span.textContent = letter;
-
-  span.style.setProperty("--letter", index);
-
-  workLetters.appendChild(span);
-});
-
-/* ========================================
    06. DRAW WORK SHAPE
 ======================================== */
 
@@ -219,6 +214,7 @@ function drawWorkShape(bend) {
 ======================================== */
 
 function updateWorkDots() {
+
   workDots.forEach((dot, index) => {
     const active = index === workIndex;
 
@@ -325,8 +321,7 @@ function snapWork() {
     nextIndex = workStart + Math.sign(workWheel);
   }
 
-  // 무한 스크롤
-  workTarget = nextIndex * workHeight;
+  workTarget = Math.max(0, Math.min(workTotal - 1, nextIndex)) * workHeight;
 
   workWheel = 0;
 
@@ -344,13 +339,13 @@ function resetWork() {
 
   clearTimeout(workWheelTimer);
 
-  clearTimeout(workIntroTimer);
+
 
   workFrameId = null;
 
   workWheelTimer = null;
 
-  workIntroTimer = null;
+  lastWorkWheel = -Infinity;
 
   workIndex = 0;
 
@@ -389,11 +384,7 @@ function resetWork() {
 
 // 썸네일 클릭 - 프로젝트 소개 화면
 
-function openWorkIntro() {
-  if (workView !== "list") return;
-
-  workView = "changing";
-
+function stopWorkSlides() {
   // 썸네일 스크롤 정지
   cancelAnimationFrame(workFrameId);
 
@@ -418,105 +409,54 @@ function openWorkIntro() {
 
   workCard.style.setProperty("--work-scale", 1);
 
-  // 썸네일 페이드 아웃
-  workCard.classList.add("is-leaving");
-
-  // 소개 화면 페이드 인
-  workIntro.hidden = false;
-
-  workIntro.classList.remove("is-leaving");
-
-  workIntroTimer = setTimeout(() => {
-    workCard.hidden = true;
-
-    workCard.classList.remove("is-leaving");
-
-    workView = "intro";
-  }, 720);
 }
 
-/* ========================================
-   14. BACK TO WORK LIST
-======================================== */
-
-// 소개 화면에서 위로 스크롤 - 썸네일 복귀
+function slideWork(nextView) {
+  const index = { list: 0, intro: 1, detail: 2 };
+  const start = index[workView];
+  const end = index[nextView];
+  const duration = workView === "list" && nextView === "intro" ? 480 : workTransition;
+  workView = "changing";
+  const position = (i) => "translate3d(" + (-100 * i) + "%, 0, 0)";
+  workPanels.forEach((panel) => { panel.inert = true; });
+  workTrack.style.transform = position(end);
+  const animation = workTrack.animate(
+    [{ transform: position(start) }, { transform: position(end) }],
+    {
+      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : duration,
+      easing: "cubic-bezier(.42,0,.22,1)",
+    },
+  );
+  slideAnimation = animation;
+  animation.onfinish = () => {
+    if (slideAnimation !== animation) return;
+    slideAnimation = null;
+    workPanels[end].inert = false;
+    workView = nextView;
+    if (nextView === "detail") {
+      const scroller = document.querySelector('[data-work-scroller="' + workCategory + '"]');
+      updateWorkDetailProgress(scroller);
+      updateWorkGuide(scroller);
+    }
+  };
+}
+function openWorkIntro() {
+  if (workView !== "list") return;
+  stopWorkSlides();
+  slideWork("intro");
+}
 
 function backWorkList() {
   if (workView !== "intro") return;
-
-  workView = "changing";
-
-  workIntro.classList.add("is-leaving");
-
-  // 기존 썸네일 위치 유지
-  showWork();
-
-  drawWorkShape(0);
-
-  workCard.style.setProperty("--work-scale", 1);
-
-  // 썸네일 다시 표시
-  workCard.hidden = false;
-
-  workCard.classList.remove("is-leaving");
-
-  workCard.classList.add("is-returning");
-
-  workIntroTimer = setTimeout(() => {
-    workIntro.hidden = true;
-
-    workIntro.classList.remove("is-leaving");
-
-    workCard.classList.remove("is-returning");
-
-    workView = "list";
-  }, workTransition);
+  slideWork("list");
 }
-
-/* ========================================
-   15. OPEN DETAIL
-======================================== */
-
-// 소개 화면에서 아래로 스크롤 - 상세페이지
 
 function openWorkDetail() {
   if (workView !== "intro") return;
-
-  workView = "changing";
-
-  // 소개 화면 페이드 아웃
-  workIntro.classList.add("is-leaving");
-
-  // 상세페이지 표시
-  workDetail.hidden = false;
-
-  workDetail.classList.remove("is-leaving");
-
-  // 기본 카테고리 Instagram
+  slideWork("detail");
   setWorkCategory("instagram");
-
-  // 헤더 숨기기
-  if (siteHeader) {
-    siteHeader.classList.add("is-work-detail");
-  }
-
-  workIntroTimer = setTimeout(() => {
-    workIntro.hidden = true;
-
-    workIntro.classList.remove("is-leaving");
-
-    workView = "detail";
-
-    const activeScroller = document.querySelector(
-      `[data-work-scroller="${workCategory}"]`,
-    );
-
-    updateWorkDetailProgress(activeScroller);
-
-    updateWorkGuide(activeScroller);
-  }, workTransition);
+  siteHeader?.classList.add("is-work-detail");
 }
-
 /* ========================================
    16. HANDWRITTEN NUMBER
 ======================================== */
@@ -761,34 +701,9 @@ workDetailScrollers.forEach((scroller) => {
 
 function backWorkIntro() {
   if (workView !== "detail") return;
-
-  workView = "changing";
-
-  // 상세페이지 페이드 아웃
-  workDetail.classList.add("is-leaving");
-
-  // 소개 화면 표시
-  workIntro.hidden = false;
-
-  workIntro.classList.remove("is-leaving");
-
-  // 쫄라맨 다시 표시
-  if (workGuide) {
-    workGuide.classList.remove("is-hidden");
-  }
-
-  // 헤더 복원
-  if (siteHeader) {
-    siteHeader.classList.remove("is-work-detail");
-  }
-
-  workIntroTimer = setTimeout(() => {
-    workDetail.hidden = true;
-
-    workDetail.classList.remove("is-leaving");
-
-    workView = "intro";
-  }, workTransition);
+  workGuide?.classList.remove("is-hidden");
+  siteHeader?.classList.remove("is-work-detail");
+  slideWork("intro");
 }
 
 /* ========================================
@@ -796,9 +711,7 @@ function backWorkIntro() {
 ======================================== */
 
 if (workDetailClose) {
-  workDetailClose.addEventListener("click", () => {
-    backWorkIntro();
-  });
+  workDetailClose.addEventListener("click", openWork);
 }
 
 /* ========================================
@@ -806,6 +719,8 @@ if (workDetailClose) {
 ======================================== */
 
 workBox.addEventListener("click", openWorkIntro);
+workIntro.querySelector(".work_intro_link").addEventListener("click", openWorkDetail);
+
 
 /* ========================================
    26. MAIN MOUSE WHEEL
@@ -815,6 +730,9 @@ workPage.addEventListener(
   "wheel",
   (e) => {
     if (workPage.hidden || e.ctrlKey) return;
+    const deltaAxis = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const newGesture = e.timeStamp - lastWorkWheel > 110;
+    lastWorkWheel = e.timeStamp;
 
     /* ----------------------------------------
            DETAIL : 가로 스크롤
@@ -884,9 +802,10 @@ workPage.addEventListener(
       e.preventDefault();
       e.stopPropagation();
 
-      if (e.deltaY > 0) {
+      if (!newGesture) return;
+      if (deltaAxis > 0) {
         openWorkDetail();
-      } else if (e.deltaY < 0) {
+      } else if (deltaAxis < 0) {
         backWorkList();
       }
 
@@ -902,7 +821,7 @@ workPage.addEventListener(
     e.preventDefault();
     e.stopPropagation();
 
-    let delta = e.deltaY;
+    let delta = deltaAxis;
 
     if (e.deltaMode === 1) {
       delta *= 16;
@@ -911,6 +830,12 @@ workPage.addEventListener(
     }
 
     if (Math.abs(delta) < 0.1) return;
+    if (delta > 0 && workTarget >= workLength - workHeight) {
+      if (newGesture && workIndex === workTotal - 1 && workTarget - workPosition < 12) {
+        openWorkIntro();
+      }
+      return;
+    }
 
     if (workWheelTimer === null) {
       workStart = Math.round(workTarget / workHeight);
@@ -919,7 +844,7 @@ workPage.addEventListener(
     workDirection = delta > 0 ? 1 : -1;
 
     workWheel += delta;
-    workTarget += delta * workSpeed;
+    workTarget = Math.max(0, Math.min(workLength - workHeight, workTarget + delta * workSpeed));
 
     startWork();
 
@@ -947,11 +872,7 @@ workDots.forEach((dot, index) => {
 
     workWheel = 0;
 
-    // 현재 반복 구간 계산
-    const cycle = Math.round((workPosition - index * workHeight) / workLength);
-
-    // 가장 가까운 이미지 위치
-    const nextPosition = cycle * workLength + index * workHeight;
+    const nextPosition = index * workHeight;
 
     workDirection = nextPosition > workPosition ? 1 : -1;
 
@@ -966,8 +887,6 @@ workDots.forEach((dot, index) => {
 ======================================== */
 
 function openWork() {
-  if (!workPage.hidden) return;
-
   resetWork();
 
   showWorkList();
@@ -1001,19 +920,11 @@ function closeWork() {
 ======================================== */
 
 function showWorkList() {
-  clearTimeout(workIntroTimer);
-
-  workCard.classList.remove("is-leaving", "is-returning");
-
-  workIntro.classList.remove("is-leaving");
-
-  workDetail.classList.remove("is-leaving");
-
-  workIntro.hidden = true;
-
-  workDetail.hidden = true;
-
-  workCard.hidden = false;
+  slideAnimation?.cancel();
+  slideAnimation = null;
+  workTrack.style.transform = "translate3d(0, 0, 0)";
+  workPanels.forEach((panel, index) => { panel.inert = index !== 0; });
+  workCard.hidden = workIntro.hidden = workDetail.hidden = false;
 
   // 헤더 복원
   if (siteHeader) {
@@ -1053,10 +964,8 @@ const workBackButton = document.querySelector("[data-work-back]");
 workOpenButton?.addEventListener("click", (e) => {
   e.preventDefault();
 
-  if (!workPage.hidden) return;
-
   // 메인페이지 Lenis 스크롤 정지
-  if (typeof lenis !== "undefined") {
+  if (workPage.hidden && typeof lenis !== "undefined") {
     lenis.stop();
   }
 

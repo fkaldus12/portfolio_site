@@ -43,6 +43,7 @@
 
     const closingAbout = activePage === "about";
     activePage = null;
+    if (!closingAbout) portfolio.dispatchEvent(new Event("portfolio:desktop"));
     portfolio.hidden = true;
     about.hidden = true;
     if (closingAbout) aboutFrame.removeAttribute("src");
@@ -54,26 +55,19 @@
   portfolioButton.addEventListener("click", (event) => {
     event.preventDefault();
     showPage("portfolio");
+    portfolio.dispatchEvent(new Event("portfolio:desktop"));
   });
 
   aboutButton.addEventListener("click", (event) => {
     event.preventDefault();
+    if (activePage === "about") {
+      aboutFrame.src = aboutFrame.dataset.src;
+      return;
+    }
     showPage("about");
   });
 
   backButton.addEventListener("click", closePage);
-
-  portfolio.addEventListener("click", (event) => {
-    if (
-      event.target.closest(
-        ".portfolio_finder, .portfolio_detail_overlay, .portfolio_plan_overlay",
-      )
-    ) {
-      return;
-    }
-
-    closePage();
-  });
 
   document.addEventListener(
     "click",
@@ -100,7 +94,7 @@
     true,
   );
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closePage();
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !event.defaultPrevented) closePage();
   });
 })();
