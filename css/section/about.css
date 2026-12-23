@@ -11,6 +11,10 @@
 
   background-color: rgba(0, 0, 0, 0.12);
 }
+
+html.about-embedded .header {
+  display: none;
+}
 /* ABOUT INNER */
 
 .about .about_inner {
@@ -577,23 +581,30 @@
 
 .about_stickman {
   position: absolute;
+  z-index: 5;
 
-  /* 기존 로딩 페이지와 동일한 크기 */
-  width: 69px;
-  height: 176px;
+  /* Contact 배경의 쫄라맨과 크기 및 위치를 동일하게 유지 */
+  left: 2.8%;
+  bottom: 0.8%;
+  width: clamp(85px, 8.65vw, 166px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
 
-  /* 위치 */
-  left: 100px;
-  bottom: 15px;
-
-  /* 기존 로딩 페이지와 동일한 선 설정 */
-  color: #333333;
-  stroke: currentColor;
-  stroke-width: 1.45;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  /* 말풍선만 제외하고 인물 전체를 표시 */
+  clip-path: inset(38% 0 0);
 
   pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 480px) {
+  .about_stickman {
+    left: 4%;
+    bottom: 2%;
+  }
 }
 /* ========================================
    오브제 자동 이동

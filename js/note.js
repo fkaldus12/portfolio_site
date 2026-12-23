@@ -215,7 +215,8 @@
     function lockScroll() {
         document.body.classList.add("note_is_open");
 
-        document.documentElement.classList.add("note-scroll-locked");
+        const root = document.documentElement;
+        root.classList.add("note-scroll-locked");
 
         if (typeof lenis !== "undefined") {
             lenis.stop();
@@ -225,7 +226,8 @@
     function unlockScroll() {
         document.body.classList.remove("note_is_open");
 
-        document.documentElement.classList.remove("note-scroll-locked");
+        const root = document.documentElement;
+        root.classList.remove("note-scroll-locked");
 
         if (typeof lenis !== "undefined") {
             lenis.start();
@@ -349,6 +351,24 @@
             restoreHome();
         }
     }
+
+    /* 열린 NOTE에서 다른 헤더 페이지로 이동 */
+    document.addEventListener(
+        "click",
+        (event) => {
+            if (state !== "open") return;
+
+            const nextButton = event.target.closest(
+                "[data-about-open], [data-portfolio-open], [data-work-open], [data-contact-open]",
+            );
+            if (!nextButton) return;
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            closeNote().then(() => nextButton.click());
+        },
+        true,
+    );
 
     /* ========================================
         HEADER EVENT

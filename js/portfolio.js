@@ -1,752 +1,1631 @@
 document.addEventListener("DOMContentLoaded", () => {
+  /* ========================================
+     01. ELEMENTS
+  ======================================== */
+
+  const page = document.querySelector("#portfolioPage");
+
+  if (!page) return;
+
+  const finder = page.querySelector(".portfolio_finder");
+
+  const items = page.querySelector(".portfolio_items");
+
+  const title = page.querySelector(".portfolio_current_title");
+
+  const path = page.querySelector(".portfolio_path");
+
+  const count = page.querySelector(".portfolio_item_count");
+
+  const prev = page.querySelector(".portfolio_prev");
+
+  const next = page.querySelector(".portfolio_next");
+
+  const viewButton = page.querySelector(".portfolio_view_button");
+
+  const searchArea = page.querySelector(".portfolio_search_area");
+
+  const searchInput = page.querySelector(".portfolio_search_input");
+
+  const sizeRange = page.querySelector(".portfolio_size_range");
+
+  const sparks = finder.querySelector(".home_sparks");
+
+  /* ========================================
+     DETAIL POPUP ELEMENTS
+  ======================================== */
+
+  const detailOverlay = page.querySelector(".portfolio_detail_overlay");
+
+  const detailWindow = page.querySelector(".portfolio_detail_window");
+
+  const detailContent = page.querySelector(".portfolio_detail_content");
+
+  const detailTitle = page.querySelector("#portfolioDetailTitle");
+
+  const detailInfo = page.querySelector(".portfolio_detail_info");
+
+  const detailFileName = page.querySelector(".portfolio_detail_filename");
+
+  const videoNextButton = page.querySelector(".portfolio_video_next");
+
+  const videoIntro = page.querySelector(".portfolio_video_intro");
+
+  const videoPlayback = page.querySelector(".portfolio_video_playback");
+
+  const videoElement = page.querySelector(".portfolio_video_player");
+
+  const videoPlayButton = page.querySelector(".portfolio_video_play_button");
+
+  const videoIntroText = page.querySelector(".portfolio_video_intro_text");
+
+  const videoDirection = page.querySelector(".portfolio_video_direction");
+
+  const videoRole = page.querySelector(".portfolio_video_role");
+
+  const videoTools = page.querySelector(".portfolio_video_tools");
+
+  const detailImage = page.querySelector(".portfolio_detail_image");
+
+  const detailVisual = page.querySelector(".portfolio_detail_visual");
+
+  const detailScroll = page.querySelector(".portfolio_detail_scroll");
+
+  const detailPlaceholder = page.querySelector(".portfolio_detail_placeholder");
+
+  const detailPeriod = page.querySelector(".portfolio_detail_period");
+
+  const detailDescription = page.querySelector(".portfolio_detail_description");
+
+  const detailRole = page.querySelector(".portfolio_detail_role");
+
+  const detailRoleHeading = page.querySelector(
+    ".portfolio_detail_role_heading",
+  );
+
+  const detailTools = page.querySelector(".portfolio_detail_tools");
+
+  const detailSiteLink = page.querySelector(".portfolio_detail_site_link");
+
+  const detailPlanButton = page.querySelector(".portfolio_detail_plan_button");
+
+  const detailActions = page.querySelector(".portfolio_detail_actions");
+
+  const detailPreviousWork = page.querySelector(
+    ".portfolio_detail_previous_work",
+  );
+
+  const detailNextWork = page.querySelector(".portfolio_detail_next_work");
+
+  const detailClose = page.querySelector(".portfolio_detail_close");
+
+  const detailNext = page.querySelector(".portfolio_detail_next");
+
+  const detailPreviousImage = page.querySelector(
+    ".portfolio_detail_previous_image",
+  );
+
+  /* ========================================
+     PLAN PAGE ELEMENTS
+  ======================================== */
+
+  const planOverlay = page.querySelector(".portfolio_plan_overlay");
+
+  const planTitle = page.querySelector(".portfolio_plan_title");
+
+  const planThumbnails = page.querySelector(".portfolio_plan_thumbnails");
+
+  const planPreview = page.querySelector(".portfolio_plan_preview_image");
+
+  const planPreviewPlaceholder = page.querySelector(
+    ".portfolio_plan_preview_placeholder",
+  );
+
+  const planSiteLink = page.querySelector(".portfolio_plan_site_link");
+
+  const planClose = page.querySelector(".portfolio_plan_close");
+
+  /* ========================================
+     02. IMAGE PATH
+  ======================================== */
+
+  const imagePath = {
+    folder: "img/portfolio/folder.png",
+
+    folderSmall: "img/portfolio/folder_small.png",
+
+    desktop: "img/portfolio/desktop.png",
+
+    home: "img/portfolio/home.png",
+  };
+
+  /* ========================================
+     03. FOLDER NAMES
+  ======================================== */
+
+  const folderNames = {
+    desktop: "Desktop",
+
+    web: "Web Design",
+
+    graphic: "Graphic Design",
+
+    detail: "Detail Page",
+
+    video: "Video",
+  };
+
+  const folderKeys = ["web", "graphic", "detail", "video"];
+
+  /* ========================================
+     04. PLAN IMAGE GENERATOR
+
+     이미지 파일명은 01.webp ~ 29.webp
+
+     C.P. COMPANY:
+     img/portfolio/plans/cp-company/
+
+     Personal Portfolio:
+     img/portfolio/plans/personal-portfolio/
+
+     실제 폴더명이 다르면 이 부분만 수정
+  ======================================== */
+
+  function makePlanImages(folderName, total = 29) {
+    const availablePages = Array.from(
+      { length: total },
+      (_, index) => index + 1,
+    );
+
+    return availablePages.slice(0, total).map((pageNumber) => {
+      const number = String(pageNumber).padStart(2, "0");
+
+      return `img/portfolio/webdesign/${number}.jpg`;
+    });
+  }
+
+  /* ========================================
+     05. PROJECT DATA
+
+     작업물 수정은 이곳에서 진행
+
+     name         : 작업물 이름
+     thumbnail    : Finder 썸네일
+     image        : 기본 상세 이미지
+     detailImages : 상세 이미지 슬라이드
+     intro        : 프로젝트 소개
+     role         : 담당 역할
+     tools        : 사용 프로그램 아이콘
+     period       : 제작 기간
+     siteLink     : 실제 사이트 주소
+     planImages   : 기획안 이미지
+  ======================================== */
+
+  const projects = {
     /* ========================================
-       ELEMENTS
+       WEB DESIGN
     ======================================== */
 
-    const page = document.querySelector("#portfolioPage");
+    web: [
+      /* ------------------------------------
+         C.P. COMPANY
+      ------------------------------------ */
 
-    if (!page) return;
+      {
+        name: "C.P. COMPANY",
 
-    const finder = page.querySelector(".portfolio_finder");
-    const items = page.querySelector(".portfolio_items");
-    const title = page.querySelector(".portfolio_current_title");
-    const path = page.querySelector(".portfolio_path");
-    const count = page.querySelector(".portfolio_item_count");
+        thumbnail: "img/portfolio/webdesign/c_p.jpg",
 
-    const prev = page.querySelector(".portfolio_prev");
-    const next = page.querySelector(".portfolio_next");
+        image: "",
 
-    const viewButton = page.querySelector(".portfolio_view_button");
+        /* 상세 팝업 왼쪽 이미지 3장 */
+        detailImages: [
+          "img/portfolio/webdesign/c_p_img_01.png",
+          "img/portfolio/webdesign/c_p_img_02.png",
+          "img/portfolio/webdesign/c_p_img_03.png",
+        ],
+        detailImageFit: "contain",
 
-    const detailOverlay = page.querySelector(".portfolio_detail_overlay");
+        /* 프로젝트 소개 */
+        intro:
+          "2인 팀 프로젝트로 진행한 C.P. COMPANY 브랜드 아카이브 웹사이트입니다. 브랜드 분석부터 기획, 디자인, 웹 구현까지 전 제작 과정에 참여했으며, 팀원과의 지속적인 의견 공유를 통해 일관된 디자인 콘셉트와 사용자 경험을 구현했습니다. 특히 기획안 전체를 직접 제작하며 프로젝트의 방향성과 콘텐츠 구성, 디자인 전략을 체계적으로 구체화했습니다.",
 
-    const searchArea = page.querySelector(".portfolio_search_area");
+        /* 담당 역할 */
+        role: "공동 기획 · 페이지별 디자인 · 웹사이트 제작",
 
-    const searchInput = page.querySelector(".portfolio_search_input");
+        /* 사용 프로그램
+           About 페이지에서 사용한 아이콘 재사용 */
 
-    const sizeRange = page.querySelector(".portfolio_size_range");
+        tools: [
+          {
+            name: "VS Code",
+            src: "./img/about/vscode.png",
+          },
 
-    /* ========================================
-       IMAGE PATH
-    ======================================== */
+          {
+            name: "Premiere Pro",
+            src: "./img/about/pr.png",
+          },
 
-    const imagePath = {
-        folder: "img/portfolio/folder.png",
-        folderSmall: "img/portfolio/folder_small.png",
-        desktop: "img/portfolio/desktop.png",
-        home: "img/portfolio/home.png",
-        cloud: "img/portfolio/cloud.png",
-    };
-
-    /* ========================================
-       FOLDER NAMES
-    ======================================== */
-
-    const folderNames = {
-        desktop: "Desktop",
-        web: "Web Design",
-        graphic: "Graphic Design",
-        detail: "Detail Page",
-        video: "Video",
-    };
-
-    const folderKeys = ["web", "graphic", "detail", "video"];
-
-    /* ========================================
-       PROJECT DATA
-
-       thumbnail : 목록 썸네일
-       image     : 상세 이미지
-       description : 작업물 설명
-       tool      : 사용 프로그램
-       period    : 제작 기간
-       link      : 외부 링크
-    ======================================== */
-
-    const projects = {
-        /* WEB DESIGN */
-
-        web: [
-            {
-                name: "C.P. COMPANY",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "HTML, CSS, JavaScript, Figma",
-                period: "",
-                link: "",
-            },
-            {
-                name: "Personal Portfolio",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "HTML, CSS, JavaScript, Figma",
-                period: "",
-                link: "",
-            },
+          {
+            name: "Figma",
+            src: "./img/about/figma.png",
+          },
         ],
 
-        /* GRAPHIC DESIGN */
+        /* 제작 기간 */
+        period: "2026.11.02 – 2026.11.27",
 
-        graphic: [
-            {
-                name: "Banner Design 01",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "",
-                period: "",
-                link: "",
-            },
-            {
-                name: "Banner Design 02",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "",
-                period: "",
-                link: "",
-            },
-            {
-                name: "Poster Design 01",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "",
-                period: "",
-                link: "",
-            },
-            {
-                name: "Poster Design 02",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "",
-                period: "",
-                link: "",
-            },
-        ],
+        /* 실제 사이트 주소 입력 */
+        siteLink: "https://fkaldus12.github.io/c.p-company/",
 
-        /* DETAIL PAGE */
+        /* 기획안 29장 */
+        planImages: makePlanImages("cp-company", 29),
 
-        detail: [
-            {
-                name: "Detail Page 01",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "",
-                period: "",
-                link: "",
-            },
-            {
-                name: "Detail Page 02",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "",
-                period: "",
-                link: "",
-            },
-        ],
+        planTitle: "C.P COMPANY 기획안",
+      },
 
-        /* VIDEO */
+      /* ------------------------------------
+         PERSONAL PORTFOLIO
 
-        video: [
-            {
-                name: "After Effects",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "After Effects",
-                period: "",
-                link: "",
-            },
-            {
-                name: "Premiere Pro",
-                thumbnail: "",
-                image: "",
-                description: "",
-                tool: "Premiere Pro",
-                period: "",
-                link: "",
-            },
-        ],
-    };
+         상세 팝업 없이 기획안으로 바로 이동
+      ------------------------------------ */
+
+      {
+        name: "기획안",
+
+        thumbnail: "img/portfolio/webdesign/c_p_tum.png",
+
+        image: "",
+
+        openPlanDirectly: true,
+
+        planImages: makePlanImages("personal-portfolio", 29),
+
+        planTitle: "기획안",
+
+        siteLink: "",
+      },
+    ],
 
     /* ========================================
-       CURRENT STATE
+       GRAPHIC DESIGN
     ======================================== */
 
-    let currentFolder = "desktop";
+    graphic: [
+      {
+        name: "MUSINSA BLACK FRIDAY",
 
-    let currentView = "grid";
+        thumbnail: "img/portfolio/graphic/banner03_mockup_001.jpg",
 
-    let history = ["desktop"];
+        detailTitle: "MUSINSA BLACK FRIDAY",
+        detailImages: [
+          "img/portfolio/graphic/banner03_mockup_001.jpg",
+          "img/portfolio/graphic/banner03_mockup_02.jpg",
+          "img/portfolio/graphic/banner03_mockup_003.jpg",
+        ],
+        intro:
+          "할인 혜택을 효과적으로 전달하기 위해 영수증을 모티브로 제작한 배너입니다. 실제 결제 내역과 유사한 레이아웃으로 할인 체감도를 높이고, 무신사 행택 문구와 붉은색을 활용해 혜택이 눈에 띄도록 표현했습니다.",
+        role: "영수증 모티브 · 타이포그래피 · 컬러 대비",
+        period: "개인 프로젝트 · 프로모션 배너 디자인\n제작 기간 : 2일",
+        tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
+      },
 
-    let historyIndex = 0;
+      {
+        name: "MUSINSA DAILY SALE",
 
-    let lastDetailTrigger = null;
+        thumbnail: "img/portfolio/graphic/banner02_mockup_01.jpg",
+
+        detailTitle: "MUSINSA DAILY SALE",
+        detailImages: [
+          "img/portfolio/graphic/banner02_mockup_01.jpg",
+          "img/portfolio/graphic/banner02_mockup_02.jpg",
+          "img/portfolio/graphic/banner02_mockup_03.jpg",
+        ],
+        intro:
+          "매일 달라지는 할인 상품을 조금 더 재미있게 보여주고 싶어 뜯어가는 전단지 디자인을 활용했습니다. 요일마다 다른 상품을 배치해 어떤 상품이 할인되는지 한눈에 확인할 수 있도록 제작했습니다.",
+        role: "페이퍼 텍스처 · 직관적인 정보 전달 · 콜라주",
+        period: "개인 프로젝트 · 프로모션 배너 디자인\n제작 기간 : 2일",
+        tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
+      },
+
+      {
+        name: "MUSINSA DAILY SALE POSTER",
+
+        thumbnail: "img/portfolio/graphic/poster_02.jpg",
+
+        detailTitle: "MUSINSA DAILY SALE",
+        detailImages: [
+          "img/portfolio/graphic/Poster_01.jpg",
+          "img/portfolio/graphic/poster_02.jpg",
+          "img/portfolio/graphic/Poster_03.jpg",
+        ],
+        intro:
+          "장바구니를 메인 오브제로 활용해 플리마켓의 분위기를 직관적으로 표현했습니다. 다양한 패션 아이템을 콜라주 형태로 배치하고, 큼지막한 타이포그래피와 선명한 색상 대비를 더해 자유롭고 활기찬 느낌을 담았습니다.",
+        role: "오브제 콜라주 · 빅 타이포그래피 · 컬러 대비 · 플리마켓",
+        period: "개인 프로젝트 · 프로모션 포스터 디자인\n제작 기간 : 2일",
+        tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
+      },
+
+      {
+        name: "MUSINSA WEEK",
+
+        thumbnail: "img/portfolio/graphic/banner_mockup_01.jpg",
+
+        detailTitle: "MUSINSA WEEK",
+        detailImages: [
+          "img/portfolio/graphic/banner_mockup_03.jpg",
+          "img/portfolio/graphic/banner_mockup_04.jpg",
+          "img/portfolio/graphic/banner_mockup_02.jpg",
+          "img/portfolio/graphic/banner_mockup_01.jpg",
+        ],
+        intro:
+          "다양한 패션과 뷰티 상품을 하나의 패키지에 담아 보여주면 재미있겠다는 생각에서 시작한 디자인입니다. 장난감 패키지처럼 상품을 배치하고 강렬한 오렌지 컬러를 사용해 세일 행사의 활기찬 분위기를 표현했습니다.",
+        role: "패키지 디자인 · 장난감 · 비비드 컬러 · 트렌디",
+        period: "개인 프로젝트 · 프로모션 배너 디자인\n제작 기간 : 2일",
+        tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
+      },
+    ].sort(
+      (a, b) =>
+        Number(b.name === "MUSINSA WEEK") - Number(a.name === "MUSINSA WEEK"),
+    ),
 
     /* ========================================
-       IMAGE ERROR HANDLING
+       DETAIL PAGE
     ======================================== */
 
-    page.querySelectorAll("img").forEach((img) => {
-        img.addEventListener("error", () => {
-            img.style.visibility = "hidden";
-        });
+    detail: [
+      {
+        name: "Detail Page 01",
+
+        thumbnail: "img/portfolio/detail/smile_site.jpg",
+
+        detailTitle: "웃는 남자 이벤트 페이지",
+        detailImages: ["img/portfolio/detail/page_001.jpg"],
+        intro:
+          "영화 속 사라진 그윈플렌의 포스터를 찾는다는 설정을 활용한 CGV 참여형 이벤트 페이지입니다.\n관객이 영화의 이야기를 따라가듯 이벤트에 참여하고, 자연스럽게 경품과 상영관 정보를 확인할 수 있도록 구성했습니다.",
+        role: "영화의 어둡고 미스터리한 분위기를 전달하기 위해 블랙을 중심으로 찢어진 종이 질감과 붉은색 포인트를 활용했습니다.\n단서를 찾아가는 듯한 시각적 연출과 이미지 배치로 영화의 몰입감을 이벤트 페이지까지 확장했습니다.",
+        period: "개인 프로젝트 · 상세페이지 디자인\n제작 기간 : 3일",
+        tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
+      },
+
+      {
+        name: "Detail Page 02",
+
+        thumbnail: "img/portfolio/detail/matin_site.jpg",
+
+        detailTitle: "MATIN KIM 할인 이벤트 페이지",
+        detailImages: ["img/portfolio/detail/page_002.jpg"],
+        intro:
+          "마뗑킴의 최대 80% 할인 프로모션을 소개하는 온라인 이벤트 페이지입니다.\nMD 추천 상품부터 인기 상품, 구매 금액별 사은품까지 단계적으로 배치해 할인 상품과 구매 혜택을 한눈에 확인할 수 있도록 구성했습니다.",
+        role: "브랜드 특유의 미니멀한 분위기를 유지하기 위해 차콜과 베이지를 기본 색상으로 활용했습니다.\n상품은 그리드 형태로 정돈해 쇼핑의 편의성을 높이고, 구매 이벤트 영역에는 강렬한 레드 컬러를 적용해 주요 혜택을 강조했습니다.",
+        period: "개인 프로젝트 · 상세페이지 디자인\n제작 기간 : 1일",
+        tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
+      },
+    ],
+
+    /* ========================================
+       VIDEO
+    ======================================== */
+
+    video: [
+      {
+        name: "After Effects",
+
+        thumbnail: "img/portfolio/video/video_jennie.png",
+        videoTitle: "Motion_Graphic.mp4",
+        videoSrc: "img/portfolio/video/video_jennie01.mp4",
+        intro:
+          "제니의 ‘LIKE JENNIE’ 뮤직비디오를 활용해 음악의 강렬한 분위기를 타이포그래피로 표현한 모션그래픽 작업입니다.",
+        direction:
+          "뮤직비디오의 장면과 리듬에 맞춰 텍스트의 크기와 움직임에 변화를 주고, 강한 대비와 글자 구성을 활용해 역동적인 분위기를 연출했습니다.",
+        role: "개인 프로젝트 · 영상 소스 편집 · 타이포그래피 디자인 · 모션그래픽 제작",
+        tools: [{ name: "After Effects", src: "./img/about/ae.png" }],
+      },
+
+      {
+        name: "Premiere Pro",
+
+        thumbnail: "img/portfolio/video/video_women.png",
+        videoTitle: "Shorts.mp4",
+        videoSrc: "img/portfolio/video/video_women01.mp4",
+        intro:
+          "파르티멘토 우먼의 클리어런스 세일을 알리기 위해 제작한 숏폼 프로모션 영상입니다. 브랜드와 할인 정보를 짧은 영상 안에 담아 전달하는 데 중점을 두었습니다.",
+        direction:
+          "브랜드 이미지와 상품 컷을 중심으로 화면을 구성하고, 세일 문구와 상품 이미지를 순차적으로 보여주어 짧은 시간 안에 핵심 정보가 전달되도록 편집했습니다.",
+        role: "개인 프로젝트 · 콘텐츠 구성 · 이미지 편집 · 영상 디자인 및 편집",
+        tools: [{ name: "Premiere Pro", src: "./img/about/pr.png" }],
+      },
+    ],
+  };
+
+  /* ========================================
+     06. CURRENT STATE
+  ======================================== */
+
+  let currentFolder = "desktop";
+
+  let currentView = "grid";
+
+  let history = ["desktop"];
+
+  let historyIndex = 0;
+
+  /* 마지막으로 클릭한 작업물 */
+  let lastDetailTrigger = null;
+
+  /* 현재 열린 프로젝트 */
+  let currentDetailProject = null;
+
+  /* 상세 이미지 순서 */
+  let currentDetailImageIndex = 0;
+
+  /* 기획안 진입 경로 */
+  let planReturnToDetail = false;
+
+  let videoTransitionTimer = null;
+
+  /* ========================================
+     07. IMAGE ERROR
+  ======================================== */
+
+  page.querySelectorAll("img").forEach((img) => {
+    if (
+      img.classList.contains("portfolio_detail_image") ||
+      img.classList.contains("portfolio_plan_preview_image")
+    ) {
+      return;
+    }
+
+    img.addEventListener("error", () => {
+      img.style.visibility = "hidden";
+    });
+  });
+
+  /* ========================================
+     08. HOME SPARK INTERACTION
+
+     기능이 없는 아이콘 클릭 효과
+  ======================================== */
+
+  function createHomeSpark(event, target) {
+    if (!sparks) return;
+
+    const spark = document.createElement("span");
+
+    spark.className = "home_spark";
+
+    spark.setAttribute("aria-hidden", "true");
+
+    const targetRect = target.getBoundingClientRect();
+
+    const sparksRect = sparks.getBoundingClientRect();
+
+    const isKeyboard = event.type === "keydown" || event.detail === 0;
+
+    const x = isKeyboard
+      ? targetRect.left + targetRect.width / 2
+      : event.clientX;
+
+    const y = isKeyboard
+      ? targetRect.top + targetRect.height / 2
+      : event.clientY;
+
+    spark.style.left = `${x - sparksRect.left}px`;
+
+    spark.style.top = `${y - sparksRect.top}px`;
+
+    /* 선 모양 설정 */
+
+    const angles = [8, 57, 106, 154, 201, 249, 302];
+
+    const lengths = [13, 10, 14, 9, 13, 11, 10];
+
+    const radius = [9, 8, 7, 10, 8, 10, 8];
+
+    const tilts = [2, -5, 4, -2, 6, -3, 1];
+
+    angles.forEach((angle, index) => {
+      const line = document.createElement("i");
+
+      line.style.setProperty("--angle", `${angle}deg`);
+
+      line.style.setProperty("--ray-length", `${lengths[index]}px`);
+
+      line.style.setProperty("--ray-radius", `${radius[index]}px`);
+
+      line.style.setProperty("--tilt", `${tilts[index]}deg`);
+
+      spark.appendChild(line);
     });
 
-    /* ========================================
-       ICLOUD SPARK INTERACTION
+    sparks.appendChild(spark);
 
-       클릭해도 다른 페이지로 이동하지 않음
-    ======================================== */
+    setTimeout(() => {
+      spark.remove();
+    }, 550);
+  }
 
-    function createSpark(button) {
-        button.querySelector(".portfolio_spark")?.remove();
+  /* ========================================
+     09. INACTIVE ICONS
 
-        const spark = document.createElement("span");
+     기능이 없는 아이콘들
+  ======================================== */
 
-        spark.className = "portfolio_spark";
+  const inactiveIcons = [
+    ".icon_grid",
 
-        spark.setAttribute("aria-hidden", "true");
+    ".icon_sort",
 
-        const rayCount = 8;
+    ".icon_share",
 
-        for (let i = 0; i < rayCount; i++) {
-            const ray = document.createElement("i");
+    ".icon_tag",
 
-            const angle = (360 / rayCount) * i;
+    ".icon_more",
 
-            const length = 9 + (i % 3) * 3;
+    ".icon_more_arrow",
 
-            const radius = 7 + (i % 2) * 3;
+    ".portfolio_window_yellow",
 
-            ray.style.setProperty("--angle", `${angle}deg`);
+    ".portfolio_window_green",
+  ];
 
-            ray.style.setProperty("--ray-length", `${length}px`);
+  const inactiveControls = new Set();
 
-            ray.style.setProperty("--ray-radius", `${radius}px`);
+  page.querySelectorAll(inactiveIcons.join(", ")).forEach((icon) => {
+    const control = icon.closest(".portfolio_inactive_control") || icon;
 
-            spark.appendChild(ray);
+    inactiveControls.add(control);
+  });
+
+  inactiveControls.forEach((control) => {
+    control.style.cursor = "default";
+
+    control.setAttribute("aria-disabled", "true");
+
+    if (control.tagName !== "BUTTON") {
+      control.setAttribute("role", "button");
+
+      control.setAttribute("tabindex", "0");
+    }
+
+    control.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      createHomeSpark(event, control);
+    });
+
+    if (control.tagName !== "BUTTON") {
+      control.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") {
+          return;
         }
 
-        button.appendChild(spark);
+        event.preventDefault();
 
-        setTimeout(() => {
-            spark.remove();
-        }, 650);
+        createHomeSpark(event, control);
+      });
+    }
+  });
+
+  /* ========================================
+     10. GET CURRENT ITEMS
+  ======================================== */
+
+  function getCurrentItems() {
+    if (currentFolder === "desktop") {
+      return folderKeys.map((key) => ({
+        type: "folder",
+
+        key: key,
+
+        name: folderNames[key],
+      }));
     }
 
-    /* ========================================
-       GET CURRENT ITEMS
-    ======================================== */
+    return (projects[currentFolder] || []).map((project) => ({
+      ...project,
 
-    function getCurrentItems() {
-        if (currentFolder === "desktop") {
-            return folderKeys.map((key) => ({
-                type: "folder",
+      type: "project",
 
-                key: key,
+      category: currentFolder,
+    }));
+  }
 
-                name: folderNames[key],
-            }));
-        }
+  /* ========================================
+     11. FOLDER FALLBACK
+  ======================================== */
 
-        return (projects[currentFolder] || []).map((project) => ({
-            ...project,
+  function createFolderFallback() {
+    const fallback = document.createElement("span");
 
-            type: "project",
+    fallback.className = "portfolio_folder_fallback";
 
-            category: currentFolder,
-        }));
-    }
+    fallback.setAttribute("aria-hidden", "true");
 
-    /* ========================================
-       FALLBACK IMAGES
-    ======================================== */
+    return fallback;
+  }
 
-    function createFolderFallback() {
-        const fallback = document.createElement("span");
+  /* ========================================
+     12. FILE FALLBACK
+  ======================================== */
 
-        fallback.className = "portfolio_folder_fallback";
+  function createFileFallback() {
+    const fallback = document.createElement("span");
 
-        return fallback;
-    }
+    fallback.className = "portfolio_file_fallback";
 
-    function createFileFallback() {
-        const fallback = document.createElement("span");
+    fallback.textContent = "▤";
 
-        fallback.className = "portfolio_file_fallback";
+    fallback.setAttribute("aria-hidden", "true");
 
-        fallback.textContent = "▤";
+    return fallback;
+  }
 
-        return fallback;
-    }
+  /* ========================================
+     13. RENDER ITEMS
+  ======================================== */
 
-    /* ========================================
-       RENDER ITEMS
-    ======================================== */
+  function renderItems() {
+    /* 현재 카테고리 저장 */
+    items.dataset.category = currentFolder;
+    items.parentElement.classList.toggle(
+      "is-graphic",
+      currentFolder === "graphic",
+    );
 
-    function renderItems() {
-        items.replaceChildren();
+    items.replaceChildren();
 
-        const keyword = searchInput.value.trim().toLowerCase();
+    const keyword = searchInput.value.trim().toLowerCase();
 
-        const currentItems = getCurrentItems().filter((item) =>
-            item.name.toLowerCase().includes(keyword),
+    const currentItems = getCurrentItems().filter((item) =>
+      item.name.toLowerCase().includes(keyword),
+    );
+
+    currentItems.forEach((item) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.className = "portfolio_item";
+
+      /* 이미지 영역 */
+      const imageBox = document.createElement("span");
+
+      imageBox.className = "portfolio_item_image";
+
+      /* 이름 */
+      const name = document.createElement("span");
+
+      name.className = "portfolio_item_name";
+
+      name.textContent = item.name;
+
+      /* 이미지 경로 */
+      const imageSrc =
+        item.type === "folder"
+          ? imagePath.folder
+          : item.thumbnail || item.image;
+
+      function showFallback() {
+        imageBox.replaceChildren(
+          item.type === "folder"
+            ? createFolderFallback()
+            : createFileFallback(),
         );
+      }
 
-        currentItems.forEach((item) => {
-            const button = document.createElement("button");
+      if (imageSrc) {
+        const image = document.createElement("img");
 
-            button.type = "button";
+        image.alt = "";
 
-            button.className = "portfolio_item";
+        image.addEventListener("error", showFallback, { once: true });
 
-            /* 이미지 공간 */
-            const imageBox = document.createElement("span");
+        imageBox.appendChild(image);
 
-            imageBox.className = "portfolio_item_image";
+        image.src = imageSrc;
+      } else {
+        showFallback();
+      }
 
-            /* 이름 */
-            const name = document.createElement("span");
+      button.append(imageBox, name);
 
-            name.className = "portfolio_item_name";
+      /* ========================================
+         ITEM CLICK
+      ======================================== */
 
-            name.textContent = item.name;
+      button.addEventListener("click", (event) => {
+        // 파일/폴더 선택은 Finder 안에서 처리하고 Portfolio 바깥 클릭 닫기에 전파하지 않음
+        event.stopPropagation();
 
-            /* 이미지 경로 */
-            const imageSrc =
-                item.type === "folder" ? imagePath.folder : item.thumbnail || item.image;
+        /* 폴더 선택 */
+        if (item.type === "folder") {
+          goToFolder(item.key);
 
-            /* 이미지 출력 */
-            if (imageSrc) {
-                const image = document.createElement("img");
+          return;
+        }
 
-                image.src = imageSrc;
+        /* 마지막 클릭 위치 기억 */
+        lastDetailTrigger = button;
 
-                image.alt = "";
+        /* Personal Portfolio는 기획안으로 바로 이동 */
+        if (item.openPlanDirectly) {
+          openPlanDirectly(item);
 
-                image.addEventListener(
-                    "error",
-                    () => {
-                        if (item.type === "folder") {
-                            imageBox.replaceChildren(createFolderFallback());
-                        } else {
-                            imageBox.replaceChildren(createFileFallback());
-                        }
-                    },
-                    { once: true },
-                );
+          return;
+        }
 
-                imageBox.appendChild(image);
-            } else {
-                if (item.type === "folder") {
-                    imageBox.appendChild(createFolderFallback());
-                } else {
-                    imageBox.appendChild(createFileFallback());
-                }
-            }
+        /* 일반 작업물 상세 팝업 */
+        openDetail(item);
+      });
 
-            button.append(imageBox, name);
+      items.appendChild(button);
+    });
 
-            /* 폴더 / 작업물 클릭 */
-            button.addEventListener("click", () => {
-                if (item.type === "folder") {
-                    goToFolder(item.key);
-                } else {
-                    lastDetailTrigger = button;
+    /* 검색 결과 없음 */
+    if (currentItems.length === 0) {
+      const empty = document.createElement("p");
 
-                    openDetail(item);
-                }
-            });
+      empty.className = "portfolio_empty";
 
-            items.appendChild(button);
+      empty.textContent = "No items";
+
+      items.appendChild(empty);
+    }
+
+    /* 아이템 개수 */
+    count.textContent = `${currentItems.length} ${
+      currentItems.length === 1 ? "item" : "items"
+    }`;
+  }
+
+  /* ========================================
+     14. RENDER PATH
+  ======================================== */
+
+  function renderPath() {
+    path.replaceChildren();
+
+    function addPath(iconSrc, label, callback) {
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      const image = document.createElement("img");
+
+      image.alt = "";
+
+      image.addEventListener("error", () => {
+        image.style.visibility = "hidden";
+      });
+
+      image.src = iconSrc;
+
+      const text = document.createElement("span");
+
+      text.textContent = label;
+
+      button.append(image, text);
+
+      button.addEventListener("click", callback);
+
+      path.appendChild(button);
+    }
+
+    function addArrow() {
+      const arrow = document.createElement("span");
+
+      arrow.className = "portfolio_path_arrow";
+
+      arrow.textContent = "›";
+
+      path.appendChild(arrow);
+    }
+
+    /* Home */
+    addPath(imagePath.home, "Home", () => goToFolder("desktop"));
+
+    addArrow();
+
+    /* Desktop */
+    addPath(imagePath.desktop, "Desktop", () => goToFolder("desktop"));
+
+    /* 현재 폴더 */
+    if (currentFolder !== "desktop") {
+      addArrow();
+
+      addPath(imagePath.folderSmall, folderNames[currentFolder], () =>
+        goToFolder(currentFolder),
+      );
+    }
+  }
+
+  /* ========================================
+     15. PREVIOUS / NEXT STATE
+  ======================================== */
+
+  function updateHistoryButtons() {
+    const isPrevDisabled = historyIndex <= 0;
+
+    const isNextDisabled = historyIndex >= history.length - 1;
+
+    prev.disabled = false;
+
+    next.disabled = false;
+
+    prev.setAttribute("aria-disabled", String(isPrevDisabled));
+
+    next.setAttribute("aria-disabled", String(isNextDisabled));
+  }
+
+  /* ========================================
+     16. GO TO FOLDER
+  ======================================== */
+
+  function goToFolder(folder, saveHistory = true) {
+    if (!folderNames[folder]) return;
+
+    /* HISTORY */
+    if (saveHistory && folder !== currentFolder) {
+      history = history.slice(0, historyIndex + 1);
+
+      history.push(folder);
+
+      historyIndex = history.length - 1;
+    }
+
+    currentFolder = folder;
+
+    /* 검색 초기화 */
+    searchInput.value = "";
+
+    searchArea.hidden = true;
+
+    /* 제목 변경 */
+    title.textContent = folderNames[folder];
+
+    /* 사이드바 선택 상태 */
+    page
+      .querySelectorAll(".portfolio_category[data-folder]")
+      .forEach((button) => {
+        button.classList.toggle("is_active", button.dataset.folder === folder);
+      });
+
+    /* 목록 갱신 */
+    renderItems();
+
+    renderPath();
+
+    /* 스크롤 초기화 */
+    page.querySelector(".portfolio_content").scrollTop = 0;
+
+    /* 이전 / 다음 버튼 */
+    updateHistoryButtons();
+  }
+
+  /* ========================================
+     17. EXTERNAL LINK
+  ======================================== */
+
+  function setExternalLink(element, url) {
+    if (!element) return;
+
+    element.hidden = false;
+
+    element.href = url || "#";
+
+    element.dataset.linkReady = url ? "true" : "false";
+
+    element.classList.toggle("is-disabled", !url);
+
+    element.setAttribute("aria-disabled", String(!url));
+  }
+
+  /* ========================================
+     18. RENDER TOOLS
+  ======================================== */
+
+  function renderTools(project) {
+    if (!detailTools) return;
+
+    detailTools.replaceChildren();
+
+    const tools = project.tools || [];
+
+    tools.forEach((tool) => {
+      const image = document.createElement("img");
+
+      image.src = tool.src;
+
+      image.alt = tool.name;
+
+      image.title = tool.name;
+
+      image.addEventListener(
+        "error",
+        () => {
+          image.style.display = "none";
+        },
+        { once: true },
+      );
+
+      detailTools.appendChild(image);
+    });
+  }
+
+  /* ========================================
+     19. DETAIL IMAGE
+  ======================================== */
+
+  function setDetailImage(src, name) {
+    detailImage.hidden = !src;
+
+    detailPlaceholder.hidden = !!src;
+
+    detailImage.alt = name || "";
+
+    detailImage.style.visibility = "visible";
+
+    detailImage.onerror = () => {
+      detailImage.hidden = true;
+
+      detailPlaceholder.hidden = false;
+    };
+
+    if (src) {
+      detailImage.src = src;
+    } else {
+      detailImage.removeAttribute("src");
+    }
+  }
+
+  /* ========================================
+     20. DETAIL IMAGE SLIDER
+  ======================================== */
+
+  function updateDetailImage() {
+    if (!currentDetailProject) return;
+
+    const images = currentDetailProject.detailImages || [];
+
+    detailNext.hidden = images.length < 2;
+    detailPreviousImage.hidden = images.length < 2;
+
+    /* 이미지가 없는 경우 */
+    if (images.length === 0) {
+      setDetailImage(
+        currentDetailProject.image || "",
+        currentDetailProject.name,
+      );
+
+      return;
+    }
+
+    currentDetailImageIndex = currentDetailImageIndex % images.length;
+
+    setDetailImage(images[currentDetailImageIndex], currentDetailProject.name);
+  }
+
+  /* ========================================
+     21. DETAIL OPEN
+  ======================================== */
+
+  function openDetail(project) {
+    window.clearTimeout(videoTransitionTimer);
+    videoPlayButton.disabled = false;
+    videoIntro.classList.remove("is-leaving");
+    currentDetailProject = project;
+
+    currentDetailImageIndex = 0;
+
+    /* 제목 */
+    detailTitle.textContent = project.detailTitle || project.name;
+    const detailPageIndex =
+      project.category === "detail"
+        ? projects.detail.findIndex((item) => item.name === project.name) + 1
+        : 0;
+    const isVideoProject = project.category === "video";
+    detailFileName.hidden = !detailPageIndex && !isVideoProject;
+    detailFileName.textContent = detailPageIndex
+      ? `Detail_0${detailPageIndex}.jpg`
+      : isVideoProject
+        ? project.videoTitle
+        : "";
+    videoNextButton.hidden = !isVideoProject;
+    detailWindow.classList.toggle("is-video", isVideoProject);
+    detailContent.hidden = isVideoProject;
+    videoIntro.hidden = !isVideoProject;
+    videoPlayback.hidden = true;
+    videoElement.pause();
+    videoElement.removeAttribute("src");
+    videoElement.load();
+
+    if (isVideoProject) {
+      videoIntroText.textContent = project.intro;
+      videoDirection.textContent = project.direction;
+      videoRole.textContent = project.role;
+      videoTools.replaceChildren();
+      (project.tools || []).forEach((tool) => {
+        const image = document.createElement("img");
+        image.src = tool.src;
+        image.alt = tool.name;
+        videoTools.appendChild(image);
+      });
+    }
+
+    /* 제작 기간 */
+    detailPeriod.textContent = project.period || "";
+
+    /* 프로젝트 소개 */
+    detailDescription.textContent = project.intro || project.description || "";
+
+    /* 담당 역할 */
+    detailRole.textContent = project.role || "";
+    detailRoleHeading.textContent =
+      project.category === "graphic"
+        ? "Design Keyword"
+        : project.category === "detail"
+          ? "DESIGN CONCEPT"
+          : "My Role";
+
+    /* 사용 프로그램 */
+    renderTools(project);
+
+    /* 왼쪽 이미지 */
+    updateDetailImage();
+    detailScroll.scrollTop = 0;
+
+    /* 사이트 바로가기 */
+    setExternalLink(detailSiteLink, project.siteLink || project.link || "");
+
+    /* 기획안 버튼 */
+    detailPlanButton.hidden =
+      !project.planImages || project.planImages.length === 0;
+
+    const isGraphicProject = project.category === "graphic";
+    const isDetailPageProject = project.category === "detail";
+    detailInfo.classList.toggle(
+      "is-cp-company",
+      project.name === "C.P. COMPANY",
+    );
+    detailActions.classList.toggle("is-graphic", isGraphicProject);
+    detailActions.classList.toggle("is-detail-page", isDetailPageProject);
+    detailVisual.classList.toggle("is-scrollable", isDetailPageProject);
+    detailVisual.classList.toggle("is-graphic", isGraphicProject);
+    detailVisual.classList.toggle(
+      "is-contain",
+      project.detailImageFit === "contain",
+    );
+    detailSiteLink.hidden =
+      isGraphicProject || isDetailPageProject || isVideoProject;
+    detailPreviousWork.hidden = !isGraphicProject;
+    detailNextWork.hidden = !(isGraphicProject || isDetailPageProject);
+    detailPlanButton.hidden =
+      isGraphicProject ||
+      isDetailPageProject ||
+      isVideoProject ||
+      detailPlanButton.hidden;
+
+    /* 기획안 화면 초기화 */
+    planOverlay.hidden = true;
+
+    page.classList.remove("is-plan-open");
+
+    /* 상세 팝업 열기 */
+    detailOverlay.hidden = false;
+
+    /* X 버튼 포커스 */
+    detailClose.focus({
+      preventScroll: true,
+    });
+  }
+
+  /* ========================================
+     22. DETAIL CLOSE
+  ======================================== */
+
+  function closeDetail() {
+    window.clearTimeout(videoTransitionTimer);
+    videoPlayButton.disabled = false;
+    videoElement.pause();
+    detailOverlay.hidden = true;
+
+    /* 기존 Finder로 복귀 */
+    if (lastDetailTrigger && lastDetailTrigger.isConnected) {
+      lastDetailTrigger.focus({
+        preventScroll: true,
+      });
+    }
+  }
+
+  /* ========================================
+     23. PLAN PREVIEW IMAGE
+  ======================================== */
+
+  function setPlanPreview(src) {
+    planPreview.hidden = !src;
+
+    planPreviewPlaceholder.hidden = !!src;
+
+    planPreview.style.visibility = "visible";
+
+    planPreview.onerror = () => {
+      planPreview.hidden = true;
+
+      planPreviewPlaceholder.hidden = false;
+    };
+
+    if (src) {
+      planPreview.src = src;
+    } else {
+      planPreview.removeAttribute("src");
+    }
+  }
+
+  /* ========================================
+     24. PLAN PAGE RENDER
+
+     기획안 썸네일 총 29개
+  ======================================== */
+
+  function renderPlan(project) {
+    planThumbnails.replaceChildren();
+
+    const images = project.planImages || [];
+
+    /* 제목 */
+    planTitle.textContent = project.planTitle || `${project.name} 기획안`;
+
+    /* 사이트 바로가기 */
+    setExternalLink(planSiteLink, project.siteLink || project.link || "");
+
+    /* ========================================
+       썸네일 29개 생성
+    ======================================== */
+
+    images.forEach((src, index) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+
+      button.className = "portfolio_plan_thumbnail";
+
+      /* 첫 번째 썸네일 선택 */
+      if (index === 0) {
+        button.classList.add("is_active");
+      }
+
+      /* 썸네일 이미지 */
+      const image = document.createElement("img");
+
+      image.src = src;
+
+      image.alt = `기획안 페이지 ${index + 1}`;
+
+      image.addEventListener(
+        "error",
+        () => {
+          image.style.visibility = "hidden";
+        },
+        { once: true },
+      );
+
+      button.appendChild(image);
+
+      /* ========================================
+         THUMBNAIL CLICK
+      ======================================== */
+
+      button.addEventListener("click", () => {
+        planThumbnails
+          .querySelectorAll(".portfolio_plan_thumbnail")
+          .forEach((thumbnail) => {
+            thumbnail.classList.remove("is_active");
+          });
+
+        button.classList.add("is_active");
+
+        /* 오른쪽 큰 이미지 변경 */
+        setPlanPreview(src);
+      });
+
+      planThumbnails.appendChild(button);
+    });
+
+    /* 첫 번째 이미지 기본 표시 */
+    setPlanPreview(images[0] || "");
+
+    /* 목록 맨 위로 */
+    planThumbnails.scrollTop = 0;
+  }
+
+  /* ========================================
+     25. OPEN PLAN FROM DETAIL
+
+     C.P. COMPANY 상세페이지에서 진입
+  ======================================== */
+
+  function openPlan() {
+    if (!currentDetailProject) return;
+
+    if (!currentDetailProject.planImages?.length) return;
+
+    planReturnToDetail = true;
+
+    /* 기획안 데이터 생성 */
+    renderPlan(currentDetailProject);
+
+    /* 상세 팝업 숨김 */
+    detailOverlay.hidden = true;
+
+    /* Finder 숨김 */
+    page.classList.add("is-plan-open");
+
+    /* 기획안 표시 */
+    planOverlay.hidden = false;
+
+    planClose.focus({
+      preventScroll: true,
+    });
+  }
+
+  /* ========================================
+     26. OPEN PLAN DIRECTLY
+
+     Personal Portfolio 클릭 시
+     상세 팝업 없이 바로 기획안 표시
+  ======================================== */
+
+  function openPlanDirectly(project) {
+    currentDetailProject = project;
+
+    planReturnToDetail = false;
+
+    /* 기획안 데이터 생성 */
+    renderPlan(project);
+
+    /* 상세 팝업 닫기 */
+    detailOverlay.hidden = true;
+
+    /* Finder 숨김 */
+    page.classList.add("is-plan-open");
+
+    /* 기획안 표시 */
+    planOverlay.hidden = false;
+
+    planClose.focus({
+      preventScroll: true,
+    });
+  }
+
+  /* ========================================
+     27. CLOSE PLAN
+
+     C.P. COMPANY:
+     상세 팝업으로 복귀
+
+     Personal Portfolio:
+     Finder로 복귀
+  ======================================== */
+
+  function closePlan() {
+    planOverlay.hidden = true;
+
+    page.classList.remove("is-plan-open");
+
+    if (planReturnToDetail) {
+      detailOverlay.hidden = false;
+
+      detailClose.focus({
+        preventScroll: true,
+      });
+    } else {
+      detailOverlay.hidden = true;
+
+      if (lastDetailTrigger && lastDetailTrigger.isConnected) {
+        lastDetailTrigger.focus({
+          preventScroll: true,
         });
+      }
+    }
+  }
 
-        /* 검색 결과 없음 */
-        if (currentItems.length === 0) {
-            const empty = document.createElement("p");
+  /* ========================================
+     28. SIDEBAR CLICK
+  ======================================== */
 
-            empty.className = "portfolio_empty";
+  page
+    .querySelectorAll(".portfolio_category[data-folder]")
+    .forEach((button) => {
+      button.addEventListener("click", (event) => {
+        const folder = button.dataset.folder;
 
-            empty.textContent = "No items";
+        /* iCloud Drive */
 
-            items.appendChild(empty);
+        if (folder === "archive") {
+          event.preventDefault();
+
+          createHomeSpark(event, button);
+
+          return;
         }
 
-        /* 아이템 개수 */
-        count.textContent = `${currentItems.length} ${
-            currentItems.length === 1 ? "item" : "items"
-        }`;
+        /* 일반 폴더 이동 */
+        goToFolder(folder);
+      });
+    });
+
+  /* ========================================
+     29. HOME CLICK
+  ======================================== */
+
+  page.querySelector(".portfolio_home").addEventListener("click", () => {
+    goToFolder("desktop");
+  });
+
+  /* ========================================
+     30. RED WINDOW BUTTON
+  ======================================== */
+
+  page
+    .querySelector(".portfolio_window_close")
+    .addEventListener("click", () => {
+      goToFolder("desktop");
+    });
+
+  /* ========================================
+     31. PREVIOUS
+  ======================================== */
+
+  prev.addEventListener("click", (event) => {
+    if (historyIndex <= 0) {
+      createHomeSpark(event, prev);
+
+      return;
     }
 
-    /* ========================================
-       RENDER PATH
-    ======================================== */
+    historyIndex--;
 
-    function renderPath() {
-        path.replaceChildren();
+    goToFolder(history[historyIndex], false);
+  });
 
-        function addPath(iconSrc, label, callback) {
-            const button = document.createElement("button");
+  /* ========================================
+     32. NEXT
+  ======================================== */
 
-            button.type = "button";
+  next.addEventListener("click", (event) => {
+    if (historyIndex >= history.length - 1) {
+      createHomeSpark(event, next);
 
-            const image = document.createElement("img");
-
-            image.src = iconSrc;
-
-            image.alt = "";
-
-            const text = document.createElement("span");
-
-            text.textContent = label;
-
-            image.addEventListener("error", () => {
-                image.style.visibility = "hidden";
-            });
-
-            button.append(image, text);
-
-            button.addEventListener("click", callback);
-
-            path.appendChild(button);
-        }
-
-        function addArrow() {
-            const arrow = document.createElement("span");
-
-            arrow.className = "portfolio_path_arrow";
-
-            arrow.textContent = "›";
-
-            path.appendChild(arrow);
-        }
-
-        /* HOME */
-        addPath(imagePath.home, "Home", () => goToFolder("desktop"));
-
-        addArrow();
-
-        /* DESKTOP */
-        addPath(imagePath.desktop, "Desktop", () => goToFolder("desktop"));
-
-        /* CURRENT FOLDER */
-        if (currentFolder !== "desktop") {
-            addArrow();
-
-            addPath(imagePath.folderSmall, folderNames[currentFolder], () =>
-                goToFolder(currentFolder),
-            );
-        }
+      return;
     }
 
-    /* ========================================
-       GO TO FOLDER
-    ======================================== */
+    historyIndex++;
 
-    function goToFolder(folder, saveHistory = true) {
-        if (!folderNames[folder]) return;
+    goToFolder(history[historyIndex], false);
+  });
 
-        /* HISTORY */
-        if (saveHistory && folder !== currentFolder) {
-            history = history.slice(0, historyIndex + 1);
+  /* ========================================
+     33. GRID / LIST
+  ======================================== */
 
-            history.push(folder);
+  viewButton.setAttribute("aria-pressed", "false");
 
-            historyIndex = history.length - 1;
-        }
+  viewButton.addEventListener("click", () => {
+    currentView = currentView === "grid" ? "list" : "grid";
 
-        currentFolder = folder;
+    items.classList.toggle("is_list", currentView === "list");
 
-        /* SEARCH RESET */
+    viewButton.setAttribute("aria-pressed", String(currentView === "list"));
+  });
+
+  /* ========================================
+     34. SEARCH BUTTON
+  ======================================== */
+
+  page
+    .querySelector(".portfolio_search_button")
+    .addEventListener("click", () => {
+      searchArea.hidden = !searchArea.hidden;
+
+      if (!searchArea.hidden) {
+        searchInput.focus();
+      } else {
         searchInput.value = "";
 
-        searchArea.hidden = true;
-
-        /* TITLE */
-        title.textContent = folderNames[folder];
-
-        /* SIDEBAR ACTIVE */
-        page.querySelectorAll(".portfolio_category[data-folder]").forEach((button) => {
-            button.classList.toggle("is_active", button.dataset.folder === folder);
-        });
-
-        /* RENDER */
         renderItems();
+      }
+    });
 
-        renderPath();
+  /* ========================================
+     35. SEARCH INPUT
+  ======================================== */
 
-        /* SCROLL RESET */
-        page.querySelector(".portfolio_content").scrollTop = 0;
+  searchInput.addEventListener("input", () => {
+    renderItems();
+  });
 
-        /* HISTORY BUTTONS */
-        prev.disabled = historyIndex <= 0;
+  /* ========================================
+     36. FOLDER SIZE RANGE
 
-        next.disabled = historyIndex >= history.length - 1;
+     80px ~ 150px
+  ======================================== */
+
+  function updateFolderSize() {
+    const folderSize = Number(sizeRange.value);
+
+    finder.style.setProperty("--folder-width", `${folderSize}px`);
+
+    sizeRange.setAttribute("aria-valuenow", String(folderSize));
+  }
+
+  sizeRange.addEventListener("input", updateFolderSize);
+
+  updateFolderSize();
+
+  /* ========================================
+     37. DETAIL IMAGE NEXT
+  ======================================== */
+
+  detailNext.addEventListener("click", () => {
+    const images = currentDetailProject?.detailImages || [];
+
+    if (images.length < 2) return;
+
+    currentDetailImageIndex = (currentDetailImageIndex + 1) % images.length;
+
+    updateDetailImage();
+  });
+
+  detailPreviousImage.addEventListener("click", () => {
+    const images = currentDetailProject?.detailImages || [];
+
+    if (images.length < 2) return;
+
+    currentDetailImageIndex =
+      (currentDetailImageIndex - 1 + images.length) % images.length;
+
+    updateDetailImage();
+  });
+
+  /* ========================================
+     38. DETAIL PLAN BUTTON
+  ======================================== */
+
+  detailPlanButton.addEventListener("click", openPlan);
+
+  function movePortfolioProject(direction) {
+    const category = currentDetailProject?.category;
+    if (category !== "graphic" && category !== "detail" && category !== "video")
+      return;
+
+    const categoryProjects = projects[category];
+    const currentIndex = categoryProjects.findIndex(
+      (project) => project.name === currentDetailProject.name,
+    );
+    if (currentIndex < 0 || categoryProjects.length < 2) return;
+
+    const nextIndex =
+      (currentIndex + direction + categoryProjects.length) %
+      categoryProjects.length;
+    const nextProject = {
+      ...categoryProjects[nextIndex],
+      type: "project",
+      category,
+    };
+    lastDetailTrigger = null;
+
+    detailOverlay.classList.remove("is-switching");
+    void detailOverlay.offsetWidth;
+    detailOverlay.classList.add("is-switching");
+
+    openDetail(nextProject);
+  }
+
+  detailPreviousWork.addEventListener("click", () => movePortfolioProject(-1));
+  detailNextWork.addEventListener("click", () => movePortfolioProject(1));
+
+  videoNextButton.addEventListener("click", () => movePortfolioProject(1));
+
+  videoPlayButton.addEventListener("click", () => {
+    if (!currentDetailProject?.videoSrc) return;
+    if (videoPlayButton.disabled) return;
+
+    videoPlayButton.disabled = true;
+    videoIntro.classList.add("is-leaving");
+
+    videoTransitionTimer = window.setTimeout(() => {
+      videoElement.src = currentDetailProject.videoSrc;
+      videoIntro.hidden = true;
+      videoIntro.classList.remove("is-leaving");
+      videoPlayback.hidden = false;
+      videoElement.load();
+      videoElement.play().catch(() => {});
+      videoPlayButton.disabled = false;
+    }, 280);
+  });
+
+  /* ========================================
+     39. DETAIL CLOSE X
+  ======================================== */
+
+  detailClose.addEventListener("click", closeDetail);
+
+  /* ========================================
+     40. PLAN CLOSE X
+  ======================================== */
+
+  planClose.addEventListener("click", closePlan);
+
+  planOverlay.addEventListener("click", (event) => {
+    if (event.target !== planOverlay) return;
+
+    planReturnToDetail = false;
+    closePlan();
+    goToFolder("web");
+  });
+
+  /* ========================================
+     41. DETAIL BACKGROUND CLICK
+  ======================================== */
+
+  detailOverlay.addEventListener("click", (event) => {
+    if (event.target === detailOverlay) {
+      closeDetail();
+    }
+  });
+
+  /* ========================================
+     42. EXTERNAL LINK
+
+     주소가 없으면 이동 방지
+  ======================================== */
+
+  [detailSiteLink, planSiteLink].forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (link.dataset.linkReady !== "true") {
+        event.preventDefault();
+      }
+    });
+  });
+
+  /* ========================================
+     43. ESC KEY
+
+     Plan → Detail → Search 순서로 닫기
+  ======================================== */
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+
+    /* 기획안 */
+    if (!planOverlay.hidden) {
+      closePlan();
+
+      return;
     }
 
-    /* ========================================
-       DETAIL OPEN
-    ======================================== */
+    /* 상세 팝업 */
+    if (!detailOverlay.hidden) {
+      closeDetail();
 
-    function openDetail(project) {
-        const detailImage = page.querySelector(".portfolio_detail_image");
-
-        const placeholder = page.querySelector(".portfolio_detail_placeholder");
-
-        const detailMeta = page.querySelector(".portfolio_detail_meta");
-
-        const detailLink = page.querySelector(".portfolio_detail_link");
-
-        /* TITLE */
-        page.querySelector("#portfolioDetailTitle").textContent = project.name;
-
-        /* CATEGORY */
-        page.querySelector(".portfolio_detail_category").textContent =
-            folderNames[project.category];
-
-        /* NAME */
-        page.querySelector(".portfolio_detail_name").textContent = project.name;
-
-        /* DESCRIPTION */
-        page.querySelector(".portfolio_detail_description").textContent = project.description || "";
-
-        /* IMAGE */
-        detailImage.hidden = !project.image;
-
-        placeholder.hidden = !!project.image;
-
-        detailImage.alt = project.name;
-
-        detailImage.onerror = () => {
-            detailImage.hidden = true;
-
-            placeholder.hidden = false;
-        };
-
-        if (project.image) {
-            detailImage.src = project.image;
-        } else {
-            detailImage.removeAttribute("src");
-        }
-
-        /* PROJECT INFORMATION */
-        detailMeta.replaceChildren();
-
-        function addMeta(label, value) {
-            if (!value) return;
-
-            const row = document.createElement("div");
-
-            const dt = document.createElement("dt");
-
-            const dd = document.createElement("dd");
-
-            dt.textContent = label;
-
-            dd.textContent = value;
-
-            row.append(dt, dd);
-
-            detailMeta.appendChild(row);
-        }
-
-        addMeta("Tool", project.tool);
-
-        addMeta("Period", project.period);
-
-        /* PROJECT LINK */
-        if (project.link) {
-            detailLink.href = project.link;
-
-            detailLink.hidden = false;
-        } else {
-            detailLink.removeAttribute("href");
-
-            detailLink.hidden = true;
-        }
-
-        /* 기존 Finder 화면 유지 */
-        finder.inert = true;
-
-        detailOverlay.hidden = false;
-
-        page.querySelector(".portfolio_detail_back").focus({ preventScroll: true });
+      return;
     }
 
-    /* ========================================
-       DETAIL CLOSE
-    ======================================== */
+    /* 검색창 */
+    if (!searchArea.hidden) {
+      searchArea.hidden = true;
 
-    function closeDetail(restoreFocus = true) {
-        detailOverlay.hidden = true;
+      searchInput.value = "";
 
-        finder.inert = false;
-
-        if (restoreFocus && lastDetailTrigger) {
-            lastDetailTrigger.focus({
-                preventScroll: true,
-            });
-        }
+      renderItems();
     }
+  });
 
-    /* ========================================
-       SIDEBAR CLICK
-    ======================================== */
+  /* ========================================
+     44. INITIALIZE
+  ======================================== */
 
-    page.querySelectorAll(".portfolio_category[data-folder]").forEach((button) => {
-        button.addEventListener("click", () => {
-            const folder = button.dataset.folder;
-
-            /* ICLOUD
-               다른 화면으로 이동하지 않음 */
-
-            if (folder === "archive") {
-                createSpark(button);
-
-                return;
-            }
-
-            goToFolder(folder);
-        });
-    });
-
-    /* ========================================
-       HOME
-       Desktop 첫 화면으로 복귀
-    ======================================== */
-
-    page.querySelector(".portfolio_home").addEventListener("click", () => {
-        goToFolder("desktop");
-    });
-
-    /* ========================================
-       RED WINDOW BUTTON
-    ======================================== */
-
-    page.querySelector(".portfolio_window_close").addEventListener("click", () => {
-        goToFolder("desktop");
-    });
-
-    /* ========================================
-       PREVIOUS / NEXT
-    ======================================== */
-
-    prev.addEventListener("click", () => {
-        if (historyIndex <= 0) return;
-
-        historyIndex--;
-
-        goToFolder(history[historyIndex], false);
-    });
-
-    next.addEventListener("click", () => {
-        if (historyIndex >= history.length - 1) return;
-
-        historyIndex++;
-
-        goToFolder(history[historyIndex], false);
-    });
-
-    /* ========================================
-       VIEW BUTTON
-       Grid / List 전환
-    ======================================== */
-
-    viewButton.addEventListener("click", () => {
-        currentView = currentView === "grid" ? "list" : "grid";
-
-        items.classList.toggle("is_list", currentView === "list");
-
-        viewButton.setAttribute("aria-pressed", String(currentView === "list"));
-    });
-
-    /* ========================================
-       SEARCH BUTTON
-    ======================================== */
-
-    page.querySelector(".portfolio_search_button").addEventListener("click", () => {
-        searchArea.hidden = !searchArea.hidden;
-
-        if (!searchArea.hidden) {
-            searchInput.focus();
-        } else {
-            searchInput.value = "";
-
-            renderItems();
-        }
-    });
-
-    /* ========================================
-       SEARCH INPUT
-    ======================================== */
-
-    searchInput.addEventListener("input", () => {
-        renderItems();
-    });
-
-    /* ========================================
-       ICON SIZE RANGE
-    ======================================== */
-
-    sizeRange.addEventListener("input", () => {
-        finder.style.setProperty("--folder-width", `${sizeRange.value}px`);
-    });
-
-    /* ========================================
-       DETAIL BACK
-    ======================================== */
-
-    page.querySelector(".portfolio_detail_back").addEventListener("click", () => {
-        closeDetail();
-    });
-
-    /* ========================================
-       DETAIL CLOSE
-    ======================================== */
-
-    page.querySelector(".portfolio_detail_close").addEventListener("click", () => {
-        closeDetail();
-    });
-
-    /* 상세 창 바깥 클릭 */
-    detailOverlay.addEventListener("click", (event) => {
-        if (event.target === detailOverlay) {
-            closeDetail();
-        }
-    });
-
-    /* ========================================
-       ESC KEY
-    ======================================== */
-
-    document.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape") return;
-
-        if (!detailOverlay.hidden) {
-            closeDetail();
-
-            return;
-        }
-
-        if (!searchArea.hidden) {
-            searchArea.hidden = true;
-
-            searchInput.value = "";
-
-            renderItems();
-        }
-    });
-
-    /* ========================================
-       INITIALIZE
-    ======================================== */
-
-    goToFolder("desktop", false);
+  goToFolder("desktop", false);
 });

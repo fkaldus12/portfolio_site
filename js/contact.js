@@ -133,7 +133,8 @@
 
     locked = true;
 
-    document.documentElement.classList.add("note-scroll-locked");
+    const root = document.documentElement;
+    root.classList.add("note-scroll-locked");
 
     if (typeof lenis !== "undefined") {
       lenis.stop();
@@ -147,7 +148,8 @@
 
     locked = false;
 
-    document.documentElement.classList.remove("note-scroll-locked");
+    const root = document.documentElement;
+    root.classList.remove("note-scroll-locked");
 
     if (typeof lenis !== "undefined") {
       lenis.start();
@@ -533,6 +535,24 @@
       restoreHome();
     }
   }
+
+  /* 열린 Contact에서 다른 헤더 페이지로 이동 */
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (state !== "open") return;
+
+      const nextButton = event.target.closest(
+        "[data-about-open], [data-portfolio-open], [data-work-open], [data-note-open]",
+      );
+      if (!nextButton) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeContact().then(() => nextButton.click());
+    },
+    true,
+  );
 
   /* ========================================
         13. SEND CLICK SPARK

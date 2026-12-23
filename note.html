@@ -1,62 +1,67 @@
 <!doctype html>
 <html lang="ko">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>노트페이지</title>
+    <title>노트페이지</title>
 
-        <!-- 공통 CSS -->
-        <link rel="stylesheet" href="../css/style.css" />
+    <!-- 공통 CSS -->
+    <link rel="stylesheet" href="../css/style.css" />
 
-        <!-- NOTE CSS -->
-        <link rel="stylesheet" href="../css/section/note.css" />
+    <!-- NOTE CSS -->
+    <link rel="stylesheet" href="../css/section/note.css" />
 
-        <!-- NOTE JS -->
-        <script src="./js/note.js" defer></script>
-    </head>
+    <!-- NOTE JS -->
+    <script src="./js/note.js" defer></script>
+  </head>
 
-    <body class="note_preview_body">
-        <!-- NOTE -->
-        <section id="note" class="note">
-            <!-- 어두운 배경 -->
-            <div class="note_backdrop"></div>
+  <body class="note_preview_body">
+    <!-- NOTE -->
+    <section id="note" class="note">
+      <!-- 어두운 배경 -->
+      <div class="note_backdrop"></div>
 
-            <div class="inner note_inner">
-                <!-- 메모지 영역 -->
-                <div class="note_paper">
-                    <!-- 메모지 이미지 -->
-                    <img
-                        class="note_memo"
-                        src="./img/home/memo.png"
-                        alt="메모지"
-                        draggable="false"
-                    />
+      <div class="inner note_inner">
+        <!-- 메모지 영역 -->
+        <div class="note_paper">
+          <!-- 메모지 이미지 -->
+          <img
+            class="note_memo"
+            src="./img/home/memo.png"
+            alt="메모지"
+            draggable="false"
+          />
 
-                    <!-- 안내 문구 -->
-                    <div class="note_text">
-                        <!-- 영어 문구 -->
-                        <img
-                            class="note_text_en"
-                            src="./img/note/draw_your_ideas_english.webp"
-                            alt=""
-                        />
+          <!-- 안내 문구 -->
+          <div class="note_text">
+            <!-- 영어 문구 -->
+            <img
+              class="note_text_en"
+              src="./img/note/draw_your_ideas_english.webp"
+              alt=""
+            />
 
-                        <!-- 한글 문구 -->
-                        <img
-                            class="note_text_kr"
-                            src="./img/note/draw_your_ideas_korean.webp"
-                            alt=""
-                        />
-                    </div>
+            <!-- 한글 문구 -->
+            <img
+              class="note_text_kr"
+              src="./img/note/draw_your_ideas_korean.webp"
+              alt=""
+            />
+          </div>
 
-                    <!-- 실제로 그림을 그리는 영역 -->
-                    <canvas class="note_canvas"></canvas>
+          <!-- 실제로 그림을 그리는 영역 -->
+          <canvas class="note_canvas"></canvas>
 
-                    <!-- 마우스를 따라 움직이는 연필 -->
-                    <img class="note_pencil" src="./img/home/pencil.png" alt="" draggable="false" />
-                </div>
-            </div>
-        </section>
-    </body>
+          <!-- 마우스를 따라 움직이는 연필 -->
+          <img
+            class="note_pencil"
+            src="./img/home/pencil.png"
+            alt=""
+            draggable="false"
+          />
+        </div>
+      </div>
+    </section>
+  </body>
 </html>

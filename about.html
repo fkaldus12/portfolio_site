@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About</title>
 
+    <script>
+      if (new URLSearchParams(window.location.search).has("embedded")) {
+        document.documentElement.classList.add("about-embedded");
+      }
+    </script>
+
     <!-- CSS -->
     <link rel="stylesheet" href="./css/style.css" />
   </head>
@@ -312,42 +318,16 @@
 
         <!-- Move 안내 손글씨 -->
         <img class="about_move" src="./img/about/move.png" alt="Move" />
-
-        <!-- 쫄라맨 : 기존 로딩 페이지 SVG -->
-        <svg
-          class="about_stickman"
-          viewBox="18 -2 62 158"
-          fill="none"
-          aria-hidden="true"
-        >
-          <!-- 뒤쪽 팔 -->
-          <path d="M 50 46 Q 44 60 37 91" />
-
-          <!-- 뒤쪽 다리 -->
-          <path d="M 49 88 Q 39 115 32 153 L 37 153" />
-
-          <!-- 머리 -->
-          <path
-            d="M 68 22 C 67 9 57 3 47 4
-           C 35 5 28 12 29 24
-           C 29 35 40 42 50 41
-           C 62 40 70 32 68 22 Z"
-          />
-
-          <!-- 눈 -->
-          <circle cx="47" cy="21" r="1.15" fill="currentColor" stroke="none" />
-          <circle cx="58" cy="20" r="1.15" fill="currentColor" stroke="none" />
-
-          <!-- 몸통 -->
-          <path d="M 50 41 Q 48 64 49 88" />
-
-          <!-- 앞쪽 팔 -->
-          <path d="M 50 46 Q 57 66 63 92" />
-
-          <!-- 앞쪽 다리 -->
-          <path d="M 49 88 Q 57 117 65 153 L 71 153" />
-        </svg>
       </div>
+
+      <!-- Contact 화면 쫄라맨과 같은 뷰포트 기준 위치의 말풍선 없는 이미지 -->
+      <img
+        class="about_stickman"
+        src="./img/home/stickman-scroll.svg?v=4"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+      />
     </main>
 
     <!-- JS -->

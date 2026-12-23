@@ -1,486 +1,2224 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>메인페이지</title>
+    <title>메인페이지</title>
 
-        <!-- ========================================
+    <!-- ========================================
         CSS
         모든 스타일은 style.css에서 관리
     ======================================== -->
 
-        <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/style.css" />
 
-        <!-- ========================================
+    <!-- ========================================
         JAVASCRIPT
         실행 순서 유지
     ======================================== -->
 
-        <!-- Lenis : 부드러운 스크롤 -->
-        <script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js" defer></script>
+    <!-- Lenis : 부드러운 스크롤 -->
+    <script
+      src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"
+      defer
+    ></script>
 
-        <!-- HOME : 메인페이지 -->
-        <script src="./js/home.js" defer></script>
+    <!-- HOME : 메인페이지 -->
+    <script src="./js/home.js" defer></script>
 
-        <!-- HEADER : 헤더 애니메이션 -->
-        <script src="./js/header.js" defer></script>
+    <!-- HEADER : 헤더 애니메이션 -->
+    <script src="./js/header.js" defer></script>
 
-        <!-- NOTE : 노트페이지 -->
-        <script src="./js/note.js" defer></script>
+    <!-- NOTE : 노트페이지 -->
+    <script src="./js/note.js" defer></script>
 
-        <!-- CONTACT : 컨택트페이지 -->
-        <script src="./js/contact.js" defer></script>
-    </head>
+    <!-- CONTACT : 컨택트페이지 -->
+    <script src="./js/contact.js" defer></script>
 
-    <body>
-        <!-- HEADER -->
-        <header class="header">
-            <div class="inner">
-                <a href="/index.html" class="logo">
-                    <img src="/img/logo.png" alt="메인 로고" />
-                </a>
+    <!-- WORK : 워크페이지 -->
+    <script src="./js/work.js" defer></script>
 
-                <nav class="header-nav">
-                    <!-- BACK -->
-                    <a href="#home" class="nav-item nav-back" data-note-back data-note-only hidden>
-                        <span class="back-icon" aria-hidden="true">
-                            <svg class="back-arrow" viewBox="0 0 120 32">
-                                <!-- 아래로 처졌다가 고리를 만들고 올라가는 선 -->
-                                <path
-                                    class="back-line"
-                                    d="M 91 12
+    <!-- PORTFOLIO : 메인 화면 내 Finder 포트폴리오 -->
+    <script src="./js/portfolio.js" defer></script>
+    <script src="./js/portfolio-launch.js" defer></script>
+    <script src="./js/loading.js" defer></script>
+  </head>
+
+  <body class="is-loading">
+    <div id="loading" role="status" aria-label="페이지 로딩 중">
+      <div class="inner">
+        <div class="center">
+          <!-- 원형 선 -->
+          <svg
+            class="circle"
+            viewBox="0 0 518 354"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              pathLength="1"
+              d="
+                        M 352 244
+                        C 308 291 206 298 148 254
+                        C 85 206 120 144 200 110
+                        C 289 71 411 62 462 95
+                        C 527 137 508 200 451 251
+                        C 385 310 252 324 188 280
+                        C 112 228 140 162 208 117
+                        C 298 57 435 23 486 54
+                        C 541 88 525 188 472 255
+                        C 410 333 270 375 189 342
+                        C 117 313 97 239 137 180
+                        C 184 111 268 63 347 44
+                        C 426 25 478 51 441 111
+                        C 395 186 281 224 181 242
+                        C 99 256 4 250 1 192
+                        C -4 123 77 70 165 39
+                        C 245 11 339 4 373 41
+                        C 420 92 399 187 354 235
+                        C 308 288 218 295 160 255
+                        C 93 208 80 159 137 103
+                        C 195 45 290 -2 339 1
+                        C 392 4 405 77 388 143
+                        C 368 232 294 286 209 312
+                        C 140 336 64 344 44 302
+                        C 19 247 65 133 115 72
+                        C 168 8 229 -10 285 7
+                        C 355 28 388 87 379 148
+                        C 371 209 318 262 261 275
+                        C 204 291 142 281 102 252
+                        C 54 216 67 162 112 120
+                        C 175 64 265 67 331 82
+                        C 398 97 453 142 443 206
+                        C 435 264 383 300 319 302
+                        C 253 304 185 279 166 233
+                        C 144 181 186 135 240 107
+                        C 293 80 349 72 399 82
+                        C 448 92 479 125 478 166
+                        C 477 215 419 268 352 291
+                        C 291 313 212 308 163 281
+                        C 111 252 110 194 151 151
+                        C 204 96 287 74 354 77
+                    "
+            />
+          </svg>
+
+          <!-- 손글씨 로딩 이미지 -->
+          <img class="loading-img" src="./img/loading.png" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 쫄라맨 -->
+    <div class="walker-area" aria-hidden="true">
+      <div class="inner">
+        <div class="walker">
+          <svg
+            class="walker_img"
+            viewBox="0 0 768 1024"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g
+              stroke="#41413d"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity=".72"
+            >
+              <path
+                stroke-width="5"
+                d="M252 303C190 304 135 278 120 235 97 170 143 112 222 88c87-26 203-22 285 8 64 24 91 70 73 120-20 56-83 78-160 87-57 7-109 1-144-13l-62 76c7-29 19-49 38-63Z"
+              />
+              <g stroke-width="5.5" transform="translate(0 -40)">
+                <path
+                  d="M230 221c12-20 45-27 58-12 11 13-7 26-30 35-22 9-35 20-27 34 8 16 37 16 56-1"
+                />
+                <path
+                  d="M342 242c-8-8-23-9-32 2-12 14-9 33 5 38 10 4 21-1 27-10"
+                />
+                <path d="M356 279c-2-15-1-29 3-42m0 21c7-17 18-24 28-20" />
+                <path
+                  d="M408 239c-16-3-26 11-24 26 2 16 18 22 30 12 13-11 12-34-6-38Z"
+                />
+                <path d="M444 276c3-24 7-48 12-67m8 67c3-24 7-48 12-67" />
+              </g>
+              <path
+                stroke-width="5"
+                d="M196 452c0-32 22-58 54-59 34-1 58 24 57 57-1 35-27 59-59 59-31 0-52-23-52-57Z"
+              />
+              <circle cx="225" cy="447" r="3.5" fill="#41413d" stroke="none" />
+              <circle cx="260" cy="445" r="3.5" fill="#41413d" stroke="none" />
+              <path stroke-width="5" d="M251 509c-3 61-4 119-4 185" />
+              <g class="walker_arm_back" stroke-width="5">
+                <path d="M249 531c-22 39-44 94-59 155" />
+              </g>
+              <g class="walker_arm_front" stroke-width="5">
+                <path d="M253 531c13 43 24 99 34 158" />
+              </g>
+              <g class="walker_leg_back" stroke-width="5">
+                <path d="M247 694c-25 82-57 164-87 258l35 2" />
+              </g>
+              <g class="walker_leg_front" stroke-width="5">
+                <path d="M247 694c15 85 35 169 59 258l34-2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div id="main">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="inner">
+          <a href="/index.html" class="logo">
+            <img src="/img/logo.png" alt="메인 로고" />
+          </a>
+
+          <nav class="header-nav">
+            <!-- BACK -->
+            <a
+              href="#home"
+              class="nav-item nav-back"
+              data-note-back
+              data-portfolio-back
+              data-note-only
+              data-work-back
+              hidden
+            >
+              <span class="back-icon" aria-hidden="true">
+                <svg class="back-arrow" viewBox="0 0 120 32">
+                  <!-- 아래로 처졌다가 고리를 만들고 올라가는 선 -->
+                  <path
+                    class="back-line"
+                    d="M 91 12
            C 91 19 96 21 102 19
            C 108 17 107 9 103 9
            C 98 9 97 17 102 18
            C 106 20 111 15 114 12"
-                                />
+                  />
 
-                                <!-- 왼쪽 위를 향하는 비대칭 화살표 머리 -->
-                                <path class="back-head" d="M 88 18 L 91 12 Q 94 16 97 15" />
-                            </svg>
+                  <!-- 왼쪽 위를 향하는 비대칭 화살표 머리 -->
+                  <path class="back-head" d="M 88 18 L 91 12 Q 94 16 97 15" />
+                </svg>
 
-                            <!-- 화살표 머리 -->
-                            <path class="back-head" d="M 89 21 L 92 17 L 95 21" />
-                        </span>
+                <!-- 화살표 머리 -->
+                <path class="back-head" d="M 89 21 L 92 17 L 95 21" />
+              </span>
 
-                        <span>Back</span>
-                    </a>
-                    <!-- about -->
-                    <a href="/html/about.html" class="nav-item nav-about">
-                        <span class="about-icon" aria-hidden="true">
-                            <!-- 눈동자를 제거한 눈 테두리 이미지 -->
-                            <img src="/img/about_outline.png" alt="" />
+              <span>Back</span>
+            </a>
+            <!-- about -->
+            <a href="#about" class="nav-item nav-about" data-about-open>
+              <span class="about-icon" aria-hidden="true">
+                <!-- 눈동자를 제거한 눈 테두리 이미지 -->
+                <img src="/img/about_outline.png" alt="" />
 
-                            <!-- 왼쪽 눈동자 -->
-                            <span class="eye eye-left">
-                                <span class="pupil"></span>
-                            </span>
+                <!-- 왼쪽 눈동자 -->
+                <span class="eye eye-left">
+                  <span class="pupil"></span>
+                </span>
 
-                            <!-- 오른쪽 눈동자 -->
-                            <span class="eye eye-right">
-                                <span class="pupil"></span>
-                            </span>
-                        </span>
+                <!-- 오른쪽 눈동자 -->
+                <span class="eye eye-right">
+                  <span class="pupil"></span>
+                </span>
+              </span>
 
-                        <span>About</span>
-                    </a>
-                    <!-- portfolio -->
-                    <a href="/html/portfolio.html" class="nav-item nav-portfolio">
-                        <img src="/img/port_img.png" alt="" />
-                        <span>Portfolio</span>
-                    </a>
-                    <!-- work -->
-                    <a href="/html/work.html" class="nav-item nav-work">
-                        <img src="/img/work_img.png" class="work-hammer" alt="" />
+              <span>About</span>
+            </a>
+            <!-- portfolio -->
+            <a
+              href="#portfolio"
+              class="nav-item nav-portfolio"
+              data-portfolio-open
+            >
+              <img src="/img/port_img.png" alt="" />
+              <span>Portfolio</span>
+            </a>
+            <!-- WORK -->
+            <a href="#work" class="nav-item nav-work" data-work-open>
+              <img src="/img/work_img.png" class="work-hammer" alt="" />
 
-                        <span class="work-text" aria-hidden="true"
-                            ><span>W</span><span>o</span><span>r</span><span>k</span></span
-                        >
-                    </a>
-                    <!-- ========================================
+              <span class="work-text" aria-hidden="true">
+                <span>W</span><span>o</span><span>r</span><span>k</span>
+              </span>
+            </a>
+            <!-- ========================================
     HEADER CONTACT
 ======================================== -->
 
-                    <a href="#contact" class="nav-item nav-contact" data-contact-open>
-                        <!-- 헤더 하트 아이콘 영역 -->
-                        <span class="contact-icon">
-                            <!-- 기본 상태 : 검정색 테두리 하트 -->
-                            <img src="./img/contact_img.png" class="icon-default" alt="" />
+            <a href="#contact" class="nav-item nav-contact" data-contact-open>
+              <!-- 헤더 하트 아이콘 영역 -->
+              <span class="contact-icon">
+                <!-- 기본 상태 : 검정색 테두리 하트 -->
+                <img src="./img/contact_img.png" class="icon-default" alt="" />
 
-                            <!-- 호버 및 활성화 상태 : 분홍색 하트 -->
-                            <img src="./img/contact_hover_img.png" class="icon-hover" alt="" />
-                        </span>
+                <!-- 호버 및 활성화 상태 : 분홍색 하트 -->
+                <img
+                  src="./img/contact_hover_img.png"
+                  class="icon-hover"
+                  alt=""
+                />
+              </span>
 
-                        <!-- 메뉴 이름 -->
-                        <span>Contact</span>
-                    </a>
-                    <!-- NOTE -->
-                    <a href="#note" class="nav-item nav-note" data-note-open>
-                        <img src="/img/note_img.png" alt="" />
+              <!-- 메뉴 이름 -->
+              <span>Contact</span>
+            </a>
+            <!-- NOTE -->
+            <a href="#note" class="nav-item nav-note" data-note-open>
+              <img src="/img/note_img.png" alt="" />
 
-                        <span class="note-text">
-                            Note
+              <span class="note-text">
+                Note
 
-                            <!-- 낙서하는 선 -->
-                            <svg
-                                class="note-scribble"
-                                viewBox="0 0 100 34"
-                                preserveAspectRatio="none"
-                                aria-hidden="true"
-                            >
-                                <path
-                                    d="M 2 17
+                <!-- 낙서하는 선 -->
+                <svg
+                  class="note-scribble"
+                  viewBox="0 0 100 34"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M 2 17
        L 80 8
        L 15 26
        L 92 14
        L 28 29
        L 98 20"
-                                    pathLength="1"
-                                />
-                            </svg>
-                        </span>
-                    </a>
-                </nav>
+                    pathLength="1"
+                  />
+                </svg>
+              </span>
+            </a>
+          </nav>
+        </div>
+      </header>
+      <!-- HEADER 끝-->
+
+      <section id="home" class="home">
+        <div class="home_sticky">
+          <div class="inner home_inner">
+            <!-- 콜라주 이미지 -->
+            <div class="home_collage">
+              <!-- 공책 -->
+              <img
+                class="home_item"
+                data-item="notebook"
+                src="./img/home/notebook.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 연필 -->
+              <img
+                class="home_item"
+                data-item="pencil"
+                src="./img/home/pencil.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 핸드폰 -->
+              <img
+                class="home_item"
+                data-item="phone"
+                src="./img/home/phone01.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 와이어프레임 종이 -->
+              <img
+                class="home_item"
+                data-item="wireframe"
+                src="./img/home/wireframe.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 메모지 -->
+              <img
+                class="home_item"
+                data-item="memo"
+                src="./img/home/memo.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 마우스 -->
+              <img
+                class="home_item"
+                data-item="mouse"
+                src="./img/home/mouse.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 하늘색 파일 -->
+              <img
+                class="home_item"
+                data-item="folder"
+                src="./img/home/folder.png"
+                alt=""
+                draggable="false"
+              />
+              <!-- 왼쪽 펜 -->
+              <img
+                class="home_item"
+                data-item="pen"
+                src="./img/home/pen.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- USB -->
+              <img
+                class="home_item"
+                data-item="usb"
+                src="./img/home/usb.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 전구 -->
+              <img
+                class="home_item"
+                data-item="bulb"
+                src="./img/home/bulb.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 컴퓨터 -->
+              <img
+                class="home_item"
+                data-item="computer"
+                src="./img/home/computer.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- Ctrl + S -->
+              <img
+                class="home_item"
+                data-item="ctrl"
+                src="./img/home/ctrl-s.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 뒤쪽 영화 필름 -->
+              <img
+                class="home_item"
+                data-item="film2"
+                src="./img/home/film.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 가위 -->
+              <img
+                class="home_item"
+                data-item="scissors"
+                src="./img/home/scissors.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 앞쪽 영화 필름 -->
+              <img
+                class="home_item"
+                data-item="film"
+                src="./img/home/film.png"
+                alt=""
+                draggable="false"
+              />
             </div>
-        </header>
-        <!-- HEADER 끝-->
 
-        <section id="home" class="home">
-            <div class="home_sticky">
-                <div class="inner home_inner">
-                    <!-- 콜라주 이미지 -->
-                    <div class="home_collage">
-                        <!-- 공책 -->
-                        <img
-                            class="home_item"
-                            data-item="notebook"
-                            src="./img/home/notebook.png"
-                            alt=""
-                            draggable="false"
-                        />
+            <!-- 중앙 문구 -->
+            <h1 class="home_intro">
+              <span>Hi, my name is Miyeon, and I</span>
 
-                        <!-- 연필 -->
-                        <img
-                            class="home_item"
-                            data-item="pencil"
-                            src="./img/home/pencil.png"
-                            alt=""
-                            draggable="false"
-                        />
+              <span class="home_word">
+                <!-- Design -->
+                <span class="home_word_pair is_active" data-word="design">
+                  <img src="./img/home/design-1.png" alt="design" />
+                  <img src="./img/home/design-2.png" alt="" />
+                </span>
 
-                        <!-- 핸드폰 -->
-                        <img
-                            class="home_item"
-                            data-item="phone"
-                            src="./img/home/phone01.png"
-                            alt=""
-                            draggable="false"
-                        />
+                <!-- Sketch -->
+                <span class="home_word_pair" data-word="sketch">
+                  <img src="./img/home/sketch-1.png" alt="sketch" />
+                  <img src="./img/home/sketch-2.png" alt="" />
+                </span>
 
-                        <!-- 와이어프레임 종이 -->
-                        <img
-                            class="home_item"
-                            data-item="wireframe"
-                            src="./img/home/wireframe.png"
-                            alt=""
-                            draggable="false"
-                        />
+                <!-- Build -->
+                <span class="home_word_pair" data-word="build">
+                  <img src="./img/home/build-1.png" alt="build" />
+                  <img src="./img/home/build-2.png" alt="" />
+                </span>
+              </span>
 
-                        <!-- 메모지 -->
-                        <img
-                            class="home_item"
-                            data-item="memo"
-                            src="./img/home/memo.png"
-                            alt=""
-                            draggable="false"
-                        />
+              <span>website !</span>
+            </h1>
 
-                        <!-- 마우스 -->
-                        <img
-                            class="home_item"
-                            data-item="mouse"
-                            src="./img/home/mouse.png"
-                            alt=""
-                            draggable="false"
-                        />
+            <!-- Scroll 말풍선 쫄라맨 -->
+            <img
+              class="home_guide"
+              src="./img/home/stickman-scroll.svg?v=4"
+              alt="Scroll"
+              draggable="false"
+            />
 
-                        <!-- 하늘색 파일 -->
-                        <img
-                            src="img/main/blue_folder.png"
-                            class="home_item"
-                            data-portfolio-object
-                            alt="Portfolio"
-                        />
+            <!-- 클릭 시 나타나는 마우스 효과 -->
+            <div class="home_sparks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+      <!-- NOTE -->
+      <section id="note" class="note" hidden>
+        <!-- 어두운 배경 -->
+        <div class="note_backdrop"></div>
 
-                        <!-- 왼쪽 펜 -->
-                        <img
-                            class="home_item"
-                            data-item="pen"
-                            src="./img/home/pen.png"
-                            alt=""
-                            draggable="false"
-                        />
+        <div class="inner note_inner">
+          <!-- 메모지 영역 -->
+          <div class="note_paper">
+            <!-- 메모지 이미지 -->
+            <img
+              class="note_memo"
+              src="./img/home/memo.png"
+              alt="메모지"
+              draggable="false"
+            />
 
-                        <!-- USB -->
-                        <img
-                            class="home_item"
-                            data-item="usb"
-                            src="./img/home/usb.png"
-                            alt=""
-                            draggable="false"
-                        />
+            <!-- 안내 문구 -->
+            <div class="note_text">
+              <!-- 영어 문구 -->
+              <img
+                class="note_text_en"
+                src="./img/note/draw_your_ideas_english.webp"
+                alt=""
+              />
 
-                        <!-- 전구 -->
-                        <img
-                            class="home_item"
-                            data-item="bulb"
-                            src="./img/home/bulb.png"
-                            alt=""
-                            draggable="false"
-                        />
-
-                        <!-- 컴퓨터 -->
-                        <img
-                            class="home_item"
-                            data-item="computer"
-                            src="./img/home/computer.png"
-                            alt=""
-                            draggable="false"
-                        />
-
-                        <!-- Ctrl + S -->
-                        <img
-                            class="home_item"
-                            data-item="ctrl"
-                            src="./img/home/ctrl-s.png"
-                            alt=""
-                            draggable="false"
-                        />
-
-                        <!-- 뒤쪽 영화 필름 -->
-                        <img
-                            class="home_item"
-                            data-item="film2"
-                            src="./img/home/film.png"
-                            alt=""
-                            draggable="false"
-                        />
-
-                        <!-- 가위 -->
-                        <img
-                            class="home_item"
-                            data-item="scissors"
-                            src="./img/home/scissors.png"
-                            alt=""
-                            draggable="false"
-                        />
-
-                        <!-- 앞쪽 영화 필름 -->
-                        <img
-                            class="home_item"
-                            data-item="film"
-                            src="./img/home/film.png"
-                            alt=""
-                            draggable="false"
-                        />
-                    </div>
-
-                    <!-- 중앙 문구 -->
-                    <h1 class="home_intro">
-                        <span>Hi, my name is Miyeon, and I</span>
-
-                        <span class="home_word">
-                            <!-- Design -->
-                            <span class="home_word_pair is_active" data-word="design">
-                                <img src="./img/home/design-1.png" alt="design" />
-                                <img src="./img/home/design-2.png" alt="" />
-                            </span>
-
-                            <!-- Sketch -->
-                            <span class="home_word_pair" data-word="sketch">
-                                <img src="./img/home/sketch-1.png" alt="sketch" />
-                                <img src="./img/home/sketch-2.png" alt="" />
-                            </span>
-
-                            <!-- Build -->
-                            <span class="home_word_pair" data-word="build">
-                                <img src="./img/home/build-1.png" alt="build" />
-                                <img src="./img/home/build-2.png" alt="" />
-                            </span>
-                        </span>
-
-                        <span>website !</span>
-                    </h1>
-
-                    <!-- Scroll 말풍선 쫄라맨 -->
-                    <img
-                        class="home_guide"
-                        src="./img/home/stickman-scroll.png"
-                        alt="Scroll"
-                        draggable="false"
-                    />
-
-                    <!-- 클릭 시 나타나는 마우스 효과 -->
-                    <div class="home_sparks" aria-hidden="true"></div>
-                </div>
+              <!-- 한글 문구 -->
+              <img
+                class="note_text_kr"
+                src="./img/note/draw_your_ideas_korean.webp"
+                alt=""
+              />
             </div>
-        </section>
-        <!-- NOTE -->
-        <section id="note" class="note" hidden>
-            <!-- 어두운 배경 -->
-            <div class="note_backdrop"></div>
 
-            <div class="inner note_inner">
-                <!-- 메모지 영역 -->
-                <div class="note_paper">
-                    <!-- 메모지 이미지 -->
-                    <img
-                        class="note_memo"
-                        src="./img/home/memo.png"
-                        alt="메모지"
-                        draggable="false"
-                    />
+            <!-- 실제로 그림을 그리는 영역 -->
+            <canvas class="note_canvas"></canvas>
 
-                    <!-- 안내 문구 -->
-                    <div class="note_text">
-                        <!-- 영어 문구 -->
-                        <img
-                            class="note_text_en"
-                            src="./img/note/draw_your_ideas_english.webp"
-                            alt=""
-                        />
+            <!-- 마우스를 따라 움직이는 연필 -->
+            <img
+              class="note_pencil"
+              src="./img/home/pencil.png"
+              alt=""
+              draggable="false"
+            />
+          </div>
+        </div>
+      </section>
 
-                        <!-- 한글 문구 -->
-                        <img
-                            class="note_text_kr"
-                            src="./img/note/draw_your_ideas_korean.webp"
-                            alt=""
-                        />
-                    </div>
-
-                    <!-- 실제로 그림을 그리는 영역 -->
-                    <canvas class="note_canvas"></canvas>
-
-                    <!-- 마우스를 따라 움직이는 연필 -->
-                    <img class="note_pencil" src="./img/home/pencil.png" alt="" draggable="false" />
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================
+      <!-- ========================================
     CONTACT
 ======================================== -->
 
-        <section id="contact" class="contact" hidden>
-            <!-- 어두운 배경 -->
-            <div class="contact_backdrop"></div>
+      <section id="contact" class="contact" hidden>
+        <!-- 어두운 배경 -->
+        <div class="contact_backdrop"></div>
 
-            <div class="inner contact_inner">
-                <!-- 핸드폰 영역 -->
+        <div class="inner contact_inner">
+          <!-- 핸드폰 영역 -->
 
-                <div class="contact_phone">
-                    <!-- 화면 OFF : 메인페이지와 동일한 꺼진 핸드폰 -->
-                    <img
-                        class="contact_phone_off"
-                        src="./img/home/phone01.png"
-                        alt=""
-                        draggable="false"
+          <div class="contact_phone">
+            <!-- 화면 OFF : 메인페이지와 동일한 꺼진 핸드폰 -->
+            <img
+              class="contact_phone_off"
+              src="./img/home/phone01.png"
+              alt=""
+              draggable="false"
+            />
+
+            <!-- 핸드폰 전원이 켜지는 영역 -->
+            <div class="contact_power">
+              <!-- 화면 ON : 흰색 화면이 있는 핸드폰 -->
+
+              <img
+                class="contact_phone_on"
+                src="./img/contact/phone_on_aligned.png"
+                alt=""
+                draggable="false"
+              />
+
+              <!-- 내부 입력 화면 -->
+
+              <div class="contact_screen">
+                <form class="contact_form" autocomplete="off">
+                  <!-- 상단 메뉴 -->
+
+                  <div class="contact_toolbar">
+                    <button type="button" class="contact_cancel">Cancel</button>
+
+                    <strong>New Message</strong>
+
+                    <button
+                      type="button"
+                      class="contact_send"
+                      aria-disabled="true"
+                    >
+                      Send
+                    </button>
+                  </div>
+
+                  <!-- 보내는 사람 -->
+
+                  <label class="contact_row">
+                    <span>보내는 사람</span>
+                    <span>:</span>
+
+                    <input type="text" placeholder="이름 / 이메일 주소" />
+                  </label>
+
+                  <!-- 받는 사람 -->
+
+                  <label class="contact_row">
+                    <span>받는 사람</span>
+                    <span>:</span>
+
+                    <input type="email" value="fkaldus12@naver.com" readonly />
+                  </label>
+
+                  <!-- 회사명 -->
+
+                  <label class="contact_row">
+                    <span>회사명</span>
+                    <span>:</span>
+
+                    <input type="text" placeholder="소속 회사 또는 기관" />
+                  </label>
+
+                  <!-- 연락 목적 -->
+
+                  <label class="contact_row">
+                    <span>연락 목적</span>
+                    <span>:</span>
+
+                    <input
+                      type="text"
+                      placeholder="채용 제안 / 면접 문의 / 기타"
                     />
+                  </label>
 
-                    <!-- 핸드폰 전원이 켜지는 영역 -->
-                    <div class="contact_power">
-                        <!-- 화면 ON : 흰색 화면이 있는 핸드폰 -->
+                  <!-- 메시지 입력 -->
 
+                  <div class="contact_message">
+                    <textarea
+                      aria-label="메시지 내용"
+                      placeholder=" "
+                    ></textarea>
+
+                    <div class="contact_message_hint" aria-hidden="true">
+                      <strong>
+                        혹시 좋은 소식인가요?
                         <img
-                            class="contact_phone_on"
-                            src="./img/contact/phone_on_aligned.png"
-                            alt=""
-                            draggable="false"
+                          class="massage_icon"
+                          src="img/contact/icons8.png"
+                          alt=""
                         />
+                      </strong>
 
-                        <!-- 내부 입력 화면 -->
-
-                        <div class="contact_screen">
-                            <form class="contact_form" autocomplete="off">
-                                <!-- 상단 메뉴 -->
-
-                                <div class="contact_toolbar">
-                                    <button type="button" class="contact_cancel">Cancel</button>
-
-                                    <strong>New Message</strong>
-
-                                    <button type="button" class="contact_send" aria-disabled="true">
-                                        Send
-                                    </button>
-                                </div>
-
-                                <!-- 보내는 사람 -->
-
-                                <label class="contact_row">
-                                    <span>보내는 사람</span>
-                                    <span>:</span>
-
-                                    <input type="text" placeholder="이름 / 이메일 주소" />
-                                </label>
-
-                                <!-- 받는 사람 -->
-
-                                <label class="contact_row">
-                                    <span>받는 사람</span>
-                                    <span>:</span>
-
-                                    <input type="email" value="fkaldus12@naver.com" readonly />
-                                </label>
-
-                                <!-- 회사명 -->
-
-                                <label class="contact_row">
-                                    <span>회사명</span>
-                                    <span>:</span>
-
-                                    <input type="text" placeholder="소속 회사 또는 기관" />
-                                </label>
-
-                                <!-- 연락 목적 -->
-
-                                <label class="contact_row">
-                                    <span>연락 목적</span>
-                                    <span>:</span>
-
-                                    <input type="text" placeholder="채용 제안 / 면접 문의 / 기타" />
-                                </label>
-
-                                <!-- 메시지 입력 -->
-
-                                <div class="contact_message">
-                                    <textarea aria-label="메시지 내용" placeholder=" "></textarea>
-
-                                    <div class="contact_message_hint" aria-hidden="true">
-                                        <strong>
-                                            혹시 좋은 소식인가요?
-                                            <img
-                                                class="massage_icon"
-                                                src="img/contact/icons8.png"
-                                                alt=""
-                                            />
-                                        </strong>
-
-                                        <span> 오늘의 가장 반가운 알림이 되어주세요. </span>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+                      <span> 오늘의 가장 반가운 알림이 되어주세요. </span>
                     </div>
-                </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Send 클릭 효과 -->
+
+        <div class="home_sparks contact_sparks" aria-hidden="true"></div>
+      </section>
+
+      <!-- CONTACT 끝 -->
+
+      <!-- work시작 -->
+
+      <section id="work" class="work" data-lenis-prevent hidden>
+        <div class="work_inner">
+          <!-- WORK MAIN -->
+          <div class="work_card">
+            <div class="work_top">
+              <span class="work_all">
+                <img src="./img/work/all.png" alt="All" />
+              </span>
+              <span class="work_star">
+                <img src="./img/work/star.png" alt="Star" />
+              </span>
+              <span class="work_hint">
+                <span class="work_letters">Click to open project</span>
+              </span>
             </div>
 
-            <!-- Send 클릭 효과 -->
+            <button class="work_box" type="button">
+              <svg class="work_frame" viewBox="0 0 827 513">
+                <defs>
+                  <clipPath id="work_clip">
+                    <path
+                      id="work_shape"
+                      d="
+                                M42 6
+                                C135 0 220 4 293 4
+                                C390 1 480 8 568 5
+                                C650 0 742 4 785 9
+                                C812 11 824 26 823 60
+                                C822 128 827 193 823 258
+                                C821 322 828 390 822 451
+                                C820 487 815 503 783 506
+                                C691 516 624 505 543 509
+                                C451 512 376 505 294 509
+                                C215 511 126 505 43 506
+                                C14 505 5 494 5 461
+                                C0 395 6 327 4 256
+                                C1 185 7 127 5 61
+                                C6 30 12 9 42 6 Z
+                                "
+                    />
+                  </clipPath>
+                </defs>
 
-            <div class="home_sparks contact_sparks" aria-hidden="true"></div>
-        </section>
+                <g clip-path="url(#work_clip)">
+                  <g class="work_slides">
+                    <image
+                      href="./img/work/work01.jpg"
+                      x="-24"
+                      y="0"
+                      width="875"
+                      height="513"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                    <image
+                      href="./img/work/work02.jpg"
+                      x="-24"
+                      y="513"
+                      width="875"
+                      height="513"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                    <image
+                      href="./img/work/instagram/reel06.jpg"
+                      x="-24"
+                      y="1026"
+                      width="875"
+                      height="513"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                    <image
+                      href="./img/work/youtube/video04.PNG"
+                      x="-24"
+                      y="1539"
+                      width="875"
+                      height="513"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                    <image
+                      href="./img/work/instagram/reel002.jpg"
+                      x="-24"
+                      y="2052"
+                      width="875"
+                      height="513"
+                      preserveAspectRatio="xMidYMid slice"
+                    />
+                  </g>
+                </g>
 
-        <!-- CONTACT 끝 -->
-    </body>
+                <path class="work_line" />
+              </svg>
+            </button>
+
+            <div class="work_dots">
+              <button
+                class="work_dot active"
+                type="button"
+                aria-label="첫 번째 사진"
+              ></button>
+              <button
+                class="work_dot"
+                type="button"
+                aria-label="두 번째 사진"
+              ></button>
+              <button
+                class="work_dot"
+                type="button"
+                aria-label="세 번째 사진"
+              ></button>
+              <button
+                class="work_dot"
+                type="button"
+                aria-label="네 번째 사진"
+              ></button>
+              <button
+                class="work_dot"
+                type="button"
+                aria-label="다섯 번째 사진"
+              ></button>
+            </div>
+          </div>
+
+          <!-- WORK INTRO -->
+          <div class="work_intro" hidden>
+            <h2 class="work_intro_title" aria-label="About the project">
+              <img src="./img/work/about-project01.png" alt="" />
+              <img src="./img/work/about-project02.png" alt="" />
+            </h2>
+
+            <div class="work_intro_text">
+              <p>
+                개인 유튜브와 인스타그램 채널을 운영하며 일상 속 소재를 롱폼과
+                숏폼 콘텐츠로 기획하고 제작했습니다.
+              </p>
+              <p>
+                플랫폼별 특성에 맞춰 콘텐츠의 주제와 구성을 고민하고, 촬영부터
+                편집, 업로드까지 제작 전반에 참여했습니다.
+              </p>
+              <p>
+                다양한 아이디어를 영상으로 구현하며 시청자의 관심과 참여를
+                이끌어내고 콘텐츠 성과로 연결했습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- WORK DETAIL -->
+          <div class="work_detail" hidden>
+            <svg
+              class="work_detail_line"
+              viewBox="0 0 28 1000"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="
+        M13 0
+        C10 35 17 72 11 115
+        C5 158 19 194 12 245
+        C8 285 16 325 9 375
+        C2 420 18 458 12 505
+        C7 550 21 590 11 635
+        C3 680 16 720 12 765
+        C8 810 18 850 10 900
+        C5 940 17 975 13 1000
+    "
+              />
+            </svg>
+
+            <div class="work_detail_progress">
+              <span class="work_detail_current">1</span>
+              <span class="work_detail_slash">/</span>
+              <span class="work_detail_total">7</span>
+            </div>
+
+            <div class="work_detail_top">
+              <div class="work_detail_tabs">
+                <button
+                  class="work_detail_tab"
+                  type="button"
+                  data-work-category="youtube"
+                >
+                  <span class="work_tab_icon">
+                    <img src="img/work/youtube_outline_only.png" alt="" />
+                  </span>
+                  YouTube
+                </button>
+
+                <button
+                  class="work_detail_tab active"
+                  type="button"
+                  data-work-category="instagram"
+                >
+                  <span class="work_tab_icon">
+                    <img src="img/work/instagram_outline_only.png" alt="" />
+                  </span>
+                  Instagram
+                </button>
+              </div>
+
+              <button
+                class="work_detail_close"
+                type="button"
+                aria-label="Close detail"
+              >
+                <span>×</span>
+              </button>
+            </div>
+
+            <!-- INSTAGRAM : 7 CONTENTS -->
+            <div
+              class="work_detail_scroller"
+              data-work-scroller="instagram"
+              data-lenis-prevent
+            >
+              <div class="work_detail_track">
+                <!-- INSTAGRAM 01 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/instagram/reel01.jpg"
+                      alt="Instagram Reel 01"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 공감을 넘어 자발적인 공유를
+                        이끌어낸 콘텐츠
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value"
+                            >890.6만</strong
+                          >
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">5.7만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">13만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- INSTAGRAM 02 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/instagram/reel002.jpg"
+                      alt="빨대논쟁"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 일상적인 소재를 화제성 있는
+                        콘텐츠로
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights 02</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">702만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">10.2만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">1.5만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- INSTAGRAM 03 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/instagram/reel03.jpg"
+                      alt="Instagram Reel 03"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 팔로워 1000명 증가 컨텐츠
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights 03</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value"
+                            >389.4만</strong
+                          >
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">5.4만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">7.3만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- INSTAGRAM 04 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/instagram/reel04.jpg"
+                      alt="Instagram Reel 04"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 현실 커플의 고증을 재미로
+                        풀어낸 컨텐츠
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights 04</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value"
+                            >183.3만</strong
+                          >
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">1만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">2.6만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- INSTAGRAM 05 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img src="./img/work/instagram/reel05.jpg" alt="공포게임" />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 친숙한 소재에 새로운 재미를
+                        더하다
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights 05</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value"
+                            >505.2만</strong
+                          >
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">8.6만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">5.8만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- INSTAGRAM 06 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/instagram/reel06.jpg"
+                      alt="Instagram Reel 06"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 비팔로워 도달률 99.6%
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights 06</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value"
+                            >408.4만</strong
+                          >
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">2.6만</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">1.4만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- INSTAGRAM 07 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/instagram/reel07.jpg"
+                      alt="Instagram Reel 07"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        INSTAGRAM / SHORT FORM / 감정적 몰입을 통해 시청자의
+                        이탈을 줄이다
+                      </p>
+                      <h3 class="work_detail_title">Reels Insights 07</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value"
+                            >375.9만</strong
+                          >
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">좋아요</span>
+                          <strong class="work_detail_stat_value">8,794</strong>
+                        </div>
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">공유</span>
+                          <strong class="work_detail_stat_value">2.3만</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE / 100%</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="#"
+                          target="_blank"
+                          >Instagram Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- YOUTUBE : 7 CONTENTS -->
+            <div
+              class="work_detail_scroller"
+              data-work-scroller="youtube"
+              data-lenis-prevent
+              hidden
+            >
+              <div class="work_detail_track">
+                <!-- YOUTUBE 01 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img src="./img/work/work01.jpg" alt="YouTube Video 01" />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">
+                        YouTube / LONG FORM / 일상의 소재를 이야기로 확장하는
+                        콘텐츠
+                      </p>
+                      <h3 class="work_detail_title">YouTube Insights</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">10,254</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          아직 함께 살지 않는 커플이 미래의 집을 상상하며
+                          이케아에서 서로의 취향을 알아가는 콘텐츠입니다. 같은
+                          공간을 두고 벌어지는 취향의 차이와 의견 충돌, 서로를
+                          이해하고 타협하는 과정을 자연스러운 대화와 티키타카로
+                          풀어내 시청자들의 공감과 몰입을 이끌었습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 공동 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/gfRhhKMOth8?si=Zu9EktlG7YGnTafG"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- YOUTUBE 02 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/youtube/video02.JPG"
+                      alt="삿포로 브이로그 1편"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">YouTube / LONG FORM</p>
+                      <h3 class="work_detail_title">YouTube Insights 02</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">6.8천</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          삿포로 여행 브이로그입니다. <br />
+                          여행 콘텐츠를 직접 기획하고 담당했으며, 협업으로
+                          정리된 타임라인을 바탕으로 최종 편집을 담당했습니다.
+                          <br />
+                          이로 인해 조회수 6.8천회와 신규 구독자 88명 확보라는
+                          성과를 만들었습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/a1d4cjGQo1I?si=2y_sBJE_D2n4EiHa"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- YOUTUBE 03 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/youtube/video03.jpg"
+                      alt="여자친구 어머니를 만나러 갑니다"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">YouTube / LONG FORM</p>
+                      <h3 class="work_detail_title">YouTube Insights 03</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">5.3천</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          여자친구 어머니와의 만남이라는 일상적인 소재를 '자네,
+                          내 딸 책임질 수 있나?'라는 질문형 문구로 재구성해
+                          시청자의 호기심을 유도했습니다. 인물의 표정과 강조
+                          그래픽을 활용해 상황의 긴장감을 시각적으로 전달하고,
+                          영상의 내용에 대한 궁금증이 클릭으로 이어지도록
+                          썸네일을 기획했습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/7VPQJx1Y7p8?si=QqfszgDzgjGKbR6C"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- YOUTUBE 04 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/youtube/video04.PNG"
+                      alt="남친 질투 유발 성공"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">YouTube / LONG FORM</p>
+                      <h3 class="work_detail_title">YouTube Insights 04</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">2.7천</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          남자친구 앞에서 다른 남성과의 스킨십 허용 범위를 묻는
+                          상황을 설정해 연인의 질투심을 유도하는 콘텐츠입니다.
+                          <br />
+                          '남친 질투 유발 성공'이라는 결과를 암시하는 문구와 두
+                          사람의 상반된 표정을 활용해 <br />
+                          상황의 긴장감과 남자친구의 반응에 대한 궁금증을
+                          유도하는 썸네일을 기획했습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/buLUwQCohzA?si=SkoqA-9nm3iwDwSx"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- YOUTUBE 05 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/youtube/video05.jpg"
+                      alt="남친 데이트 코스"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">YouTube / LONG FORM</p>
+                      <h3 class="work_detail_title">YouTube Insights 05</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">3.3천</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                        <span class="work_detail_tool">Pr</span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          남자친구에게 데이트 코스 선정을 맡긴 상황을 담은 커플
+                          브이로그입니다. <br />
+                          '썸 탈 때 고춧가루 안 먹던'이라는 문구로 연애 초반과
+                          달라진 모습을 유쾌하게 표현하고, 일상적인 데이트 속
+                          커플의 편안한 케미와 웃음을 기대하게 만들었습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/zj3NnwqGMro?si=yGj6xjqJ_GIYmi8G"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- YOUTUBE 06 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/youtube/video06.jpg"
+                      alt="남친 훠궈 첫 경험 브이로그"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">YouTube / LONG FORM</p>
+                      <h3 class="work_detail_title">YouTube Insights 06</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">3.2천</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          음식을 먹는 여자친구와 이를 바라보는 남자친구의 표정,
+                          '[눈치]'라는 상황 묘사를 결합해 두 사람 사이에 벌어진
+                          어색하고 유쾌한 순간을 한눈에 전달하도록 썸네일을
+                          구성했습니다. 영상 제목의 '흑역사 첫경험'과 연결해
+                          이후 상황에 대한 궁금증을 높였습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/QW-Ef_xqnO8?si=QUiXmZLYqNhktisw"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- YOUTUBE 07 -->
+                <article class="work_detail_item">
+                  <div class="work_detail_media">
+                    <img
+                      src="./img/work/youtube/video07.jpg"
+                      alt="나고야에 여친 두고 올 뻔"
+                    />
+                  </div>
+                  <div class="work_detail_info">
+                    <div>
+                      <p class="work_detail_meta">YouTube / LONG FORM</p>
+                      <h3 class="work_detail_title">YouTube Insights 07</h3>
+                      <div class="work_detail_stats">
+                        <div class="work_detail_stat">
+                          <span class="work_detail_stat_label">조회수</span>
+                          <strong class="work_detail_stat_value">2.9천</strong>
+                        </div>
+                      </div>
+                      <div class="work_detail_tools">
+                        <span class="work_detail_tools_title">Tools</span>
+                        <span class="work_detail_tool"
+                          ><img src="img/about/pr.png" alt=""
+                        /></span>
+                      </div>
+                      <div class="work_detail_overview">
+                        <h4 class="work_detail_overview_title">
+                          CONTENT OVERVIEW
+                        </h4>
+                        <p class="work_detail_overview_text">
+                          나고야 여행 중 벌어진 예상치 못한 에피소드를 담은 커플
+                          브이로그입니다. <br />
+                          '만취'라는 강렬한 키워드와 잔디에 누워 있는 장면을
+                          활용해 상황을 직관적으로 전달하고, '여친 두고 올
+                          뻔'이라는 제목과 연결해 여행 중 무슨 일이 있었는지
+                          궁금증을 유도했습니다.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="work_detail_footer">
+                      <div>
+                        <h4 class="work_detail_footer_title">MY ROLE</h4>
+                        <p class="work_detail_footer_text">
+                          기획 · 촬영 · 편집 · 썸네일 제작 · 업로드
+                        </p>
+                      </div>
+                      <div>
+                        <h4 class="work_detail_footer_title">VISIT</h4>
+                        <a
+                          class="work_detail_footer_text work_detail_visit"
+                          href="https://youtu.be/tV-iV8tPTaA?si=J04UYkRcEBRybvo-"
+                          target="_blank"
+                          >YouTube Channel ↗</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- WORK INNER 종료 -->
+
+        <!-- SCROLL CHARACTER: WORK INNER 바깥에 배치 -->
+        <div class="work_scroll">
+          <img
+            class="work_guide"
+            src="./img/home/stickman-scroll.svg?v=4"
+            alt="Scroll"
+            draggable="false"
+          />
+        </div>
+      </section>
+
+      <!-- work끝 -->
+
+      <!-- ABOUT: 기존 about.html 레이아웃을 유지한 내장 화면 -->
+      <section class="about_embed_layer" id="aboutLayer" hidden>
+        <iframe
+          data-src="./about.html?embedded=1"
+          title="About 페이지"
+        ></iframe>
+      </section>
+
+      <!-- PORTFOLIO: index에 포함된 Finder 화면 -->
+      <section class="portfolio_page" id="portfolioPage" hidden>
+        <!-- ========================================
+             MAIN FINDER
+             기존 Finder 구조 유지
+        ======================================== -->
+
+        <div class="portfolio_inner">
+          <div class="portfolio_finder">
+            <!-- FINDER FRAME -->
+            <svg
+              class="portfolio_frame"
+              viewBox="0 0 993.27 615.15"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <clipPath
+                  id="portfolioFinderClip"
+                  clipPathUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="
+                                    M 43 8
+                                    C 23 8 10 21 10 43
+                                    L 9 572
+                                    C 9 594 22 607 44 607
+                                    C 180 608 250 608 330 607
+                                    C 490 606 650 608 790 607
+                                    L 950 607
+                                    C 974 607 984 594 984 572
+                                    L 984 43
+                                    C 984 21 973 9 950 9
+                                    C 810 9 695 8 558 9
+                                    C 390 10 245 8 43 8
+                                    Z
+                                "
+                  />
+                </clipPath>
+              </defs>
+
+              <path
+                class="frame_outer"
+                d="
+                            M 42 1.5
+                            C 19.6 1.5, 1.5 19.6, 1.5 42
+                            L 1.5 573.15
+                            C 1.5 595.55, 19.6 613.65, 42 613.65
+                            L 951.27 613.65
+                            C 973.67 613.65, 991.77 595.55, 991.77 573.15
+                            L 991.77 42
+                            C 991.77 19.6, 973.67 1.5, 951.27 1.5
+                            Z
+                        "
+                fill="none"
+                stroke="#333333"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+
+              <path class="frame_line" d="M 250 5 L 250 610" />
+              <path class="frame_line" d="M 250 55 L 991.77 55" />
+              <path class="frame_line" d="M 250 556 L 991.77 556" />
+              <path class="frame_line" d="M 250 587 L 989.35 587" />
+            </svg>
+
+            <!-- FINDER SURFACE -->
+            <div class="portfolio_finder_surface">
+              <!-- SIDEBAR -->
+              <aside class="portfolio_sidebar">
+                <div class="portfolio_window_controls">
+                  <button
+                    type="button"
+                    class="portfolio_window_close"
+                    aria-label="Close"
+                  ></button>
+
+                  <span class="portfolio_window_yellow"></span>
+                  <span class="portfolio_window_green"></span>
+                </div>
+
+                <!-- FAVORITES -->
+                <div class="portfolio_sidebar_group">
+                  <p class="portfolio_sidebar_title">Favorites</p>
+
+                  <button
+                    type="button"
+                    class="portfolio_category is_active"
+                    data-folder="desktop"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/desktop.png" alt="" />
+                    </span>
+                    <span>Desktop</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="portfolio_category"
+                    data-folder="web"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/folder_small.png" alt="" />
+                    </span>
+                    <span>Web Design</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="portfolio_category"
+                    data-folder="graphic"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/folder_small.png" alt="" />
+                    </span>
+                    <span>Graphic Design</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="portfolio_category"
+                    data-folder="detail"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/folder_small.png" alt="" />
+                    </span>
+                    <span>Detail Page</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="portfolio_category"
+                    data-folder="video"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/folder_small.png" alt="" />
+                    </span>
+                    <span>Video</span>
+                  </button>
+                </div>
+
+                <!-- ICLOUD -->
+                <div class="portfolio_sidebar_group">
+                  <p class="portfolio_sidebar_title">iCloud</p>
+
+                  <button
+                    type="button"
+                    class="portfolio_category portfolio_unavailable"
+                    data-folder="archive"
+                    aria-disabled="true"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/cloud.png" alt="" />
+                    </span>
+                    <span>iCloud Drive</span>
+                  </button>
+                </div>
+
+                <!-- LOCATIONS -->
+                <div class="portfolio_sidebar_group">
+                  <p class="portfolio_sidebar_title">Locations</p>
+
+                  <button
+                    type="button"
+                    class="portfolio_category portfolio_home"
+                  >
+                    <span class="portfolio_category_icon">
+                      <img src="img/portfolio/home.png" alt="" />
+                    </span>
+                    <span>Home</span>
+                  </button>
+                </div>
+              </aside>
+
+              <!-- TOP TOOLBAR -->
+              <div class="portfolio_toolbar">
+                <div class="portfolio_toolbar_left">
+                  <button
+                    type="button"
+                    class="portfolio_toolbar_button portfolio_prev"
+                    aria-label="Previous"
+                  >
+                    <span class="toolbar_icon icon_back">
+                      <img src="img/portfolio/icon_back.png" alt="" />
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="portfolio_toolbar_button portfolio_next"
+                    aria-label="Next"
+                  >
+                    <span class="toolbar_icon icon_next">
+                      <img src="img/portfolio/icon_next.png" alt="" />
+                    </span>
+                  </button>
+
+                  <h2 class="portfolio_current_title">Desktop</h2>
+                </div>
+
+                <div class="portfolio_toolbar_right">
+                  <span class="toolbar_icon icon_grid">
+                    <img src="img/portfolio/icon_grid.png" alt="" />
+                  </span>
+
+                  <span class="toolbar_icon icon_sort">
+                    <img src="img/portfolio/icon_sort.png" alt="" />
+                  </span>
+
+                  <button
+                    type="button"
+                    class="portfolio_toolbar_button portfolio_view_button"
+                    data-view="grid"
+                    aria-label="Change View"
+                    aria-pressed="true"
+                  >
+                    <span class="toolbar_icon icon_view">
+                      <img src="img/portfolio/icon_view.png" alt="" />
+                    </span>
+
+                    <span class="toolbar_icon icon_view_arrow">
+                      <img src="img/portfolio/icon_view_arrow.png" alt="" />
+                    </span>
+                  </button>
+
+                  <span class="toolbar_icon icon_share">
+                    <img src="img/portfolio/icon_share.png" alt="" />
+                  </span>
+
+                  <span class="toolbar_icon icon_tag">
+                    <img src="img/portfolio/icon_tag.png" alt="" />
+                  </span>
+
+                  <span class="toolbar_icon icon_more">
+                    <img src="img/portfolio/icon_more.png" alt="" />
+                  </span>
+
+                  <span class="toolbar_icon icon_more_arrow">
+                    <img src="img/portfolio/icon_view_arrow.png" alt="" />
+                  </span>
+
+                  <button
+                    type="button"
+                    class="portfolio_toolbar_button portfolio_search_button"
+                    aria-label="Search"
+                  >
+                    <span class="toolbar_icon icon_search">
+                      <img src="img/portfolio/icon_search.png" alt="" />
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SEARCH -->
+              <div class="portfolio_search_area" hidden>
+                <input
+                  type="search"
+                  class="portfolio_search_input"
+                  placeholder="Search"
+                />
+              </div>
+
+              <!-- CONTENT -->
+              <div class="portfolio_content">
+                <div class="portfolio_items"></div>
+              </div>
+
+              <!-- BOTTOM PATH -->
+              <div class="portfolio_path"></div>
+
+              <!-- BOTTOM STATUS -->
+              <div class="portfolio_status">
+                <span class="portfolio_item_count">4 items</span>
+
+                <input
+                  type="range"
+                  class="portfolio_size_range"
+                  min="80"
+                  max="150"
+                  value="124"
+                  aria-label="Icon Size"
+                />
+              </div>
+
+              <!-- ICLOUD CLICK EFFECT -->
+              <div class="home_sparks" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================
+         DETAIL POPUP
+    ======================================== -->
+
+        <div class="portfolio_detail_overlay" hidden>
+          <article class="portfolio_detail_window">
+            <!-- 상단 신호등 -->
+            <header class="portfolio_detail_header">
+              <div class="portfolio_detail_lights">
+                <button
+                  type="button"
+                  class="portfolio_detail_close"
+                  aria-label="Close"
+                ></button>
+
+                <span class="portfolio_detail_yellow"></span>
+                <span class="portfolio_detail_green"></span>
+              </div>
+              <h2 class="portfolio_detail_filename" hidden></h2>
+              <button type="button" class="portfolio_video_next" hidden>
+                다음 영상 <span aria-hidden="true">→</span>
+              </button>
+            </header>
+
+            <!-- 상세 내용 -->
+            <div class="portfolio_detail_content">
+              <!-- 왼쪽 이미지 2장 슬라이드 -->
+              <div class="portfolio_detail_visual">
+                <div class="portfolio_detail_scroll">
+                  <img class="portfolio_detail_image" alt="" hidden />
+                </div>
+
+                <span class="portfolio_detail_placeholder">
+                  Project Image
+                </span>
+
+                <button
+                  type="button"
+                  class="portfolio_detail_previous_image"
+                  aria-label="Previous image"
+                >
+                  ‹
+                </button>
+
+                <!-- 다음 이미지 -->
+                <button
+                  type="button"
+                  class="portfolio_detail_next"
+                  aria-label="Next image"
+                >
+                  ›
+                </button>
+              </div>
+
+              <!-- 오른쪽 프로젝트 정보 -->
+              <div class="portfolio_detail_info">
+                <div class="portfolio_detail_heading">
+                  <!-- 프로젝트 제목 -->
+                  <h2 id="portfolioDetailTitle">C.P COMPANY ARCHIVE</h2>
+
+                  <!-- 프로젝트 유형 -->
+                  <p class="portfolio_detail_project_type">
+                    Team Project · Brand Archive Website
+                  </p>
+
+                  <!-- 제작 일정 -->
+                  <p class="portfolio_detail_period"></p>
+                </div>
+
+                <div class="portfolio_detail_divider"></div>
+
+                <!-- 프로젝트 소개 -->
+                <section class="portfolio_detail_section">
+                  <h3>Project Introduction</h3>
+
+                  <p class="portfolio_detail_description"></p>
+                </section>
+
+                <!-- 담당 역할 -->
+                <section class="portfolio_detail_section">
+                  <h3 class="portfolio_detail_role_heading">My Role</h3>
+
+                  <p class="portfolio_detail_role"></p>
+                </section>
+
+                <!-- 사용 프로그램 -->
+                <section class="portfolio_detail_section">
+                  <h3>Tools</h3>
+
+                  <div class="portfolio_detail_tools"></div>
+                </section>
+
+                <!-- 하단 버튼 -->
+                <div class="portfolio_detail_actions">
+                  <a
+                    class="portfolio_detail_site_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    href="#"
+                  >
+                    사이트 바로가기
+                  </a>
+
+                  <button type="button" class="portfolio_detail_plan_button">
+                    기획안 보기
+                  </button>
+                  <button
+                    type="button"
+                    class="portfolio_detail_work_button portfolio_detail_previous_work"
+                  >
+                    이전 작업물 보기
+                  </button>
+                  <button
+                    type="button"
+                    class="portfolio_detail_work_button portfolio_detail_next_work"
+                  >
+                    다음 작업물 보기
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <section class="portfolio_video_intro" hidden>
+              <div class="portfolio_video_intro_inner">
+                <section>
+                  <h3>Project Introduction</h3>
+                  <p class="portfolio_video_intro_text"></p>
+                </section>
+                <section>
+                  <h3>CREATIVE DIRECTION</h3>
+                  <p class="portfolio_video_direction"></p>
+                </section>
+                <section>
+                  <h3>MY ROLE</h3>
+                  <p class="portfolio_video_role"></p>
+                </section>
+                <section class="portfolio_video_tools_section">
+                  <h3>Tools</h3>
+                  <div class="portfolio_video_tools"></div>
+                </section>
+                <button type="button" class="portfolio_video_play_button">
+                  영상 재생하기
+                </button>
+              </div>
+            </section>
+
+            <section class="portfolio_video_playback" hidden>
+              <video
+                class="portfolio_video_player"
+                controls
+                controlslist="nofullscreen nodownload noplaybackrate noremoteplayback"
+                disablepictureinpicture
+                playsinline
+                preload="metadata"
+              ></video>
+            </section>
+          </article>
+        </div>
+
+        <!-- ========================================
+         PLAN PAGE
+    ======================================== -->
+
+        <div class="portfolio_plan_overlay" hidden>
+          <article class="portfolio_plan_window">
+            <!-- 기획안 상단 -->
+            <header class="portfolio_plan_header">
+              <div class="portfolio_plan_lights">
+                <button
+                  type="button"
+                  class="portfolio_plan_close"
+                  aria-label="Close plan"
+                ></button>
+
+                <span class="portfolio_plan_yellow"></span>
+                <span class="portfolio_plan_green"></span>
+              </div>
+
+              <h2 class="portfolio_plan_title">C.P COMPANY 기획안</h2>
+
+              <!-- 사이트 바로가기 -->
+              <a
+                class="portfolio_plan_site_link"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="#"
+              >
+                사이트 바로가기
+              </a>
+            </header>
+
+            <!-- 기획안 내용 -->
+            <div class="portfolio_plan_content">
+              <!-- 왼쪽 썸네일 -->
+              <aside class="portfolio_plan_sidebar">
+                <p class="portfolio_plan_sidebar_title">페이지 목록</p>
+
+                <div class="portfolio_plan_thumbnails"></div>
+              </aside>
+
+              <!-- 오른쪽 큰 이미지 -->
+              <div class="portfolio_plan_preview">
+                <img class="portfolio_plan_preview_image" alt="" hidden />
+
+                <span class="portfolio_plan_preview_placeholder">
+                  기획안 이미지를 등록해주세요.
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <noscript
+      ><style>
+        #loading,
+        .walker-area {
+          display: none;
+        }
+        body.is-loading {
+          overflow: auto;
+        }
+        body.is-loading #main {
+          opacity: 1;
+          visibility: visible;
+        }
+      </style></noscript
+    >
+  </body>
 </html>

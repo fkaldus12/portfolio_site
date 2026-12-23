@@ -1,50 +1,61 @@
 /* ========================================
-   PORTFOLIO
-======================================== */
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-
-    background-color: #f4f0e5;
-
-    font-family: "WantedSansVariable", sans-serif;
-    color: #333;
-}
-
-button,
-input {
-    font: inherit;
-}
-
-button {
-    color: inherit;
-}
-
-.portfolio_page [hidden] {
-    display: none !important;
-}
-
-/* ========================================
    PORTFOLIO PAGE
 ======================================== */
 
+/* 전체 크기 계산 */
+.portfolio_page,
+.portfolio_page *,
+.portfolio_page *::before,
+.portfolio_page *::after {
+  box-sizing: border-box;
+}
+
 .portfolio_page {
-    position: fixed;
-    inset: 0;
+  position: fixed;
 
-    width: 100%;
-    height: 100%;
+  /* 브라우저 화면의 네 모서리에 고정 */
+  inset: 0;
 
-    overflow: hidden;
+  /* width: 100%, height: 100% 대신 자동 채움 */
+  width: auto;
+  height: auto;
 
-    background-color: rgba(0, 0, 0, 0.12);
+  overflow: hidden;
 
-    z-index: 900;
+  background-color: rgba(0, 0, 0, 0.12);
+
+  color: #333333;
+  font-family: inherit;
+
+  z-index: 900;
+}
+
+.portfolio_page [hidden] {
+  display: none !important;
+}
+
+.about_embed_layer {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.about_embed_layer iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.about_embed_layer[hidden] {
+  display: none !important;
+}
+
+.portfolio_page button,
+.portfolio_page input {
+  font: inherit;
+  color: inherit;
 }
 
 /* ========================================
@@ -52,15 +63,15 @@ button {
 ======================================== */
 
 .portfolio_inner {
-    position: absolute;
+  position: absolute;
 
-    width: 1920px;
-    height: 910px;
+  width: 1920px;
+  height: 910px;
 
-    left: 50%;
-    top: 50%;
+  left: 50%;
+  top: 50%;
 
-    transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 }
 
 /* ========================================
@@ -68,91 +79,107 @@ button {
 ======================================== */
 
 .portfolio_finder {
-    /* 전체 창 크기 */
-    --finder-width: 993.27px;
-    --finder-height: 615.15px;
+  --finder-width: 993.27px;
+  --finder-height: 615.15px;
 
-    /* 사이드바 크기 */
-    --sidebar-width: 250px;
+  --sidebar-width: 250px;
+  --toolbar-height: 55px;
 
-    /* 상단 툴바 높이 */
-    --toolbar-height: 60px;
+  /* 폴더 크기 */
+  --folder-width: 124px;
 
-    /* 중앙 폴더 크기 */
-    --folder-width: 124px;
+  position: absolute;
 
-    position: absolute;
+  width: var(--finder-width);
+  height: var(--finder-height);
 
-    width: var(--finder-width);
-    height: var(--finder-height);
+  left: 50%;
+  top: 50%;
 
-    left: 50%;
-    top: 50%;
+  transform: translate(-50%, -50%);
 
-    transform: translate(-50%, -50%);
+  padding: 0;
 
-    display: grid;
+  border: none;
+  background: transparent;
 
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-
-    grid-template-rows:
-        var(--toolbar-height)
-        minmax(0, 1fr)
-        31px
-        33px;
-
-    background-color: #fff;
-
-    /* 배경과 선 분리 */
-    border: none;
-    border-radius: 22px;
-
-    /* 내부 색상 바깥으로 삐져나오는 현상 방지 */
-    overflow: hidden;
-
-    isolation: isolate;
+  isolation: isolate;
 }
 
 /* ========================================
-   HAND DRAWN FRAME
+   FINDER SURFACE
+======================================== */
+
+.portfolio_finder_surface {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    var(--sidebar-width)
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    var(--toolbar-height)
+    minmax(0, 1fr)
+    31px
+    28px;
+
+  width: 100%;
+  height: 100%;
+
+  background-color: #ffffff;
+
+  clip-path: none;
+  -webkit-clip-path: none;
+
+  border-radius: 40px;
+
+  overflow: hidden;
+
+  z-index: 1;
+}
+
+/* ========================================
+   FINDER OUTER FRAME
 ======================================== */
 
 .portfolio_frame {
-    position: absolute;
+  position: absolute;
 
-    inset: 0;
+  inset: 0;
 
-    display: block;
+  width: 100%;
+  height: 100%;
 
-    width: 100%;
-    height: 100%;
+  display: block;
 
-    z-index: 10;
+  z-index: 10;
 
-    pointer-events: none;
-    overflow: hidden;
+  pointer-events: none;
 }
 
 /* 외곽선 */
 .portfolio_frame .frame_outer {
-    fill: none;
+  fill: none;
 
-    stroke: #333;
-    stroke-width: 2.3px;
+  stroke: #333333;
+  stroke-width: 4px;
 
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* 내부 구분선 */
 .portfolio_frame .frame_line {
-    fill: none;
+  fill: none;
 
-    stroke: #333;
-    stroke-width: 2.2px;
+  stroke: #333333;
+  stroke-width: 3px;
 
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ========================================
@@ -160,18 +187,19 @@ button {
 ======================================== */
 
 .portfolio_sidebar {
-    position: relative;
+  position: relative;
 
-    grid-column: 1;
-    grid-row: 1 / -1;
+  grid-column: 1;
+  grid-row: 1 / -1;
 
-    min-width: 0;
+  min-width: 0;
+  min-height: 0;
 
-    padding: 23px 22px;
+  padding: 23px 22px;
 
-    background-color: #e5e5e5;
+  background-color: #e5e5e5;
 
-    z-index: 1;
+  z-index: 1;
 }
 
 /* ========================================
@@ -179,56 +207,75 @@ button {
 ======================================== */
 
 .portfolio_window_controls {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 9px;
+  gap: 9px;
 
-    height: 15px;
+  height: 15px;
 
-    margin-bottom: 25px;
+  margin-bottom: 25px;
 }
 
 .portfolio_window_controls > * {
-    display: block;
+  display: block;
 
-    width: 14px;
-    height: 14px;
+  width: 14px;
+  height: 14px;
 
-    border-radius: 50%;
+  flex: 0 0 14px;
+
+  border-radius: 50%;
 }
 
+/* 빨간 버튼 */
 .portfolio_window_close {
-    position: relative;
+  position: relative;
 
-    padding: 0;
+  padding: 0;
 
-    border: none;
+  border: none;
 
-    background-color: #ec6663;
+  background-color: #d29ea0;
 
-    cursor: pointer;
+  cursor: pointer;
 }
 
-.portfolio_window_close::after {
-    content: "×";
+.portfolio_window_close::after,
+.portfolio_page .portfolio_detail_close::after,
+.portfolio_page .portfolio_plan_close::after {
+  content: "×";
 
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    font-size: 12px;
-    line-height: 14px;
-    text-align: center;
+  color: #333333;
 
-    color: #8e2525;
+  font-size: 16px;
+  line-height: 1;
 }
 
+/* 상세페이지 원 안의 X 위치 조절 */
+.portfolio_page .portfolio_detail_close::after {
+  translate: 0.3px 0px;
+}
+
+/* 기획안 페이지 원 안의 X 위치 조절 */
+.portfolio_page .portfolio_plan_close::after {
+  translate: 0.3px 0px;
+}
+
+/* 노란 버튼 */
 .portfolio_window_yellow {
-    background-color: #ffca65;
+  background-color: #c9ac75;
 }
 
+/* 초록 버튼 */
 .portfolio_window_green {
-    background-color: #35bd53;
+  background-color: #7d9aa6;
 }
 
 /* ========================================
@@ -236,163 +283,168 @@ button {
 ======================================== */
 
 .portfolio_sidebar_group {
-    margin-bottom: 24px;
+  margin-bottom: 24px;
 }
 
 .portfolio_sidebar_title {
-    margin: 0 0 10px;
+  margin: 0 0 10px;
 
-    font-size: 14px;
-    font-weight: 400;
+  color: #999999;
 
-    color: #999;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 /* ========================================
-   CATEGORY
+   SIDEBAR CATEGORY
 ======================================== */
 
 .portfolio_category {
-    position: relative;
+  position: relative;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    width: 100%;
-    height: 31px;
+  gap: 7px;
 
-    padding: 0 3px;
+  width: 100%;
+  height: 31px;
 
-    gap: 7px;
+  padding: 0 3px;
 
-    border: none;
-    border-radius: 10px;
+  border: none;
+  border-radius: 10px;
 
-    background-color: transparent;
+  background: transparent;
 
-    font-size: 16px;
-    text-align: left;
+  font-size: 16px;
+  font-weight: 400;
 
-    cursor: pointer;
+  text-align: left;
+
+  cursor: pointer;
 }
 
-/* 카테고리 이미지 공간
-   모든 아이콘 22 x 21px */
-
+/* 사이드바 아이콘 영역 */
 .portfolio_category_icon {
-    position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  width: 22px;
+  height: 21px;
 
-    width: 22px;
-    height: 21px;
-
-    min-width: 22px;
-    flex: 0 0 22px;
+  min-width: 22px;
+  flex: 0 0 22px;
 }
 
 .portfolio_category_icon img {
-    display: block;
+  display: block;
 
-    width: 22px;
-    height: 21px;
+  width: 22px;
+  height: 21px;
 
-    object-fit: contain;
+  object-fit: contain;
+  translate: 0 1px;
 }
 
 /* 선택된 카테고리 */
 .portfolio_category.is_active {
-    background-color: #d4d4d4;
+  background-color: #d4d4d4;
 }
 
 .portfolio_category.is_active::after {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
+  inset: 1px;
 
-    inset: 1px;
+  border: 1.3px solid #999999;
 
-    border: 1.3px solid #999;
-    border-radius: 10px 8px 9px 11px;
+  border-radius: 10px 8px 9px 11px;
 
-    pointer-events: none;
+  pointer-events: none;
 }
 
-/* Hover */
 .portfolio_category:not(.portfolio_unavailable):hover {
-    background-color: rgba(0, 0, 0, 0.045);
+  background-color: rgba(0, 0, 0, 0.045);
 }
 
-/* ========================================
-   ICLOUD UNAVAILABLE
-======================================== */
-
+/* iCloud Drive */
 .portfolio_unavailable {
-    cursor: default;
+  cursor: default;
 }
 
 /* ========================================
-   ICLOUD CLICK INTERACTION
+   ICLOUD CLICK SPARK
 ======================================== */
 
-.portfolio_spark {
-    position: absolute;
+.portfolio_page .home_sparks {
+  position: absolute;
+  inset: 0;
 
-    left: 50%;
-    top: 50%;
+  width: 100%;
+  height: 100%;
 
-    width: 1px;
-    height: 1px;
+  overflow: hidden;
 
-    z-index: 30;
+  pointer-events: none;
 
-    pointer-events: none;
+  z-index: 15;
 }
 
-.portfolio_spark i {
-    position: absolute;
+.portfolio_finder .home_spark {
+  position: absolute;
 
-    left: 0;
-    top: 0;
+  width: 1px;
+  height: 1px;
 
-    display: block;
+  pointer-events: none;
+}
 
-    width: var(--ray-length);
-    height: 1.5px;
+.portfolio_finder .home_spark i {
+  position: absolute;
 
-    background-color: #333;
+  left: 0;
+  top: 0;
 
-    border-radius: 2px;
+  display: block;
 
-    transform-origin: left center;
+  width: var(--ray-length);
+  height: 1.5px;
 
-    transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(0);
+  border-radius: 2px;
 
+  background-color: #333333;
+
+  transform-origin: left center;
+
+  opacity: 0;
+
+  animation: portfolio_home_spark 480ms ease-out forwards;
+}
+
+@keyframes portfolio_home_spark {
+  0% {
     opacity: 0;
 
-    animation: portfolio_spark_line 550ms ease-out forwards;
-}
+    transform: rotate(var(--angle)) translateX(var(--ray-radius))
+      rotate(var(--tilt)) scaleX(0);
+  }
 
-@keyframes portfolio_spark_line {
-    0% {
-        opacity: 0;
+  35% {
+    opacity: 1;
 
-        transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(0);
-    }
+    transform: rotate(var(--angle)) translateX(var(--ray-radius))
+      rotate(var(--tilt)) scaleX(1);
+  }
 
-    35% {
-        opacity: 1;
+  100% {
+    opacity: 0;
 
-        transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(1);
-    }
-
-    100% {
-        opacity: 0;
-
-        transform: rotate(var(--angle)) translateX(var(--ray-radius)) scaleX(0.4);
-    }
+    transform: rotate(var(--angle)) translateX(var(--ray-radius))
+      rotate(var(--tilt)) scaleX(0.35);
+  }
 }
 
 /* ========================================
@@ -400,43 +452,43 @@ button {
 ======================================== */
 
 .portfolio_toolbar {
-    position: relative;
+  position: relative;
 
-    grid-column: 2;
-    grid-row: 1;
+  grid-column: 2;
+  grid-row: 1;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    min-width: 0;
+  min-width: 0;
 
-    padding: 0 25px;
+  padding: 0 25px;
 
-    background-color: #f8f8f8;
+  background-color: #f8f8f8;
 
-    z-index: 2;
+  z-index: 2;
 }
 
-/* 왼쪽 영역 */
+/* 왼쪽 아이콘 */
 .portfolio_toolbar_left {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 17px;
+  gap: 14px;
 
-    min-width: 0;
+  min-width: 0;
 }
 
-/* 오른쪽 영역 */
+/* 오른쪽 아이콘 */
 .portfolio_toolbar_right {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 
-    gap: 17px;
+  gap: 17px;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 /* ========================================
@@ -444,130 +496,119 @@ button {
 ======================================== */
 
 .portfolio_toolbar_button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    width: auto;
-    height: 28px;
+  width: auto;
+  height: 28px;
 
-    padding: 0;
+  padding: 0;
 
-    border: none;
-    background: transparent;
+  border: none;
 
-    cursor: pointer;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: opacity 150ms ease;
 }
 
 .portfolio_toolbar_button:hover {
-    opacity: 0.7;
+  opacity: 0.7;
+}
+
+.portfolio_prev:disabled,
+.portfolio_next:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 /* ========================================
-   TOOLBAR IMAGE COMMON
+   TOOLBAR ICON COMMON
 ======================================== */
 
 .toolbar_icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 .toolbar_icon img {
-    display: block;
+  display: block;
 
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    object-fit: contain;
+  object-fit: contain;
 }
 
 /* ========================================
-   TOP ICON INDIVIDUAL SIZE
-
-   각각의 이미지 크기는 여기서 수정
+   TOOLBAR ICON SIZE
 ======================================== */
 
-/* 1. 뒤로 */
-.icon_back {
-    width: 18px;
-    height: 22px;
-}
-
-/* 2. 앞으로 */
+/* 뒤로 / 앞으로 */
+.icon_back,
 .icon_next {
-    width: 18px;
-    height: 22px;
+  width: 18px;
+  height: 22px;
 }
 
-/* 3. 격자 */
+/* 격자 */
 .icon_grid {
-    width: 22px;
-    height: 22px;
+  width: 22px;
+  height: 22px;
 }
 
-/* 4. 정렬 화살표 */
+/* 정렬 화살표 */
 .icon_sort {
-    width: 10px;
-    height: 20px;
+  width: 10px;
+  height: 20px;
 
-    margin-left: -12px;
+  margin-left: -12px;
 }
 
-/* 5. 보기 아이콘 */
+/* 보기 방식 */
 .icon_view {
-    width: 22px;
-    height: 22px;
+  width: 22px;
+  height: 22px;
 }
 
-/* 6. 보기 드롭다운 */
+/* 보기 화살표 */
 .icon_view_arrow {
-    width: 9px;
-    height: 18px;
+  width: 16px;
+  height: 20px;
 
-    margin-left: 2px;
+  margin-left: 2px;
 }
 
-/* 보기 버튼 간격 */
-.portfolio_view_button {
-    display: flex;
-    align-items: center;
-
-    gap: 2px;
-}
-
-/* 7. 공유 */
-.icon_share {
-    width: 21px;
-    height: 22px;
-}
-
-/* 8. 태그 */
+/* 공유 / 태그 */
+.icon_share,
 .icon_tag {
-    width: 21px;
-    height: 22px;
+  width: 21px;
+  height: 22px;
 }
 
-/* 9. 더보기 */
+/* 더보기 */
 .icon_more {
-    width: 22px;
-    height: 22px;
+  width: 22px;
+  height: 22px;
 }
 
-/* 10. 더보기 드롭다운 */
+/* 더보기 화살표 */
 .icon_more_arrow {
-    width: 9px;
-    height: 18px;
+  width: 16px;
+  height: 20px;
 
-    margin-left: -12px;
+  margin-left: -12px;
 }
 
-/* 11. 검색 */
+/* 검색 */
 .icon_search {
-    width: 22px;
-    height: 22px;
+  width: 22px;
+  height: 22px;
 }
 
 /* ========================================
@@ -575,53 +616,53 @@ button {
 ======================================== */
 
 .portfolio_current_title {
-    margin: 0;
+  margin: 0;
 
-    font-size: 18px;
-    font-weight: 650;
+  font-size: 18px;
+  font-weight: 650;
 
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 /* ========================================
-   SEARCH AREA
+   SEARCH
 ======================================== */
 
 .portfolio_search_area {
-    position: absolute;
+  position: absolute;
 
-    top: var(--toolbar-height);
-    right: 0;
+  top: var(--toolbar-height);
+  right: 0;
 
-    width: calc(100% - var(--sidebar-width));
+  width: calc(100% - var(--sidebar-width));
 
-    padding: 12px 24px;
+  padding: 12px 24px;
 
-    background-color: #fff;
+  background-color: #ffffff;
 
-    z-index: 5;
+  z-index: 12;
 }
 
 .portfolio_search_input {
-    display: block;
+  display: block;
 
-    width: 100%;
-    height: 35px;
+  width: 100%;
+  height: 35px;
 
-    padding: 0 12px;
+  padding: 0 12px;
 
-    border: 1px solid #aaa;
-    border-radius: 7px;
+  border: 1px solid #aaaaaa;
+  border-radius: 7px;
 
-    background-color: #f8f8f8;
+  background-color: #f8f8f8;
 
-    font-size: 14px;
+  font-size: 14px;
 
-    outline: none;
+  outline: none;
 }
 
 .portfolio_search_input:focus {
-    border-color: #777;
+  border-color: #777777;
 }
 
 /* ========================================
@@ -629,172 +670,275 @@ button {
 ======================================== */
 
 .portfolio_content {
-    grid-column: 2;
-    grid-row: 2;
+  grid-column: 2;
+  grid-row: 2;
 
-    min-width: 0;
-    min-height: 0;
+  min-width: 0;
+  min-height: 0;
 
-    padding: 64px 22px 30px;
+  padding: 64px 22px 30px;
 
-    overflow: auto;
-    overscroll-behavior: contain;
+  overflow: auto;
 
-    background-color: #fff;
+  overscroll-behavior: contain;
 
-    z-index: 1;
+  background-color: #ffffff;
+
+  z-index: 1;
+}
+
+.portfolio_content.is-graphic {
+  padding-top: 36px;
+  padding-bottom: 22px;
+  overflow-y: hidden;
 }
 
 /* ========================================
-   ITEMS GRID
+   FOLDER GRID
 ======================================== */
 
 .portfolio_items {
-    display: grid;
+  display: grid;
 
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(calc(var(--folder-width) + 30px), 1fr)
+  );
 
-    column-gap: 12px;
-    row-gap: 35px;
+  align-content: start;
+  justify-items: center;
 
-    align-content: start;
+  width: 100%;
+
+  column-gap: 12px;
+  row-gap: 35px;
 }
 
 /* ========================================
-   ITEM
+   FOLDER ITEM
 ======================================== */
 
 .portfolio_item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
 
-    width: 100%;
-    min-width: 0;
+  align-items: center;
+  justify-content: flex-start;
 
-    gap: 20px;
+  width: 100%;
+  min-width: 0;
 
-    padding: 0;
+  gap: 20px;
 
-    border: none;
-    background: transparent;
+  padding: 0;
 
-    cursor: pointer;
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
 }
 
-/* 폴더 이미지 */
+/* ========================================
+   FOLDER IMAGE
+======================================== */
+
 .portfolio_item_image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    width: var(--folder-width);
-    height: 98px;
+  width: var(--folder-width);
+  height: auto;
 
-    flex: 0 0 98px;
+  aspect-ratio: 124 / 98;
 
-    transition: transform 250ms ease;
+  flex: 0 0 auto;
+
+  transition:
+    width 150ms ease,
+    transform 250ms ease;
+}
+
+/* ========================================
+   PROJECT THUMBNAIL SIZE
+======================================== */
+
+/* Web / Detail / Video */
+.portfolio_items[data-category="web"] .portfolio_item_image,
+.portfolio_items[data-category="detail"] .portfolio_item_image,
+.portfolio_items[data-category="video"] .portfolio_item_image {
+  width: 257px;
+  height: 226px;
+
+  aspect-ratio: auto;
+}
+
+/* Graphic */
+.portfolio_items[data-category="graphic"] .portfolio_item_image {
+  width: 188px;
+  height: 166px;
+
+  aspect-ratio: auto;
+}
+
+/* 프로젝트 썸네일 채우기 */
+.portfolio_items[data-category="web"] .portfolio_item_image img,
+.portfolio_items[data-category="graphic"] .portfolio_item_image img,
+.portfolio_items[data-category="detail"] .portfolio_item_image img,
+.portfolio_items[data-category="video"] .portfolio_item_image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
 }
 
 .portfolio_item_image img {
-    display: block;
+  display: block;
 
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 
-    object-fit: contain;
+  object-fit: contain;
 }
 
-/* 이미지 없을 때 폴더 */
+/* ========================================
+   FOLDER FALLBACK
+======================================== */
+
 .portfolio_folder_fallback {
-    position: relative;
+  position: relative;
 
-    display: block;
+  display: block;
 
-    width: 108px;
-    height: 80px;
+  width: 87%;
+  height: 81.6%;
+
+  flex-shrink: 0;
 }
 
 .portfolio_folder_fallback::before {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    left: 5px;
-    top: 1px;
+  left: 5%;
+  top: 1%;
 
-    width: 43px;
-    height: 19px;
+  width: 40%;
+  height: 24%;
 
-    background-color: #5c8aca;
+  border: 2px solid #222222;
+  border-bottom: none;
 
-    border: 2px solid #222;
-    border-bottom: none;
+  border-radius: 10px 9px 0 0;
 
-    border-radius: 10px 9px 0 0;
+  background-color: #5c8aca;
 }
 
 .portfolio_folder_fallback::after {
-    content: "";
+  content: "";
 
-    position: absolute;
+  position: absolute;
 
-    left: 0;
-    top: 14px;
+  left: 0;
+  top: 17.5%;
 
-    width: 108px;
-    height: 65px;
+  width: 100%;
+  height: 81.25%;
 
-    background-color: #5c8aca;
+  border: 2.5px solid #222222;
 
-    border: 2.5px solid #222;
+  border-radius: 5px 13px 9px 8px;
 
-    border-radius: 5px 13px 9px 8px;
+  background-color: #5c8aca;
 }
 
-/* 폴더 이름 */
+/* 큰 썸네일 카테고리 */
+.portfolio_items[data-category="web"],
+.portfolio_items[data-category="detail"],
+.portfolio_items[data-category="video"] {
+  grid-template-columns: repeat(auto-fit, minmax(287px, 1fr));
+}
+
+/* Graphic Design */
+.portfolio_items[data-category="graphic"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 12px;
+}
+
+.portfolio_items[data-category="graphic"] .portfolio_item {
+  gap: 6px;
+}
+
+.portfolio_items[data-category="graphic"] .portfolio_item_name {
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+/* ========================================
+   FOLDER NAME
+======================================== */
+
 .portfolio_item_name {
-    display: block;
+  display: block;
 
-    max-width: 100%;
+  max-width: 100%;
 
-    padding: 3px 6px;
+  padding: 3px 6px;
 
-    font-size: 18px;
-    font-weight: 500;
+  border-radius: 5px;
 
-    text-align: center;
-    word-break: keep-all;
+  font-size: 18px;
+  font-weight: 500;
 
-    border-radius: 5px;
+  text-align: center;
+  word-break: keep-all;
 
-    transition: background-color 200ms ease;
+  transition: background-color 200ms ease;
 }
 
+/* Hover */
 .portfolio_item:hover .portfolio_item_image {
-    transform: translateY(-4px) rotate(-1deg);
+  transform: translateY(-4px) rotate(-1deg);
 }
 
 .portfolio_item:hover .portfolio_item_name {
-    background-color: #eae1c9;
+  background-color: #eae1c9;
 }
 
-/* 작업물 썸네일 대체 */
+/* ========================================
+   FILE FALLBACK
+======================================== */
+
 .portfolio_file_fallback {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    width: 75px;
-    height: 85px;
+  width: 75px;
+  height: 85px;
 
-    border: 1.5px solid #555;
-    border-radius: 5px 9px 5px 5px;
+  border: 1.5px solid #555555;
 
-    background-color: #f4f0e5;
+  border-radius: 5px 9px 5px 5px;
 
-    font-size: 27px;
-    color: #777;
+  background-color: #f4f0e5;
+
+  color: #777777;
+  font-size: 27px;
+}
+
+/* 검색 결과 없음 */
+.portfolio_empty {
+  grid-column: 1 / -1;
+
+  text-align: center;
+
+  color: #999999;
+  font-size: 15px;
 }
 
 /* ========================================
@@ -802,45 +946,42 @@ button {
 ======================================== */
 
 .portfolio_items.is_list {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    gap: 6px;
+  align-items: stretch;
+
+  gap: 6px;
 }
 
 .portfolio_items.is_list .portfolio_item {
-    flex-direction: row;
-    justify-content: flex-start;
+  flex-direction: row;
 
-    gap: 18px;
+  justify-content: flex-start;
 
-    padding: 7px 10px;
+  gap: 18px;
 
-    border-radius: 6px;
+  padding: 7px 10px;
+
+  border-radius: 6px;
 }
 
 .portfolio_items.is_list .portfolio_item:hover {
-    background-color: #f0ede5;
+  background-color: #f0ede5;
 }
 
 .portfolio_items.is_list .portfolio_item_image {
-    width: 45px;
-    height: 45px;
-    flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+
+  aspect-ratio: auto;
+
+  flex: 0 0 45px;
 }
 
 .portfolio_items.is_list .portfolio_item_name {
-    font-size: 15px;
-    text-align: left;
-}
-
-.portfolio_empty {
-    grid-column: 1 / -1;
-
-    text-align: center;
-
-    font-size: 15px;
-    color: #999;
+  font-size: 15px;
+  text-align: left;
 }
 
 /* ========================================
@@ -848,78 +989,88 @@ button {
 ======================================== */
 
 .portfolio_path {
-    position: relative;
+  position: relative;
 
-    grid-column: 2;
-    grid-row: 3;
+  grid-column: 2;
+  grid-row: 3;
 
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 9px;
+  gap: 9px;
 
-    min-width: 0;
+  min-width: 0;
 
-    padding: 0 23px;
+  padding: 0 23px;
 
-    background-color: #fff;
+  background-color: #ffffff;
 
-    z-index: 2;
+  z-index: 2;
 }
 
+/* 경로 버튼 */
 .portfolio_path button {
-    display: flex;
-    align-items: center;
+  display: flex;
+  align-items: center;
 
-    gap: 5px;
+  gap: 5px;
 
-    padding: 0;
+  padding: 0;
 
-    border: none;
-    background: transparent;
+  border: none;
 
-    font-size: 12px;
+  background: transparent;
 
-    cursor: pointer;
+  font-size: 12px;
+  line-height: 20px;
+
+  cursor: pointer;
 }
 
-/* 경로 아이콘 16 x 15 */
+/* 경로 아이콘 */
 .portfolio_path img {
-    display: block;
+  display: block;
 
-    width: 16px;
-    height: 15px;
+  width: 16px;
+  height: 15px;
 
-    object-fit: contain;
+  object-fit: contain;
+  translate: 0 -2px;
 }
 
+/* 경로 화살표 */
 .portfolio_path_arrow {
-    color: #999;
-    font-size: 13px;
+  display: flex;
+  align-items: center;
+  height: 15px;
+  color: #999999;
+  font-size: 13px;
+  line-height: 15px;
 }
 
 /* ========================================
-   STATUS
+   BOTTOM STATUS
 ======================================== */
 
 .portfolio_status {
-    position: relative;
+  position: relative;
 
-    grid-column: 2;
-    grid-row: 4;
+  grid-column: 2;
+  grid-row: 4;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    background-color: #f8f8f8;
+  background-color: #f8f8f8;
 
-    z-index: 2;
+  z-index: 2;
 }
 
+/* 아이템 개수 */
 .portfolio_item_count {
-    font-size: 12px;
-    color: #999;
+  color: #999999;
+  font-size: 12px;
 }
 
 /* ========================================
@@ -927,261 +1078,1636 @@ button {
 ======================================== */
 
 .portfolio_size_range {
-    position: absolute;
+  position: absolute;
 
-    right: 27px;
+  right: 27px;
 
-    width: 84px;
-    height: 4px;
+  width: 84px;
+  height: 4px;
 
-    appearance: none;
+  padding: 0;
 
-    background-color: #333;
-    border-radius: 5px;
+  appearance: none;
+  -webkit-appearance: none;
 
-    cursor: pointer;
+  border: none;
+  border-radius: 5px;
+
+  background-color: #333333;
+
+  cursor: pointer;
 }
 
+/* Chrome / Safari */
 .portfolio_size_range::-webkit-slider-thumb {
-    appearance: none;
+  appearance: none;
+  -webkit-appearance: none;
 
-    width: 14px;
-    height: 14px;
+  width: 14px;
+  height: 14px;
 
-    background-color: #fff;
+  border: 2px solid #333333;
+  border-radius: 50%;
 
-    border: 1.5px solid #333;
-    border-radius: 50%;
+  background-color: #ffffff;
 }
 
+/* Firefox */
 .portfolio_size_range::-moz-range-thumb {
-    width: 12px;
-    height: 12px;
+  width: 12px;
+  height: 12px;
 
-    background-color: #fff;
+  border: 1.5px solid #333333;
+  border-radius: 50%;
 
-    border: 1.5px solid #333;
-    border-radius: 50%;
+  background-color: #ffffff;
 }
 
 /* ========================================
-   DETAIL OVERLAY
-======================================== */
-
-.portfolio_detail_overlay {
-    position: absolute;
-
-    inset: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: rgba(0, 0, 0, 0.08);
-
-    z-index: 30;
-}
-
-/* ========================================
-   DETAIL WINDOW
-======================================== */
-
-.portfolio_detail_window {
-    position: relative;
-
-    width: 1185px;
-    height: 657px;
-
-    display: flex;
-    flex-direction: column;
-
-    background-color: #fff;
-
-    border-radius: 20px;
-
-    overflow: hidden;
-
-    animation: portfolio_detail_appear 350ms ease both;
-}
-
-@keyframes portfolio_detail_appear {
-    from {
-        opacity: 0;
-        transform: scale(0.97) translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-/* ========================================
-   DETAIL HEADER
-======================================== */
-
-.portfolio_detail_header {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    flex-shrink: 0;
-
-    height: 67px;
-
-    padding: 0 28px;
-
-    background-color: #f1f1ef;
-
-    border-bottom: 2px solid #333;
-}
-
-.portfolio_detail_header h2 {
-    margin: 0;
-
-    font-size: 19px;
-    font-weight: 600;
-}
-
-.portfolio_detail_back,
-.portfolio_detail_close {
-    padding: 0;
-
-    border: none;
-    background: transparent;
-
-    cursor: pointer;
-}
-
-.portfolio_detail_back {
-    font-size: 15px;
-}
-
-.portfolio_detail_close {
-    font-size: 28px;
-}
-
-/* ========================================
-   DETAIL CONTENT
-======================================== */
-
-.portfolio_detail_content {
-    display: grid;
-
-    grid-template-columns: 1.5fr 1fr;
-
-    gap: 35px;
-
-    flex: 1;
-    min-height: 0;
-
-    padding: 40px;
-
-    overflow: auto;
-}
-
-/* 상세 이미지 */
-.portfolio_detail_visual {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-height: 400px;
-
-    background-color: #f3f0e9;
-}
-
-.portfolio_detail_image {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    max-height: 480px;
-
-    object-fit: contain;
-}
-
-.portfolio_detail_placeholder {
-    font-size: 15px;
-    color: #999;
-}
-
-/* 상세 설명 */
-.portfolio_detail_info {
-    padding-top: 20px;
-}
-
-.portfolio_detail_category {
-    font-size: 14px;
-    color: #5c8aca;
-}
-
-.portfolio_detail_name {
-    margin: 10px 0 22px;
-
-    font-size: 32px;
-    line-height: 1.3;
-    font-weight: 650;
-}
-
-.portfolio_detail_description {
-    margin-bottom: 30px;
-
-    font-size: 16px;
-    line-height: 1.8;
-
-    white-space: pre-line;
-    word-break: keep-all;
-}
-
-.portfolio_detail_meta {
-    font-size: 14px;
-}
-
-.portfolio_detail_meta > div {
-    display: grid;
-
-    grid-template-columns: 85px 1fr;
-
-    margin-bottom: 12px;
-}
-
-.portfolio_detail_meta dt {
-    font-weight: 600;
-}
-
-.portfolio_detail_meta dd {
-    margin: 0;
-    color: #777;
-}
-
-.portfolio_detail_link {
-    display: inline-block;
-
-    margin-top: 24px;
-    padding: 12px 20px;
-
-    background-color: #eae1c9;
-
-    border-radius: 9px;
-
-    font-size: 14px;
-    color: #333;
-
-    text-decoration: none;
-}
-
-/* ========================================
-   FOCUS
+   KEYBOARD FOCUS
 ======================================== */
 
 .portfolio_page button:focus-visible,
 .portfolio_page input:focus-visible {
-    outline: 2px solid #5c8aca;
-    outline-offset: 3px;
+  outline: 2px solid #5c8aca;
+  outline-offset: 3px;
+}
+
+/* ========================================
+   PORTFOLIO ICON POSITION CONTROL
+
+   기존 개별 위치 조정값 유지
+======================================== */
+
+/* 상단 왼쪽 */
+.portfolio_prev {
+  translate: 0px 0px;
+}
+
+.portfolio_next {
+  translate: 0px 0px;
+}
+
+.portfolio_current_title {
+  translate: 0px 0px;
+}
+
+/* 상단 오른쪽 */
+.icon_grid {
+  translate: 0px 0px;
+}
+
+.icon_sort {
+  translate: 0px 0px;
+}
+
+.icon_view {
+  translate: 0px 0px;
+}
+
+.icon_view_arrow {
+  translate: 0px 0px;
+}
+
+.icon_share {
+  translate: 0px 0px;
+}
+
+.icon_tag {
+  translate: 0px 0px;
+}
+
+.icon_more {
+  translate: 0px 0px;
+}
+
+.icon_more_arrow {
+  translate: 0px 0px;
+}
+
+.icon_search {
+  translate: 0px 0px;
+}
+
+/* 창 제어 버튼 */
+.portfolio_window_close {
+  translate: 0px 0px;
+}
+
+.portfolio_window_yellow {
+  translate: 0px 0px;
+}
+
+.portfolio_window_green {
+  translate: 0px 0px;
+}
+
+/* 사이드바 아이콘 */
+.portfolio_category[data-folder="desktop"] .portfolio_category_icon {
+  translate: 0px 0px;
+}
+
+.portfolio_category[data-folder="web"] .portfolio_category_icon {
+  translate: 0px 0px;
+}
+
+.portfolio_category[data-folder="graphic"] .portfolio_category_icon {
+  translate: 0px 0px;
+}
+
+.portfolio_category[data-folder="detail"] .portfolio_category_icon {
+  translate: 0px 0px;
+}
+
+.portfolio_category[data-folder="video"] .portfolio_category_icon {
+  translate: 0px 0px;
+}
+
+.portfolio_category[data-folder="archive"] .portfolio_category_icon {
+  translate: 0px 0px;
+}
+
+.portfolio_home img {
+  translate: 0px 0px;
+}
+
+/* 하단 경로 아이콘 */
+
+/* Home 아이콘 */
+.portfolio_path button:nth-of-type(1) img {
+  translate: 0px -1px;
+}
+
+/* Desktop 아이콘 */
+.portfolio_path button:nth-of-type(2) img {
+  translate: 0px -1px;
+}
+
+/* Web Design 등 카테고리 아이콘 */
+.portfolio_path button:nth-of-type(3) img {
+  translate: 0px -0.5px;
+}
+
+/* 경로 화살표 */
+.portfolio_path_arrow {
+  translate: 0px 0px;
+}
+
+/* 하단 상태 표시 */
+.portfolio_item_count {
+  translate: -9px -1px;
+}
+
+.portfolio_size_range {
+  translate: -9px -2px;
+}
+
+/* 툴바 전체 위치 */
+.portfolio_toolbar_left {
+  translate: 0px 2px;
+}
+
+.portfolio_toolbar_right {
+  translate: 0px 2px;
+}
+
+/* ========================================
+   DETAIL POPUP OVERLAY
+======================================== */
+/* DETAIL POPUP OVERLAY */
+
+.portfolio_detail_overlay {
+  position: absolute;
+
+  /* 부모 portfolio_page 전체를 덮음 */
+  inset: 0;
+
+  width: auto;
+  height: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: rgba(0, 0, 0, 0.15);
+
+  z-index: 30;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   DETAIL WINDOW
+
+   전체 크기 1189 × 659
+======================================== */
+
+.portfolio_detail_window {
+  position: relative;
+
+  /* 헤더와 본문을 위아래로 배치 */
+  display: flex;
+  flex-direction: column;
+
+  /* 전체 팝업 크기 */
+  width: min(1189px, calc(100% - 40px));
+  height: min(659px, calc(100% - 40px));
+
+  box-sizing: border-box;
+
+  /* 팝업 외곽선 */
+  border: 2px solid #333333;
+  border-radius: 17px;
+
+  /* 팝업 내부 배경 */
+  background-color: #ffffff;
+
+  /* 내부 콘텐츠가 외곽으로 넘치지 않도록 */
+  overflow: hidden;
+
+  animation: portfolio-window-in 380ms ease both;
+}
+
+@keyframes portfolio-window-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portfolio_detail_overlay.is-switching .portfolio_detail_window {
+  animation: portfolio-window-in 380ms ease both;
+}
+
+.portfolio_detail_window.is-video {
+  background-color: #333333;
+}
+
+.portfolio_video_next {
+  position: absolute;
+  top: 50%;
+  right: 27px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #333333;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.portfolio_video_next span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.portfolio_video_intro,
+.portfolio_video_playback {
+  flex: 1;
+  min-height: 0;
+  background-color: #333333;
+}
+
+.portfolio_video_intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #3a3a3a;
+  color: #ffffff;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 280ms ease,
+    transform 280ms ease;
+}
+
+.portfolio_video_intro.is-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.portfolio_video_intro_inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(620px, calc(100% - 48px));
+  gap: 25px;
+  padding: 28px 0;
+  text-align: center;
+}
+
+.portfolio_video_intro_inner section {
+  width: 100%;
+}
+
+.portfolio_video_intro_inner h3 {
+  margin: 0 0 7px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.portfolio_video_intro_inner p {
+  margin: 0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.5;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+.portfolio_video_tools {
+  display: flex;
+  justify-content: center;
+}
+
+.portfolio_video_tools img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.portfolio_page .portfolio_video_play_button {
+  width: 136px;
+  height: 37px;
+  margin-top: 8px;
+  transform: translateY(6px);
+  border: 0;
+  border-radius: 20px;
+  background-color: #f1ecde;
+  color: #222222;
+  font: inherit;
+  font-size: 13px;
+  transition: background-color 240ms ease;
+}
+
+.portfolio_page .portfolio_video_play_button:hover {
+  background-color: rgba(241, 236, 222, 0.76);
+}
+
+.portfolio_video_playback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: portfolio-video-in 380ms ease both;
+}
+
+@keyframes portfolio-video-in {
+  from {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.portfolio_video_player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  background: #000000;
+  object-fit: contain;
+}
+
+.portfolio_video_player::-webkit-media-controls-fullscreen-button,
+.portfolio_video_player::-webkit-media-controls-overflow-button {
+  display: none !important;
+}
+
+/* ========================================
+   DETAIL HEADER
+
+   높이 35px
+======================================== */
+
+/* ========================================
+   DETAIL HEADER
+
+   기획안 헤더와 동일한 크기
+   높이 65px / 너비 100%
+======================================== */
+
+.portfolio_detail_header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  height: 65px;
+  min-height: 65px;
+
+  flex: 0 0 65px;
+
+  box-sizing: border-box;
+
+  padding: 0 27px;
+
+  border-bottom: 2px solid #333333;
+
+  background-color: #f1f1ef;
+}
+
+/* 신호등 전체 */
+.portfolio_detail_lights {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.portfolio_detail_filename {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #111111;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 신호등 공통 */
+.portfolio_detail_lights > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 14px;
+  height: 14px;
+
+  flex: 0 0 14px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+}
+
+/* 상세페이지 분홍색 X */
+.portfolio_page .portfolio_detail_close {
+  position: relative;
+  appearance: none;
+
+  background-color: #d29ea0;
+  color: #333333;
+
+  font-size: 0;
+  line-height: 0;
+
+  padding: 0; /* 원 안의 X 위치 조절 */
+
+  cursor: pointer;
+}
+
+/* 노란색 */
+.portfolio_detail_yellow {
+  background-color: #c9ac75;
+}
+
+/* 초록색 */
+.portfolio_detail_green {
+  background-color: #7d9aa6;
+}
+
+/* ========================================
+   DETAIL CONTENT
+
+   왼쪽 이미지 652 × 538
+   오른쪽 프로젝트 정보
+======================================== */
+
+.portfolio_detail_content {
+  display: grid;
+
+  grid-template-columns: 652px minmax(0, 1fr);
+
+  gap: 24px;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 20px 26px;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   DETAIL VISUAL
+======================================== */
+
+.portfolio_detail_visual {
+  position: relative;
+
+  width: 652px;
+  height: 538px;
+
+  background-color: #eeeeee;
+
+  overflow: hidden;
+}
+
+.portfolio_detail_visual.is-scrollable {
+  background-color: transparent;
+  overflow: visible;
+}
+
+.portfolio_detail_scroll {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.portfolio_detail_visual.is-scrollable .portfolio_detail_scroll {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% + 18px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+.portfolio_detail_visual.is-scrollable
+  .portfolio_detail_scroll::-webkit-scrollbar {
+  width: 12px;
+  background: transparent !important;
+}
+
+.portfolio_detail_visual.is-scrollable
+  .portfolio_detail_scroll::-webkit-scrollbar-track {
+  background: transparent !important;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.portfolio_detail_visual.is-scrollable
+  .portfolio_detail_scroll::-webkit-scrollbar-track-piece {
+  background: transparent !important;
+}
+
+.portfolio_detail_visual.is-scrollable
+  .portfolio_detail_scroll::-webkit-scrollbar-thumb {
+  background-color: #e5e5e5;
+  border: 2px solid #606060 !important;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.portfolio_detail_visual.is-scrollable
+  .portfolio_detail_scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #c9c9c9;
+}
+
+/* 상세 이미지 */
+.portfolio_detail_image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+.portfolio_detail_visual.is-contain .portfolio_detail_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portfolio_detail_visual.is-contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+}
+
+.portfolio_detail_visual.is-scrollable .portfolio_detail_image {
+  width: calc(100% - 6px);
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: top center;
+}
+
+.portfolio_detail_visual.is-scrollable + .portfolio_detail_info {
+  box-sizing: border-box;
+  padding-left: 34px;
+  border-left: 2px solid #cccccc;
+}
+
+/* 이미지가 없을 때 */
+.portfolio_detail_placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #999999;
+
+  font-size: 17px;
+}
+
+/* 이미지 넘기기 */
+/* ========================================
+   DETAIL IMAGE NEXT BUTTON
+======================================== */
+
+.portfolio_page .portfolio_detail_next {
+  position: absolute;
+
+  top: 50%;
+  right: 13px;
+
+  transform: translateY(-50%);
+
+  width: 45px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+
+  background: transparent;
+
+  color: #ffffff;
+  font-size: 0;
+
+  cursor: pointer;
+
+  z-index: 5;
+}
+/* 얇은 화살표 모양 */
+.portfolio_detail_next::before {
+  content: "";
+
+  width: 20px;
+  height: 20px;
+
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+
+  transform: rotate(45deg);
+}
+
+.portfolio_detail_visual.is-graphic .portfolio_detail_next {
+  width: 54px;
+  right: 8px;
+}
+
+.portfolio_page .portfolio_detail_previous_image {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-50%);
+  width: 45px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.portfolio_detail_previous_image::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+  transform: rotate(-135deg);
+}
+
+.portfolio_detail_visual.is-graphic .portfolio_detail_previous_image {
+  width: 54px;
+  left: 8px;
+}
+
+.portfolio_detail_visual.is-graphic .portfolio_detail_previous_image::before {
+  width: 20px;
+  height: 20px;
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
+
+.portfolio_detail_visual.is-graphic .portfolio_detail_next::before {
+  width: 20px;
+  height: 20px;
+  border-top-width: 3px;
+  border-right-width: 3px;
+}
+
+.portfolio_page .portfolio_detail_next:hover {
+  opacity: 0.6;
+}
+
+/* ========================================
+   DETAIL INFORMATION
+   이미지와 동일한 높이 538px
+======================================== */
+
+.portfolio_detail_info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 538px;
+
+  min-width: 0;
+  min-height: 0;
+
+  align-self: start;
+
+  overflow: hidden;
+}
+
+.portfolio_detail_info.is-cp-company #portfolioDetailTitle {
+  margin-bottom: 22px;
+}
+
+.portfolio_detail_info.is-cp-company .portfolio_detail_divider {
+  margin-bottom: 18px;
+}
+
+.portfolio_detail_info.is-cp-company .portfolio_detail_section {
+  margin-bottom: 20px;
+}
+
+/* 프로젝트 제목 */
+#portfolioDetailTitle {
+  margin: 0 0 35px;
+
+  color: #111111;
+
+  font-size: 28px;
+  font-weight: 700;
+
+  line-height: 1.3;
+}
+
+/* 제작 기간 */
+.portfolio_detail_period {
+  margin: 0 0 7px;
+
+  color: #555555;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* 구분선 */
+.portfolio_detail_divider {
+  width: 100%;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  margin-bottom: 21px;
+
+  background-color: #bbbbbb;
+}
+
+/* 소개 / 역할 / Tools */
+.portfolio_detail_section {
+  flex-shrink: 0;
+
+  margin-bottom: 40px;
+}
+
+.portfolio_detail_section h3 {
+  margin: 0 0 8px;
+
+  color: #222222;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.portfolio_detail_section p {
+  margin: 0;
+
+  color: #555555;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+/* ========================================
+   TOOLS ICONS
+======================================== */
+
+.portfolio_detail_tools {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.portfolio_detail_tools img {
+  display: block;
+
+  width: 23px;
+  height: 23px;
+
+  object-fit: contain;
+}
+
+/* ========================================
+   DETAIL BUTTONS
+======================================== */
+
+/* ========================================
+   DETAIL BUTTONS
+   사이트 바로가기 / 기획안 보기 공통
+======================================== */
+
+.portfolio_detail_actions {
+  display: flex;
+  flex-direction: column;
+
+  align-items: stretch;
+  gap: 8px;
+
+  width: 100%;
+
+  margin-top: auto;
+  padding: 0;
+}
+
+.portfolio_detail_actions:not(.is-graphic):not(.is-detail-page) {
+  width: min(451px, 100%);
+  align-self: center;
+  align-items: stretch;
+}
+
+.portfolio_detail_actions:not(.is-graphic):not(.is-detail-page)
+  > .portfolio_detail_site_link,
+.portfolio_detail_actions:not(.is-graphic):not(.is-detail-page)
+  > .portfolio_detail_plan_button {
+  width: 100%;
+  max-width: 451px;
+}
+
+/* 두 버튼 동일한 크기와 폰트 */
+.portfolio_page .portfolio_detail_site_link,
+.portfolio_page .portfolio_detail_plan_button,
+.portfolio_page .portfolio_detail_work_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 451px;
+  height: 33px;
+
+  min-height: 33px;
+  flex: 0 0 33px;
+
+  box-sizing: border-box;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 20px;
+
+  background-color: #f1ecde;
+  color: #333333;
+
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease,
+    transform 260ms ease;
+}
+
+.portfolio_page .portfolio_detail_plan_button {
+  background: transparent;
+}
+
+.portfolio_page .portfolio_detail_plan_button:hover {
+  background: transparent;
+  color: #777777;
+}
+
+.portfolio_detail_actions.is-graphic {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.portfolio_detail_actions.is-detail-page {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 213px;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+/* 그래픽 상세의 이전/다음 작업물 버튼 */
+.portfolio_page .portfolio_detail_work_button {
+  width: 213px;
+  height: 33px;
+  min-height: 33px;
+  flex: 0 0 213px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Hover */
+.portfolio_page .portfolio_detail_site_link:hover,
+.portfolio_page .portfolio_detail_plan_button:hover,
+.portfolio_page .portfolio_detail_work_button:hover {
+  background-color: #e7dec8;
+}
+
+/* 링크 미등록 */
+.portfolio_detail_site_link.is-disabled {
+  cursor: default;
+}
+
+/* ========================================
+   PLAN PAGE OVERLAY
+
+   Finder와 별도로 표시
+   뒤에 다른 페이지가 보이지 않도록
+   전체 배경을 회색으로 처리
+======================================== */
+
+.portfolio_plan_overlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #d8d8d8;
+
+  z-index: 40;
+}
+
+/* 기획안이 열리면 Finder 숨기기 */
+.portfolio_page.is-plan-open .portfolio_inner {
+  visibility: hidden;
+}
+
+/* ========================================
+   PLAN WINDOW
+
+   전체 크기 1189 × 659
+======================================== */
+
+.portfolio_plan_window {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(1189px, calc(100vw - 40px));
+  height: min(659px, calc(100vh - 40px));
+
+  border: 2px solid #333333;
+  border-radius: 17px;
+
+  background-color: #d8d8d8;
+
+  overflow: hidden;
+
+  animation: portfolio-window-in 380ms ease both;
+}
+
+/* ========================================
+   PLAN HEADER
+======================================== */
+
+.portfolio_plan_header {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 1fr 2fr 1fr;
+
+  align-items: center;
+
+  flex: 0 0 65px;
+  height: 65px;
+
+  padding: 0 27px;
+
+  border-bottom: 2px solid #333333;
+
+  background-color: #f1f1ef;
+}
+
+/* 신호등 */
+.portfolio_plan_lights {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.portfolio_plan_lights > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 14px;
+  height: 14px;
+
+  flex: 0 0 14px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+}
+
+/* 기획안 페이지 분홍색 X */
+.portfolio_page .portfolio_plan_close {
+  position: relative;
+  appearance: none;
+
+  background-color: #d29ea0;
+  color: #333333;
+
+  font-size: 0;
+  line-height: 0;
+
+  padding: 0; /* 원 안의 X 위치 조절 */
+
+  cursor: pointer;
+}
+
+/* 노란색 */
+.portfolio_plan_yellow {
+  background-color: #c9ac75;
+}
+
+/* 초록색 */
+.portfolio_plan_green {
+  background-color: #7d9aa6;
+}
+
+/* 중앙 제목 */
+.portfolio_plan_title {
+  margin: 0;
+
+  color: #222222;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+/* 오른쪽 사이트 바로가기 */
+.portfolio_plan_site_link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  justify-self: end;
+
+  width: 145px;
+  height: 29px;
+
+  border: 1.5px solid #333333;
+  border-radius: 20px;
+
+  background-color: transparent;
+
+  color: #333333;
+
+  font-size: 12px;
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   PLAN CONTENT
+
+   왼쪽 영역 227px
+   오른쪽 영역 856px
+======================================== */
+
+.portfolio_plan_content {
+  display: grid;
+
+  grid-template-columns: 227px 856px;
+
+  gap: 16px;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 20px 43px 30px;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   LEFT SIDEBAR
+======================================== */
+
+.portfolio_plan_sidebar {
+  display: flex;
+  flex-direction: column;
+
+  width: 227px;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* 페이지 목록 */
+.portfolio_plan_sidebar_title {
+  flex-shrink: 0;
+
+  margin: 0 0 12px;
+
+  color: #999999;
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ========================================
+   THUMBNAIL SCROLL
+======================================== */
+
+.portfolio_plan_thumbnails {
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  width: 227px;
+  height: 489px;
+
+  padding: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: #bcbcbc #f5f5f5;
+}
+
+/* Chrome / Safari / Whale */
+.portfolio_plan_thumbnails::-webkit-scrollbar {
+  width: 8px;
+}
+
+.portfolio_plan_thumbnails::-webkit-scrollbar-track {
+  background-color: #f5f5f5;
+
+  border-radius: 8px;
+}
+
+.portfolio_plan_thumbnails::-webkit-scrollbar-thumb {
+  background-color: #bcbcbc;
+
+  border: 1px solid #f5f5f5;
+
+  border-radius: 8px;
+}
+
+.portfolio_plan_thumbnails::-webkit-scrollbar-thumb:hover {
+  background-color: #999999;
+}
+
+/* ========================================
+   THUMBNAIL ITEM
+
+   각 썸네일 219 × 114px
+======================================== */
+
+.portfolio_plan_thumbnail {
+  display: block;
+
+  flex: 0 0 114px;
+
+  width: 219px;
+  height: 114px;
+
+  min-height: 114px;
+
+  padding: 0;
+
+  border: 1px solid #333333;
+
+  background-color: #ffffff;
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+/* 썸네일 이미지 */
+.portfolio_plan_thumbnail img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 선택된 썸네일 */
+.portfolio_plan_thumbnail.is_active {
+  outline: 2px solid #5c8aca;
+  outline-offset: -2px;
+}
+
+/* ========================================
+   RIGHT MAIN PREVIEW
+
+   856 × 489px
+======================================== */
+
+.portfolio_plan_preview {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 856px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  min-width: 0;
+  min-height: 0;
+
+  background-color: #ffffff;
+
+  overflow: hidden;
+}
+
+/* 오른쪽 큰 이미지 */
+.portfolio_plan_preview_image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* 이미지가 없을 때 */
+.portfolio_plan_preview_placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #999999;
+
+  font-size: 14px;
+}
+
+/* 사이트 주소 미등록 */
+.portfolio_plan_site_link.is-disabled {
+  cursor: default;
+}
+
+/* 프로젝트 유형 */
+.portfolio_detail_project_type {
+  display: block;
+
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0px;
+  line-height: 1.4;
+
+  margin: 12px 0 0px;
+
+  color: #333333;
+}
+
+/* ========================================
+   PLAN PAGE - FINAL ALIGNMENT FIX
+
+   기존 레이아웃 유지
+   썸네일 / 오른쪽 이미지 위치 정렬
+======================================== */
+
+.portfolio_plan_content {
+  position: relative;
+
+  /* 왼쪽 사이드바 250px / 오른쪽 이미지 856px */
+  grid-template-columns: 250px 856px;
+
+  /* 사이드바와 오른쪽 이미지 사이 간격 */
+  gap: 18px;
+
+  /*
+    상단 여백: 48px
+    오른쪽 여백: 27px
+    하단 여백: 48px
+    왼쪽 여백: 30px
+  */
+  padding: 48px 27px 48px 30px;
+
+  overflow: hidden;
+}
+
+/* ========================================
+   PLAN PAGE - VERTICAL DIVIDER
+   손으로 그린 듯한 자연스러운 세로 구분선
+======================================== */
+
+.portfolio_plan_content::before {
+  content: "";
+
+  position: absolute;
+
+  /* 구분선 위치: 기존 위치 유지 */
+  left: 278px;
+  top: 0;
+  bottom: 0;
+
+  /* 선의 표시 영역 */
+  width: 8px;
+
+  /* SVG 곡선으로 실제 선을 그림 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 600' preserveAspectRatio='none'%3E%3Cpath d='M4 0 C2.8 70 5.2 130 3.8 200 C2.7 270 5.1 330 3.9 400 C2.8 470 5.1 530 4 600' fill='none' stroke='%23333333' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+
+  /* 기존 다각형 효과 제거 */
+  clip-path: none;
+
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* ========================================
+   PLAN SIDEBAR
+======================================== */
+
+.portfolio_plan_sidebar {
+  position: relative;
+
+  width: 250px;
+
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ========================================
+   PAGE LIST TITLE
+
+   썸네일을 아래로 밀지 않도록
+   별도 위치에 고정
+======================================== */
+
+.portfolio_plan_sidebar_title {
+  position: absolute;
+
+  left: 0;
+  top: -25px;
+
+  margin: 0;
+
+  color: #999999;
+
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* ========================================
+   THUMBNAIL AREA
+
+   썸네일과 오른쪽 이미지 시작점 정렬
+======================================== */
+
+.portfolio_plan_thumbnails {
+  width: 227px;
+  height: 489px;
+
+  margin: 0;
+  padding: 0;
+
+  gap: 15px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ========================================
+   THUMBNAIL IMAGE
+
+   기존 219 × 114 크기 유지
+======================================== */
+
+.portfolio_plan_thumbnail {
+  width: 219px;
+  height: 114px;
+
+  min-height: 114px;
+
+  flex: 0 0 114px;
+}
+
+/* ========================================
+   RIGHT MAIN PREVIEW
+
+   기존 856 × 489 크기 유지
+======================================== */
+
+.portfolio_plan_preview {
+  width: 856px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+
+  min-width: 0;
+  min-height: 0;
+
+  align-self: start;
+}
+
+/* ========================================
+   WINDOW BORDER THICKNESS
+
+   Finder 메인페이지와 동일한 선 두께
+   외곽선: 4px
+   내부 구분선: 3px
+======================================== */
+
+/* C.P COMPANY 상세 팝업 + 기획안 창 */
+.portfolio_detail_window,
+.portfolio_plan_window {
+  border: 4px solid #333333;
+}
+
+/* 두 페이지의 상단 헤더 구분선 */
+.portfolio_detail_header,
+.portfolio_plan_header {
+  border-bottom: 3px solid #333333;
+}
+
+/* ========================================
+   PLAN THUMBNAIL SCROLLBAR
+   시안처럼 테두리가 있는 캡슐형 스크롤바
+======================================== */
+
+/* 스크롤 영역 */
+.portfolio_plan_thumbnails {
+  width: 250px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  /* Firefox */
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+
+/* 스크롤바 전체 너비 */
+.portfolio_plan_thumbnails::-webkit-scrollbar {
+  width: 24px;
+}
+
+/* 스크롤바 배경 */
+.portfolio_plan_thumbnails::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 20px;
+}
+
+/* 실제 움직이는 막대 */
+.portfolio_plan_thumbnails::-webkit-scrollbar-thumb {
+  background-color: #e5e5e5;
+
+  border: 3px solid #333333;
+  border-radius: 20px;
+}
+
+/* 마우스를 올렸을 때 */
+.portfolio_plan_thumbnails::-webkit-scrollbar-thumb:hover {
+  background-color: #d5d5d5;
+}
+
+/* ========================================
+   PLAN THUMBNAIL SCROLLBAR - FINAL
+   썸네일과 세로 구분선 사이 중앙 배치
+======================================== */
+
+/* 스크롤 영역 */
+.portfolio_plan_thumbnails {
+  width: 242px; /* 기존보다 8px 왼쪽으로 이동 */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* 스크롤바 너비 */
+.portfolio_plan_thumbnails::-webkit-scrollbar {
+  width: 12px;
+}
+
+/* 스크롤바 트랙 */
+.portfolio_plan_thumbnails::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 스크롤바 막대 */
+.portfolio_plan_thumbnails::-webkit-scrollbar-thumb {
+  background-color: #e5e5e5;
+
+  /* 외곽 테두리 */
+  border: 2px solid #333333 !important;
+
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+/* 마우스 올렸을 때 */
+.portfolio_plan_thumbnails::-webkit-scrollbar-thumb:hover {
+  background-color: #c9c9c9;
+}
+
+/* Desktop 글자 */
+.portfolio_category[data-folder="desktop"] > span:last-child {
+  translate: 0px 1px;
+}
+
+/* Web Design 글자 */
+.portfolio_category[data-folder="web"] > span:last-child {
+  translate: 0px 2px;
+}
+
+/* Graphic Design 글자 */
+.portfolio_category[data-folder="graphic"] > span:last-child {
+  translate: 0px 2px;
+}
+
+/* Detail Page 글자 */
+.portfolio_category[data-folder="detail"] > span:last-child {
+  translate: 0px 2px;
+}
+
+/* Video 글자 */
+.portfolio_category[data-folder="video"] > span:last-child {
+  translate: 0px 2px;
+}
+
+/* iCloud Drive 글자 */
+.portfolio_category[data-folder="archive"] > span:last-child {
+  translate: 0px 2px;
+}
+
+/* Home 글자 */
+.portfolio_home > span:last-child {
+  translate: 0px 2px;
 }

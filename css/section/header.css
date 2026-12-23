@@ -148,15 +148,22 @@
 
 /* 상세 페이지 및 NOTE 페이지 BACK 노출 */
 body.is-detail .header-nav .nav-back,
-body.note_is_open .header-nav .nav-back {
+body.note_is_open .header-nav .nav-back,
+body.portfolio_is_open .header-nav .nav-back,
+body.about_is_open .header-nav .nav-back {
     display: flex;
 }
 
 /* 현재 페이지 메뉴 활성화 */
 body[data-page="about"] .nav-about,
+body.about_is_open .nav-about,
 body[data-page="portfolio"] .nav-portfolio,
+body.portfolio_is_open .nav-portfolio,
+body.is-work-open .nav-work,
 body[data-page="work"] .nav-work,
+body.note_is_open .nav-note,
 body[data-page="contact"] .nav-contact,
+body.contact_is_open .nav-contact,
 body[data-page="note"] .nav-note {
     background-color: var(--nav-active-bg);
 }
@@ -174,6 +181,9 @@ body[data-page="note"] .nav-note {
     position: absolute;
     top: 0;
     left: 0;
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
     transition: opacity 0.3s ease;
 }
 
@@ -188,11 +198,35 @@ body[data-page="note"] .nav-note {
 
 /* 호버 상태 */
 .nav-contact:hover .icon-default {
-    opacity: 0;
+    animation: contact-heart-empty 500ms steps(1, end) infinite;
+    transition: none;
 }
 
 .nav-contact:hover .icon-hover {
-    opacity: 1;
+    animation: contact-heart-filled 500ms steps(1, end) infinite;
+    transition: none;
+}
+
+@keyframes contact-heart-empty {
+    0%,
+    49.99% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes contact-heart-filled {
+    0%,
+    49.99% {
+        opacity: 0;
+    }
+    50%,
+    100% {
+        opacity: 1;
+    }
 }
 
 /* ==============================

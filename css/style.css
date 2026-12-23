@@ -40,26 +40,26 @@
 
 html,
 body {
-    width: 100%;
-    min-height: 100%;
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
-    min-height: 100vh;
+  min-height: 100vh;
 
-    /* 기본 배경색 */
-    background-color: var(--color-bg);
+  /* 기본 배경색 */
+  background-color: var(--color-bg);
 
-    /* 아이보리 오버레이 + 종이 질감 */
-    background-image:
-        linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay)),
-        url("../img/background.png");
+  /* 아이보리 오버레이 + 종이 질감 */
+  background-image:
+    linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay)),
+    url("../img/background.png");
 
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
-    background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
 
-    color: var(--color-text);
-    font-family: var(--font-main);
+  color: var(--color-text);
+  font-family: var(--font-main);
 }
