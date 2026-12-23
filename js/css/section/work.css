@@ -28,6 +28,22 @@
     display: none;
 }
 
+.work_track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.work_panel {
+    flex: 0 0 100%;
+    min-width: 0;
+    height: 100%;
+    overflow: clip;
+    background:
+        linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay)),
+        url("../../img/background.png") center / cover no-repeat var(--color-bg);
+}
+
 /* WORK INNER */
 
 .work .work_inner {
@@ -65,138 +81,22 @@
 
 .work_top {
     position: absolute;
-
-    right: 0;
-    bottom: 8px;
-    transform: translateY(50%);
-
+    bottom: calc(100% + 2px);
+    left: 5px;
     display: flex;
     align-items: center;
-
     gap: 18px;
-
     height: 40px;
+    pointer-events: none;
 }
 
-/* ALL */
-
-.work_all {
-    font-size: 40px;
-
-    transform: rotate(-3deg);
-}
-
-/* 별 */
-
-.work_star {
-    font-size: 21px;
-
-    transform: rotate(-12deg);
-}
-
-/* Click to open project */
+.work_all { transform: rotate(-3deg); }
+.work_star { transform: rotate(-12deg); }
 
 .work_hint {
-    display: block;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-
-    height: 21px;
-
-    overflow: hidden;
-
-    font-size: 14px;
-    font-weight: 600;
-
-    color: #333333;
-
-    cursor: pointer;
-
-    transition: color 250ms ease;
+    width: auto;
+    height: 34px;
 }
-
-.work_letters {
-    display: block;
-
-    height: 21px;
-    line-height: 21px;
-
-    white-space: nowrap;
-}
-
-/* 문장 호버 - 색상만 변경 */
-
-.work_hint:enabled:hover {
-    color: #999999;
-}
-
-.work_hint:disabled {
-    cursor: default;
-    opacity: 1;
-}
-
-/* ========================================
-   글자 순차 등장
-======================================== */
-
-.work_all,
-.work_star,
-.work_letters span {
-    opacity: 0;
-}
-
-.work_letters span {
-    display: inline-block;
-
-    white-space: pre;
-
-    transform: translateY(8px);
-}
-
-/* ALL 등장 */
-
-.work.is-open .work_all {
-    animation: workShow 350ms ease forwards;
-}
-
-/* 별 등장 */
-
-.work.is-open .work_star {
-    animation: workShow 350ms 150ms ease forwards;
-}
-
-/* 글자 하나씩 등장 */
-
-.work.is-open .work_letters span {
-    animation: workLetter 250ms ease forwards;
-
-    animation-delay: calc(280ms + var(--letter) * 30ms);
-}
-
-@keyframes workShow {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes workLetter {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* ========================================
    썸네일 박스
 ======================================== */
@@ -500,8 +400,6 @@
     transform: translateX(-50%);
 
     text-align: center;
-
-    animation: workIntroShow 500ms ease both;
 }
 
 /* 숨겨진 화면 */
@@ -523,6 +421,17 @@
     height: 175px;
 
     margin: 0 auto;
+}
+
+.work_intro_link {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
 }
 
 .work_intro_title img {
@@ -588,164 +497,17 @@
     margin: 0;
 }
 
-/* ========================================
-   소개 화면 페이드 인
-======================================== */
-
-@keyframes workIntroShow {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* ========================================
-   소개 화면 페이드 아웃
-======================================== */
-
-.work_intro.is-leaving {
-    animation: workIntroHide 600ms ease both;
-
-    pointer-events: none;
-}
-
-@keyframes workIntroHide {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
-/* ========================================
-   WORK DETAIL
-======================================== */
-
-.work_detail {
-    position: absolute;
-
-    inset: 0;
-
-    animation: workDetailShow 600ms ease both;
-}
-
-@keyframes workDetailShow {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* ========================================
-   썸네일 → 프로젝트 소개 화면 전환
-======================================== */
-
-/* 썸네일 목록 페이드 아웃 */
-
-.work_card.is-leaving {
-    animation: workCardHide 450ms ease both;
-
-    pointer-events: none;
-}
-
-@keyframes workCardHide {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
-/* 프로젝트 소개 화면 페이드 인 */
-
-.work_intro {
-    animation: workIntroShow 600ms 120ms ease both;
-}
-
-/* ========================================
-   이전 화면으로 돌아가기
-======================================== */
-
-/* 썸네일 목록 다시 나타나기 */
-
-.work_card.is-returning {
-    animation: workIntroShow 600ms 120ms ease both;
-
-    pointer-events: none;
-}
-
-/* 상세페이지 페이드 아웃 */
-
-.work_detail.is-leaving {
-    animation: workIntroHide 600ms ease both;
-
-    pointer-events: none;
-}
-
-/* ========================================
-   WORK DETAIL
-======================================== */
-
 .work_detail {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
-    overflow: hidden;
-
     z-index: 5;
-
-    background: transparent;
-
-    animation: workDetailShow 600ms ease both;
 }
 
 .work_detail[hidden] {
     display: none;
 }
-
-/* 상세페이지 페이드 인 */
-
-@keyframes workDetailShow {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-/* 상세페이지 페이드 아웃 */
-
-.work_detail.is-leaving {
-    animation: workDetailHide 600ms ease both;
-
-    pointer-events: none;
-}
-
-@keyframes workDetailHide {
-    from {
-        opacity: 1;
-    }
-
-    to {
-        opacity: 0;
-    }
-}
-
 /* ========================================
    왼쪽 세로 낙서 선
 ======================================== */
@@ -1431,7 +1193,7 @@
 
 /* 유튜브 콘텐츠 사이 간격만 조절 */
 .work_detail_scroller[data-work-scroller="youtube"] .work_detail_track {
-    column-gap: 250px;
+    column-gap: 100px;
 }
 
 /* ========================================

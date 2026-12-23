@@ -299,6 +299,7 @@ function initHome() {
         if (!width || !height) return;
 
         const progress = reduceMotion.matches ? Math.round(current) : current;
+        sticky.classList.toggle("is-scrolled", progress >= 0.12);
 
         // 첫 번째 장면 → 두 번째 장면
         // 두 번째 장면 → 세 번째 장면
@@ -481,10 +482,26 @@ function initHome() {
 
     /* 이미지 클릭 시에만 효과 나타나기 */
 
+    const shakes = new WeakMap();
+
     inner.addEventListener("click", (event) => {
-        if (event.target.closest(".home_item")) {
-            createSpark(event);
-        }
+        const item = event.target.closest(".home_item");
+        if (!item) return;
+        createSpark(event);
+        if (reduceMotion.matches) return;
+
+        // 스크롤 위치와 회전에 짧은 떨림만 더한다.
+        shakes.get(item)?.cancel();
+        const shake = item.animate(
+            [0, -1.5, 1.5, -1.2, 1, -0.7, 0.45, -0.2, 0].map((angle) => ({
+                transform: `translateX(${angle * 2}px) rotate(${angle}deg)`,
+            })),
+            { duration: 300, composite: "add", easing: "linear" },
+        );
+        shakes.set(item, shake);
+        shake.onfinish = () => {
+            if (shakes.get(item) === shake) shakes.delete(item);
+        };
     });
 
     /* 이미지 드래그 방지 */

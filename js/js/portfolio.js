@@ -431,9 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentView = "grid";
 
-    let history = ["desktop"];
-
-    let historyIndex = 0;
+    const folderOrder = ["desktop", ...folderKeys];
 
     /* 마지막으로 클릭한 작업물 */
     let lastDetailTrigger = null;
@@ -818,36 +816,20 @@ document.addEventListener("DOMContentLoaded", () => {
      15. PREVIOUS / NEXT STATE
   ======================================== */
 
-    function updateHistoryButtons() {
-        const isPrevDisabled = historyIndex <= 0;
-
-        const isNextDisabled = historyIndex >= history.length - 1;
-
-        prev.disabled = false;
-
-        next.disabled = false;
-
-        prev.setAttribute("aria-disabled", String(isPrevDisabled));
-
-        next.setAttribute("aria-disabled", String(isNextDisabled));
+    function updateFolderButtons() {
+        const index = folderOrder.indexOf(currentFolder);
+        prev.disabled = index === 0;
+        next.disabled = index === folderOrder.length - 1;
+        prev.setAttribute("aria-disabled", String(prev.disabled));
+        next.setAttribute("aria-disabled", String(next.disabled));
     }
 
     /* ========================================
      16. GO TO FOLDER
   ======================================== */
 
-    function goToFolder(folder, saveHistory = true) {
-        if (!folderNames[folder]) return;
-
-        /* HISTORY */
-        if (saveHistory && folder !== currentFolder) {
-            history = history.slice(0, historyIndex + 1);
-
-            history.push(folder);
-
-            historyIndex = history.length - 1;
-        }
-
+    function goToFolder(folder) {
+        if (!folderOrder.includes(folder)) return;
         currentFolder = folder;
 
         /* 검색 초기화 */
@@ -872,7 +854,7 @@ document.addEventListener("DOMContentLoaded", () => {
         page.querySelector(".portfolio_content").scrollTop = 0;
 
         /* 이전 / 다음 버튼 */
-        updateHistoryButtons();
+        updateFolderButtons();
     }
 
     /* ========================================
@@ -1290,21 +1272,8 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================== */
 
     page.querySelectorAll(".portfolio_category[data-folder]").forEach((button) => {
-        button.addEventListener("click", (event) => {
-            const folder = button.dataset.folder;
-
-            /* iCloud Drive */
-
-            if (folder === "archive") {
-                event.preventDefault();
-
-                createHomeSpark(event, button);
-
-                return;
-            }
-
-            /* 일반 폴더 이동 */
-            goToFolder(folder);
+        button.addEventListener("click", () => {
+            goToFolder(button.dataset.folder);
         });
     });
 
@@ -1320,42 +1289,38 @@ document.addEventListener("DOMContentLoaded", () => {
      30. RED WINDOW BUTTON
   ======================================== */
 
-    page.querySelector(".portfolio_window_close").addEventListener("click", () => {
+    function exitPortfolio() {
         const backButton = document.querySelector("[data-portfolio-back]");
         if (backButton) backButton.click();
         else window.location.assign("./index.html");
+    }
+
+    page.querySelector(".portfolio_window_close").addEventListener("click", exitPortfolio);
+
+    page.addEventListener("click", (event) => {
+        if (
+            event.target.closest(
+                ".portfolio_finder, .portfolio_detail_window, .portfolio_plan_window",
+            )
+        )
+            return;
+        if (!detailOverlay.hidden || !planOverlay.hidden || currentFolder !== "desktop") {
+            page.dispatchEvent(new Event("portfolio:desktop"));
+            return;
+        }
+        exitPortfolio();
     });
 
     /* ========================================
      31. PREVIOUS
   ======================================== */
 
-    prev.addEventListener("click", (event) => {
-        if (historyIndex <= 0) {
-            createHomeSpark(event, prev);
-
-            return;
-        }
-
-        historyIndex--;
-
-        goToFolder(history[historyIndex], false);
+    prev.addEventListener("click", () => {
+        goToFolder(folderOrder[folderOrder.indexOf(currentFolder) - 1]);
     });
 
-    /* ========================================
-     32. NEXT
-  ======================================== */
-
-    next.addEventListener("click", (event) => {
-        if (historyIndex >= history.length - 1) {
-            createHomeSpark(event, next);
-
-            return;
-        }
-
-        historyIndex++;
-
-        goToFolder(history[historyIndex], false);
+    next.addEventListener("click", () => {
+        goToFolder(folderOrder[folderOrder.indexOf(currentFolder) + 1]);
     });
 
     /* ========================================
@@ -1527,7 +1492,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || page.hidden) return;
-        if (!planOverlay.hidden || !detailOverlay.hidden || !searchArea.hidden) event.preventDefault();
+        if (!planOverlay.hidden || !detailOverlay.hidden || !searchArea.hidden)
+            event.preventDefault();
 
         /* 기획안 */
         if (!planOverlay.hidden) {
@@ -1566,10 +1532,8 @@ document.addEventListener("DOMContentLoaded", () => {
         currentView = "grid";
         items.classList.remove("is_list");
         viewButton.setAttribute("aria-pressed", "false");
-        history = ["desktop"];
-        historyIndex = 0;
-        goToFolder("desktop", false);
+        goToFolder("desktop");
     });
 
-    goToFolder("desktop", false);
+    goToFolder("desktop");
 });

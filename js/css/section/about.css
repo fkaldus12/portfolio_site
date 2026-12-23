@@ -349,6 +349,38 @@ html.about-embedded .header {
   z-index: 6;
 }
 
+/* 왼쪽 색종이 */
+.dot_14 {
+  left: 473px; top: 232px; width: 59px;
+  --order: 9; --move-x: -108px; --move-y: -54px;
+}
+.dot_15 {
+  left: 562px; top: 396px; width: 75px;
+  --order: 14; --move-x: -143px; --move-y: 74px;
+}
+.dot_16 {
+  left: 389px; top: 484px; width: 49px;
+  --order: 17; --move-x: -71px; --move-y: 81px;
+}
+.dot_17 {
+  left: 503px; top: 647px; width: 63px;
+  --order: 12; --move-x: -105px; --move-y: 52px;
+}
+
+/* 오른쪽 색종이 */
+.dot_18 {
+  left: 1426px; top: 262px; width: 54px;
+  --order: 13; --move-x: 106px; --move-y: -73px;
+}
+.dot_19 {
+  left: 1288px; top: 457px; width: 72px;
+  --order: 8; --move-x: 157px; --move-y: 48px;
+}
+.dot_20 {
+  left: 1489px; top: 576px; width: 65px;
+  --order: 16; --move-x: 84px; --move-y: 92px;
+}
+
 /* 분홍색 - 왼쪽 상단 */
 
 .dot_01 {
@@ -591,9 +623,6 @@ html.about-embedded .header {
   max-width: none;
   max-height: none;
   object-fit: contain;
-
-  /* 말풍선만 제외하고 인물 전체를 표시 */
-  clip-path: inset(38% 0 0);
 
   pointer-events: none;
   user-select: none;

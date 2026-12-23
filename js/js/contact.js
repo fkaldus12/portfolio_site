@@ -644,7 +644,8 @@
   contactButton?.addEventListener("click", (e) => {
     e.preventDefault();
 
-    openContact();
+    if (state === "open") closeContact();
+    else if (state === "closed") openContact();
   });
 
   /* Back 클릭 */

@@ -3,6 +3,7 @@
 ======================================== */
 
 body.is-loading {
+    --walker-size: clamp(100px, 8.65vw, 166px);
     overflow: hidden;
 }
 
@@ -12,7 +13,7 @@ body.is-loading {
     z-index: 9999;
 
     background: transparent;
-    transition: opacity 0.85s;
+    transition: opacity 200ms ease;
 }
 
 #loading .inner {
@@ -87,45 +88,24 @@ body.is-loading {
 
 .walker-area .inner {
     height: 100%;
-    padding-left: 2.8vw;
+    padding: 0;
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: flex-end;
 }
 
 .walker {
-    position: relative;
-    left: 0;
-    bottom: 0.8vh;
-
-    width: 69px;
-    height: 176px;
-    flex-shrink: 0;
+    width: var(--walker-size);
+    margin-bottom: 8px;
+    /* SVG 몸통 중심은 원본 너비의 32.5% */
+    translate: 17.5% 0;
 }
 
 .walker_img {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-
-    width: clamp(85px, 8.65vw, 166px);
+    display: block;
+    width: 100%;
     height: auto;
-    max-width: none;
-
-    clip-path: inset(38% 0 0);
-    transform-origin: 50% 90%;
 }
-
-@media (max-width: 480px) {
-    .walker-area .inner {
-        padding-left: 4vw;
-    }
-
-    .walker {
-        bottom: 2vh;
-    }
-}
-
 .walker_img .walker_arm_back,
 .walker_img .walker_leg_front {
     transform-box: view-box;
@@ -147,30 +127,13 @@ body.is-loading {
     transform-origin: 32.3% 67.8%;
 }
 
-/* 오른쪽 이동 */
-
 .walker.right {
-    animation: walk-right 2.2s linear forwards;
+    animation: walk-center 2.2s linear both;
 }
 
-/* 왼쪽 이동 */
-
-.walker.left {
-    animation: walk-left 3.8s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+.walker.exit {
+    animation: walk-down 420ms 600ms cubic-bezier(.45,0,.8,.5) both;
 }
-
-/* 이동 종료 */
-
-.walker.stop {
-    left: 0;
-    animation: none;
-}
-
-.walker.stop .walker_img {
-    animation: none;
-    transform: none;
-}
-
 .walker.stop .walker_img .walker_arm_back,
 .walker.stop .walker_img .walker_arm_front,
 .walker.stop .walker_img .walker_leg_back,
@@ -191,30 +154,15 @@ body.is-loading {
     }
 }
 
-/* 오른쪽으로 조금만 이동 */
-
-@keyframes walk-right {
-    from {
-        left: 0;
-    }
-
-    to {
-        left: 220px;
-    }
+@keyframes walk-center {
+    from { transform: translateX(max(-180px, -20vw)); }
+    to { transform: translateX(0); }
 }
 
-/* 처음 위치로 돌아오기 */
-
-@keyframes walk-left {
-    from {
-        left: 220px;
-    }
-
-    to {
-        left: 0;
-    }
+@keyframes walk-down {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 12px)); }
 }
-
 @keyframes limb-swing {
     from {
         transform: rotate(-8deg);
@@ -247,8 +195,6 @@ body.is-loading #main {
     visibility: hidden;
 }
 
-body.is-loading #main.show {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 0.85s;
+body.is-greeting #main.show {
+    transition: opacity 550ms ease;
 }

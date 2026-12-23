@@ -60,15 +60,14 @@
 
   aboutButton.addEventListener("click", (event) => {
     event.preventDefault();
+    if (activePage === "about") {
+      aboutFrame.src = aboutFrame.dataset.src;
+      return;
+    }
     showPage("about");
   });
 
   backButton.addEventListener("click", closePage);
-
-  portfolio.addEventListener("click", (event) => {
-    if (event.target.closest(".portfolio_finder, .portfolio_detail_window, .portfolio_plan_window")) return;
-    closePage();
-  });
 
   document.addEventListener(
     "click",

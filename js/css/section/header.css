@@ -31,6 +31,7 @@
     display: block;
     width: 90px;
     height: auto;
+    filter: brightness(0.8) drop-shadow(0 0 0 rgba(0, 0, 0, 0.8));
 }
 
 /* NAV */
