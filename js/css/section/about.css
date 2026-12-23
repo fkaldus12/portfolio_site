@@ -1,0 +1,625 @@
+/* ABOUT */
+
+.about {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+html.about-embedded .header {
+  display: none;
+}
+/* ABOUT INNER */
+
+.about .about_inner {
+  position: relative;
+
+  width: 1920px;
+  height: 910px;
+  max-width: none;
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  margin: 0;
+  padding: 0;
+
+  /* 이미지 흩어짐 진행률 */
+  --spread: 0;
+
+  /* 애니메이션 속도 */
+  --appear-speed: 250ms;
+  --appear-gap: 65ms;
+  --move-speed: 350ms;
+}
+
+/* ========================================
+   오브제 공통 설정
+======================================== */
+/* ========================================
+   오브제 공통 설정
+======================================== */
+
+.about_piece {
+  position: absolute;
+  display: block;
+
+  height: auto;
+  max-width: none;
+
+  opacity: 0;
+
+  /* 이미지 선택 및 기본 드래그 방지 */
+  user-select: none;
+  -webkit-user-drag: none;
+
+  /* 마우스 이벤트 허용 */
+  pointer-events: auto;
+  cursor: default;
+
+  /* 마우스 움직임에 따른 이미지 이동 및 회전 */
+  transform: translate(var(--drag-x, 0px), var(--drag-y, 0px))
+    rotate(calc(var(--angle, 0deg) + var(--turn, 0deg) * var(--progress, 0)));
+
+  /* 이미지 순차 등장 */
+  animation: aboutAppear var(--appear-speed) ease forwards;
+
+  animation-delay: calc(var(--order, 0) * var(--appear-gap));
+
+  /* 마우스 움직임에 빠르게 반응 */
+  transition: transform 70ms linear;
+}
+
+/* 3초 이후에만 이동 가능한 커서 표시 */
+
+.about_inner.is-ready .about_piece:not(.about_paper) {
+  cursor: move;
+}
+
+/* 맨 뒷장의 클립 메모지는 움직이지 않도록 설정 */
+
+.about_paper {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* 이미지 등장 애니메이션 */
+
+@keyframes aboutAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========================================
+   클립 메모지
+======================================== */
+
+.about_paper {
+  width: 499px;
+  height: 689px;
+
+  top: 135px;
+  left: 650px;
+
+  z-index: 1;
+
+  /* 등장 순서 */
+  --order: 0;
+
+  /* 처음에는 살짝 기울어진 상태 */
+  --angle: 2deg;
+
+  /* 오브제가 흩어지면 정면으로 돌아옴 */
+  --turn: -2deg;
+}
+
+.about_paper > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   메모지 내부 자기소개
+======================================== */
+
+.about_info {
+  position: absolute;
+
+  top: 130px;
+  left: 122px;
+
+  width: 312px;
+
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.35;
+
+  /* 처음에는 보이지 않음 */
+  opacity: 0;
+
+  transition: opacity 300ms ease;
+}
+
+/* 오브제가 흩어진 후 자기소개 표시 */
+
+.about_inner.is-open .about_info {
+  opacity: 1;
+  pointer-events: auto;
+  user-select: text;
+}
+
+/* 기본 정보 */
+
+.about_profile {
+  display: grid;
+
+  grid-template-columns: 70px 1fr;
+
+  row-gap: 7px;
+  margin: 0;
+}
+
+.about_profile dt {
+  margin: 0;
+  position: relative;
+  font-weight: 500;
+}
+
+.about_profile dt::after {
+  content: ":";
+  position: absolute;
+  right: 10px;
+}
+.about_profile dd {
+  margin: 0;
+}
+
+/* 자기소개 제목 공통 */
+
+.about_info h2 {
+  font-size: 15px;
+  font-weight: 700;
+
+  margin: 23px 0 9px;
+}
+
+/* 자기소개 본문 공통 */
+
+.about_info p {
+  font-size: 14px;
+  line-height: 1.35;
+
+  margin: 0;
+}
+
+/* 스킬 아이콘 */
+
+.about_skill_list {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.about_skill_list img {
+  display: block;
+
+  width: 21px;
+  height: 21px;
+
+  object-fit: contain;
+}
+
+/* Thank you */
+
+.about_info .about_thanks {
+  margin-top: 60px;
+  margin-right: 80px;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ========================================
+   폴라로이드 사진
+======================================== */
+
+.about_photo {
+  width: 524px;
+  height: 764px;
+
+  /* 처음 위치 */
+  top: 111px;
+  left: 703px;
+
+  z-index: 2;
+
+  /* 등장 순서 */
+  --order: 1;
+
+  /* 흩어질 때 오른쪽 아래로 이동 */
+  --move-x: 450px;
+  --move-y: 500px;
+
+  /* 이동하면서 회전 */
+  --turn: -40deg;
+}
+
+/* ========================================
+   About me 손글씨
+======================================== */
+
+.about_title {
+  width: 385px;
+
+  top: 138px;
+  left: 615px;
+
+  z-index: 3;
+
+  --order: 2;
+
+  /* 왼쪽으로 이동 */
+  --move-x: -225px;
+  --move-y: 0px;
+}
+
+/* ========================================
+   필름
+======================================== */
+
+.about_film {
+  width: 370px;
+
+  top: 128px;
+  left: 903px;
+
+  z-index: 4;
+
+  --order: 3;
+
+  /* 원본 이미지 각도 조정 */
+  --angle: -54deg;
+
+  /* 오른쪽으로 이동 */
+  --move-x: 255px;
+  --move-y: 0px;
+}
+
+/* ========================================
+   작은 손글씨
+======================================== */
+
+.about_writing {
+  width: 290px;
+
+  top: 630px;
+  left: 575px;
+
+  z-index: 5;
+
+  --order: 4;
+
+  --move-x: -63px;
+  --move-y: 26px;
+}
+
+/* ========================================
+   우편 스탬프
+======================================== */
+
+.about_stamp {
+  width: 300px;
+  height: 460px;
+
+  object-fit: contain;
+
+  top: 480px;
+  left: 1000px;
+  transform: rotate(90deg);
+
+  z-index: 5;
+
+  --order: 5;
+
+  --move-x: 54px;
+  --move-y: -32px;
+}
+
+/* ========================================
+   원형 색종이
+======================================== */
+
+/* 색종이 공통 크기 */
+
+.about_dot {
+  width: 80px;
+  z-index: 6;
+}
+
+/* 분홍색 - 왼쪽 상단 */
+
+.dot_01 {
+  top: 130px;
+  left: 661px;
+
+  --order: 6;
+
+  --move-x: -108px;
+  --move-y: -4px;
+}
+
+/* 노란색 - 오른쪽 상단 */
+
+.dot_02 {
+  top: 151px;
+  left: 1153px;
+
+  --order: 7;
+
+  --move-x: 173px;
+  --move-y: -29px;
+}
+
+/* 노란색 - 왼쪽 중앙 */
+
+.dot_03 {
+  top: 329px;
+  left: 658px;
+
+  --order: 8;
+
+  --move-x: 0px;
+  --move-y: 0px;
+}
+
+/* 분홍색 - 사진 오른쪽 상단 */
+
+.dot_04 {
+  top: 293px;
+  left: 1079px;
+
+  --order: 9;
+
+  --move-x: 102px;
+  --move-y: 97px;
+}
+
+/* 파란색 - 오른쪽 */
+
+.dot_05 {
+  top: 365px;
+  left: 1146px;
+
+  --order: 10;
+
+  --move-x: 237px;
+  --move-y: 0px;
+}
+
+/* 분홍색 - 오른쪽 */
+
+.dot_06 {
+  top: 391px;
+  left: 1125px;
+
+  --order: 11;
+
+  --move-x: 237px;
+  --move-y: 0px;
+}
+
+/* 분홍색 - 왼쪽 중앙 */
+
+.dot_07 {
+  top: 442px;
+  left: 697px;
+
+  --order: 12;
+
+  --move-x: -135px;
+  --move-y: -53px;
+}
+
+/* 노란색 - 왼쪽 하단 */
+
+.dot_08 {
+  top: 558px;
+  left: 654px;
+
+  --order: 13;
+
+  --move-x: -409px;
+  --move-y: -170px;
+}
+
+/* 파란색 - 사진 하단 */
+
+.dot_09 {
+  top: 603px;
+  left: 930px;
+
+  --order: 14;
+
+  --move-x: 17px;
+  --move-y: 200px;
+}
+
+/* 회색 - 사진 하단 */
+
+.dot_10 {
+  top: 703px;
+  left: 799px;
+
+  --order: 15;
+
+  --move-x: -125px;
+  --move-y: 39px;
+}
+
+/* 노란색 - 오른쪽 하단 */
+
+.dot_11 {
+  top: 757px;
+  left: 1031px;
+
+  --order: 16;
+
+  --move-x: 0px;
+  --move-y: 0px;
+}
+
+/* 파란색 - 오른쪽 하단 */
+
+.dot_12 {
+  top: 748px;
+  left: 1011px;
+
+  --order: 17;
+
+  --move-x: 0px;
+  --move-y: 0px;
+}
+
+/* 파란색 - 사진 왼쪽 */
+
+.dot_13 {
+  top: 486px;
+  left: 738px;
+
+  --order: 18;
+
+  --move-x: -494px;
+  --move-y: -90px;
+}
+
+/* ========================================
+   MOVE 안내 이미지
+======================================== */
+
+.about_move {
+  position: absolute;
+
+  /* Move 이미지 크기 */
+  width: 120px;
+  height: auto;
+
+  /* Move 이미지가 처음 나타나는 위치 */
+
+  top: 438px;
+  left: 1360px;
+
+  z-index: 30;
+
+  opacity: 0;
+  pointer-events: none;
+
+  /* 빠르게 나타나고 사라지도록 설정 */
+  transition: opacity 100ms ease;
+}
+
+/* 마우스를 움직이면 나타남 */
+
+.about_move.is-visible {
+  opacity: 1;
+}
+
+/* 마우스를 움직이면 나타남 */
+
+.about_move.is-visible {
+  opacity: 1;
+}
+
+/* ========================================
+   마우스 움직임 감지 영역
+======================================== */
+
+.about_trigger {
+  position: absolute;
+
+  top: 145px;
+  left: 590px;
+
+  width: 665px;
+  height: 670px;
+
+  z-index: 20;
+
+  padding: 0;
+  border: 0;
+
+  background: transparent;
+
+  cursor: move;
+}
+
+.about_trigger:focus-visible {
+  outline: 2px dashed #5c8aca;
+}
+
+/* 오브제가 모두 흩어지면 감지 영역 제거 */
+
+.about_inner.is-open .about_trigger {
+  display: none;
+}
+
+/* ========================================
+   쫄라맨
+======================================== */
+
+.about_stickman {
+  position: absolute;
+  z-index: 5;
+
+  /* Contact 배경의 쫄라맨과 크기 및 위치를 동일하게 유지 */
+  left: 2.8%;
+  bottom: 0.8%;
+  width: clamp(85px, 8.65vw, 166px);
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+
+  /* 말풍선만 제외하고 인물 전체를 표시 */
+  clip-path: inset(38% 0 0);
+
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 480px) {
+  .about_stickman {
+    left: 4%;
+    bottom: 2%;
+  }
+}
+/* ========================================
+   오브제 자동 이동
+======================================== */
+
+.about_inner.is-auto .about_piece {
+  /* 자동으로 흩어질 때 이동 속도 */
+  transition: transform 3000ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 자동 이동 이후에는 다시 움직이지 않음 */
+  pointer-events: none;
+
+  cursor: default;
+}
+
+.about_inner.is-auto .about_info {
+  cursor: default;
+}

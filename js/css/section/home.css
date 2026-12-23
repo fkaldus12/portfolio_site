@@ -1,0 +1,326 @@
+/* ========================================
+    HOME
+======================================== */
+
+.home {
+    position: relative;
+    width: 100%;
+    height: 360vh;
+    height: 360svh;
+}
+/* ========================================
+    STICKY SCREEN
+======================================== */
+
+.home_sticky {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+}
+
+.home .home_inner {
+    position: relative;
+
+    width: 100%;
+    max-width: none;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* ========================================
+    COLLAGE IMAGES
+======================================== */
+
+.home_collage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.home_item {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: var(--item-width);
+    height: var(--item-height);
+
+    max-width: none;
+    max-height: none;
+
+    object-fit: contain;
+
+    transform-origin: center;
+    will-change: transform;
+
+    cursor: default;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ========================================
+    INTRO TEXT
+======================================== */
+
+.home_intro {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(4px, 0.48vw, 10px);
+
+    width: max-content;
+    margin: 0;
+
+    font-family: inherit;
+    font-size: clamp(12px, 0.94vw, 18px);
+    font-weight: 600;
+
+    line-height: 1.4;
+    letter-spacing: -0.035em;
+
+    color: #111;
+    white-space: nowrap;
+
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* ========================================
+    HANDWRITING TEXT
+======================================== */
+
+.home_word {
+    position: relative;
+    display: inline-block;
+
+    width: clamp(62px, 5.4vw, 104px);
+    height: clamp(27px, 2.4vw, 46px);
+
+    flex-shrink: 0;
+}
+
+.home_word_pair {
+    position: absolute;
+    inset: 0;
+
+    opacity: 0;
+    transition: opacity 0.12s linear;
+}
+
+.home_word_pair.is_active {
+    opacity: 1;
+}
+
+.home_word_pair img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 손글씨 첫 번째 이미지 */
+
+.home_word_pair img:first-child {
+    animation: home_word_a 0.4s steps(1) infinite;
+}
+
+/* 손글씨 두 번째 이미지 */
+
+.home_word_pair img:nth-child(2) {
+    animation: home_word_b 0.4s steps(1) infinite;
+}
+
+@keyframes home_word_a {
+    0%,
+    100% {
+        opacity: 1;
+        transform: rotate(-1deg) translateY(-1px);
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes home_word_b {
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+        transform: rotate(1deg) translateY(1px);
+    }
+}
+
+/* ========================================
+    SCROLL CHARACTER
+======================================== */
+
+.home_guide {
+    position: absolute;
+    z-index: 5;
+
+    left: 2.8%;
+    bottom: 0.8%;
+
+    width: clamp(85px, 8.65vw, 166px);
+    height: auto;
+
+    max-height: none;
+    max-width: none;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+
+    clip-path: inset(0 0 0 0);
+    transition:
+        clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease;
+}
+
+/* 로딩 중에는 말풍선 쫄라맨 숨기기 */
+
+body.is-loading .home_guide {
+    opacity: 0;
+}
+
+/* 포트폴리오/Contact/Note 오버레이에서는 말풍선만 가리고 쫄라맨은 남김 */
+body.portfolio_is_open .home_guide,
+body.contact_is_open .home_guide,
+body.note_is_open .home_guide {
+    clip-path: inset(38% 0 0);
+}
+
+.home_guide.is-arriving {
+    clip-path: inset(38% 0 0);
+}
+
+/* 기존 공통 쫄라맨을 사용하는 경우 */
+
+.home[data-external-guide] .home_guide {
+    display: none;
+}
+
+/* ========================================
+    MOUSE CLICK EFFECT
+======================================== */
+
+.home_sparks {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+
+    pointer-events: none;
+}
+
+.home_spark {
+    position: absolute;
+
+    width: 48px;
+    height: 48px;
+
+    transform: translate(-50%, -50%);
+
+    animation: home_spark 0.48s ease-out forwards;
+}
+
+.home_spark i {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: var(--ray-length);
+    height: 1px;
+
+    background: #333229;
+    border-radius: 50%;
+
+    transform-origin: 0 50%;
+
+    transform: rotate(var(--angle)) translateX(var(--ray-radius)) rotate(var(--tilt));
+}
+
+@keyframes home_spark {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.55);
+    }
+
+    55% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+/* ========================================
+    RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+    .home_intro {
+        font-size: 13px;
+        gap: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home_intro {
+        font-size: 12px;
+        gap: 4px;
+    }
+
+    .home_guide {
+        left: 4%;
+        bottom: 2%;
+    }
+}
+
+/* ========================================
+    REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .home_word_pair img {
+        animation: none;
+    }
+
+    .home_word_pair img:nth-child(2) {
+        opacity: 0;
+    }
+
+    .home_word_pair {
+        transition: none;
+    }
+}

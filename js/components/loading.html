@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>loadingPage</title>
+
+        <link rel="stylesheet" href="../css/style.css" />
+        <script src="../js/loading.js" defer></script>
+    </head>
+
+    <body class="is-loading">
+        <!-- LOADING -->
+        <div id="loading" role="status" aria-label="페이지 로딩 중">
+            <div class="inner">
+                <div class="center">
+                    <!-- 원형 선 -->
+                    <svg class="circle" viewBox="0 0 518 354" fill="none" aria-hidden="true">
+                        <path
+                            pathLength="1"
+                            d="
+                        M 352 244
+                        C 308 291 206 298 148 254
+                        C 85 206 120 144 200 110
+                        C 289 71 411 62 462 95
+                        C 527 137 508 200 451 251
+                        C 385 310 252 324 188 280
+                        C 112 228 140 162 208 117
+                        C 298 57 435 23 486 54
+                        C 541 88 525 188 472 255
+                        C 410 333 270 375 189 342
+                        C 117 313 97 239 137 180
+                        C 184 111 268 63 347 44
+                        C 426 25 478 51 441 111
+                        C 395 186 281 224 181 242
+                        C 99 256 4 250 1 192
+                        C -4 123 77 70 165 39
+                        C 245 11 339 4 373 41
+                        C 420 92 399 187 354 235
+                        C 308 288 218 295 160 255
+                        C 93 208 80 159 137 103
+                        C 195 45 290 -2 339 1
+                        C 392 4 405 77 388 143
+                        C 368 232 294 286 209 312
+                        C 140 336 64 344 44 302
+                        C 19 247 65 133 115 72
+                        C 168 8 229 -10 285 7
+                        C 355 28 388 87 379 148
+                        C 371 209 318 262 261 275
+                        C 204 291 142 281 102 252
+                        C 54 216 67 162 112 120
+                        C 175 64 265 67 331 82
+                        C 398 97 453 142 443 206
+                        C 435 264 383 300 319 302
+                        C 253 304 185 279 166 233
+                        C 144 181 186 135 240 107
+                        C 293 80 349 72 399 82
+                        C 448 92 479 125 478 166
+                        C 477 215 419 268 352 291
+                        C 291 313 212 308 163 281
+                        C 111 252 110 194 151 151
+                        C 204 96 287 74 354 77
+                    "
+                        />
+                    </svg>
+
+                    <!-- 손글씨 로딩 이미지 -->
+                    <img class="loading-img" src="../img/loading.png" alt="" />
+                </div>
+            </div>
+        </div>
+
+        <!-- 쫄라맨 -->
+        <div class="walker-area" aria-hidden="true">
+            <div class="inner">
+                <div class="walker">
+                    <svg viewBox="18 -2 62 158" fill="none">
+                        <!-- 뒤쪽 팔 -->
+                        <path id="arm2" d="M 50 46 Q 44 60 37 91" />
+
+                        <!-- 뒤쪽 다리 -->
+                        <path id="leg2" d="M 49 88 Q 39 115 32 153 L 37 153" />
+
+                        <!-- 머리 -->
+                        <path
+                            d="
+                    M 68 22
+                    C 67 9 57 3 47 4
+                    C 35 5 28 12 29 24
+                    C 29 35 40 42 50 41
+                    C 62 40 70 32 68 22 Z
+                "
+                        />
+
+                        <!-- 눈 -->
+                        <circle cx="47" cy="21" r="1.15" fill="currentColor" stroke="none" />
+
+                        <circle cx="58" cy="20" r="1.15" fill="currentColor" stroke="none" />
+
+                        <!-- 몸통 -->
+                        <path d="M 50 41 Q 48 64 49 88" />
+
+                        <!-- 앞쪽 팔 -->
+                        <path id="arm1" d="M 50 46 Q 57 66 63 92" />
+
+                        <!-- 앞쪽 다리 -->
+                        <path id="leg1" d="M 49 88 Q 57 117 65 153 L 71 153" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN -->
+        <main id="main">
+            <!-- 기존 메인 페이지 콘텐츠 -->
+        </main>
+
+        <noscript>
+            <style>
+                #loading,
+                .walker-area {
+                    display: none;
+                }
+
+                body.is-loading {
+                    overflow: auto;
+                }
+
+                body.is-loading #main {
+                    opacity: 1;
+                    visibility: visible;
+                }
+            </style>
+        </noscript>
+    </body>
+</html>

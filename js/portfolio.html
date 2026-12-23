@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PORTFOLIO</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/portfolio.js" defer></script>
+  </head>
+
+  <body>
+    <section class="portfolio_page" id="portfolioPage">
+      <!-- ========================================
+         MAIN FINDER
+         기존 Finder 구조 유지
+    ======================================== -->
+
+      <div class="portfolio_inner">
+        <div class="portfolio_finder">
+          <!-- FINDER FRAME -->
+          <svg
+            class="portfolio_frame"
+            viewBox="0 0 993.27 615.15"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <clipPath id="portfolioFinderClip" clipPathUnits="userSpaceOnUse">
+                <path
+                  d="
+                                M 43 8
+                                C 23 8 10 21 10 43
+                                L 9 572
+                                C 9 594 22 607 44 607
+                                C 180 608 250 608 330 607
+                                C 490 606 650 608 790 607
+                                L 950 607
+                                C 974 607 984 594 984 572
+                                L 984 43
+                                C 984 21 973 9 950 9
+                                C 810 9 695 8 558 9
+                                C 390 10 245 8 43 8
+                                Z
+                            "
+                />
+              </clipPath>
+            </defs>
+
+            <path
+              class="frame_outer"
+              d="
+                        M 42 1.5
+                        C 19.6 1.5, 1.5 19.6, 1.5 42
+                        L 1.5 573.15
+                        C 1.5 595.55, 19.6 613.65, 42 613.65
+                        L 951.27 613.65
+                        C 973.67 613.65, 991.77 595.55, 991.77 573.15
+                        L 991.77 42
+                        C 991.77 19.6, 973.67 1.5, 951.27 1.5
+                        Z
+                    "
+              fill="none"
+              stroke="#333333"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+
+            <path class="frame_line" d="M 250 5 L 250 610" />
+            <path class="frame_line" d="M 250 55 L 991.77 55" />
+            <path class="frame_line" d="M 250 556 L 991.77 556" />
+            <path class="frame_line" d="M 250 587 L 989.35 587" />
+          </svg>
+
+          <!-- FINDER SURFACE -->
+          <div class="portfolio_finder_surface">
+            <!-- SIDEBAR -->
+            <aside class="portfolio_sidebar">
+              <div class="portfolio_window_controls">
+                <button
+                  type="button"
+                  class="portfolio_window_close"
+                  aria-label="Close"
+                ></button>
+
+                <span class="portfolio_window_yellow"></span>
+                <span class="portfolio_window_green"></span>
+              </div>
+
+              <!-- FAVORITES -->
+              <div class="portfolio_sidebar_group">
+                <p class="portfolio_sidebar_title">Favorites</p>
+
+                <button
+                  type="button"
+                  class="portfolio_category is_active"
+                  data-folder="desktop"
+                >
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/desktop.png" alt="" />
+                  </span>
+                  <span>Desktop</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="portfolio_category"
+                  data-folder="web"
+                >
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/folder_small.png" alt="" />
+                  </span>
+                  <span>Web Site</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="portfolio_category"
+                  data-folder="graphic"
+                >
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/folder_small.png" alt="" />
+                  </span>
+                  <span>Banner &amp; Poster</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="portfolio_category"
+                  data-folder="detail"
+                >
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/folder_small.png" alt="" />
+                  </span>
+                  <span>Detail Page Design</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="portfolio_category"
+                  data-folder="video"
+                >
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/folder_small.png" alt="" />
+                  </span>
+                  <span>Video</span>
+                </button>
+              </div>
+
+              <!-- ICLOUD -->
+              <div class="portfolio_sidebar_group">
+                <p class="portfolio_sidebar_title">iCloud</p>
+
+                <button
+                  type="button"
+                  class="portfolio_category portfolio_unavailable"
+                  data-folder="archive"
+                  aria-disabled="true"
+                >
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/cloud.png" alt="" />
+                  </span>
+                  <span>iCloud Drive</span>
+                </button>
+              </div>
+
+              <!-- LOCATIONS -->
+              <div class="portfolio_sidebar_group">
+                <p class="portfolio_sidebar_title">Locations</p>
+
+                <button type="button" class="portfolio_category portfolio_home">
+                  <span class="portfolio_category_icon">
+                    <img src="img/portfolio/home.png" alt="" />
+                  </span>
+                  <span>Home</span>
+                </button>
+              </div>
+            </aside>
+
+            <!-- TOP TOOLBAR -->
+            <div class="portfolio_toolbar">
+              <div class="portfolio_toolbar_left">
+                <button
+                  type="button"
+                  class="portfolio_toolbar_button portfolio_prev"
+                  aria-label="Previous"
+                >
+                  <span class="toolbar_icon icon_back">
+                    <img src="img/portfolio/icon_back.png" alt="" />
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="portfolio_toolbar_button portfolio_next"
+                  aria-label="Next"
+                >
+                  <span class="toolbar_icon icon_next">
+                    <img src="img/portfolio/icon_next.png" alt="" />
+                  </span>
+                </button>
+
+                <h2 class="portfolio_current_title">Desktop</h2>
+              </div>
+
+              <div class="portfolio_toolbar_right">
+                <span class="toolbar_icon icon_grid">
+                  <img src="img/portfolio/icon_grid.png" alt="" />
+                </span>
+
+                <span class="toolbar_icon icon_sort">
+                  <img src="img/portfolio/icon_sort.png" alt="" />
+                </span>
+
+                <button
+                  type="button"
+                  class="portfolio_toolbar_button portfolio_view_button"
+                  data-view="grid"
+                  aria-label="Change View"
+                  aria-pressed="true"
+                >
+                  <span class="toolbar_icon icon_view">
+                    <img src="img/portfolio/icon_view.png" alt="" />
+                  </span>
+
+                  <span class="toolbar_icon icon_view_arrow">
+                    <img src="img/portfolio/icon_view_arrow.png" alt="" />
+                  </span>
+                </button>
+
+                <span class="toolbar_icon icon_share">
+                  <img src="img/portfolio/icon_share.png" alt="" />
+                </span>
+
+                <span class="toolbar_icon icon_tag">
+                  <img src="img/portfolio/icon_tag.png" alt="" />
+                </span>
+
+                <span class="toolbar_icon icon_more">
+                  <img src="img/portfolio/icon_more.png" alt="" />
+                </span>
+
+                <span class="toolbar_icon icon_more_arrow">
+                  <img src="img/portfolio/icon_view_arrow.png" alt="" />
+                </span>
+
+                <button
+                  type="button"
+                  class="portfolio_toolbar_button portfolio_search_button"
+                  aria-label="Search"
+                >
+                  <span class="toolbar_icon icon_search">
+                    <img src="img/portfolio/icon_search.png" alt="" />
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="portfolio_search_area" hidden>
+              <input
+                type="search"
+                class="portfolio_search_input"
+                placeholder="Search"
+              />
+            </div>
+
+            <!-- CONTENT -->
+            <div class="portfolio_content">
+              <div class="portfolio_items"></div>
+            </div>
+
+            <!-- BOTTOM PATH -->
+            <div class="portfolio_path"></div>
+
+            <!-- BOTTOM STATUS -->
+            <div class="portfolio_status">
+              <span class="portfolio_item_count">4 items</span>
+
+              <input
+                type="range"
+                class="portfolio_size_range"
+                min="80"
+                max="150"
+                value="124"
+                aria-label="Icon Size"
+              />
+            </div>
+
+            <!-- ICLOUD CLICK EFFECT -->
+            <div class="home_sparks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================
+     DETAIL POPUP
+======================================== -->
+
+      <div class="portfolio_detail_overlay" hidden>
+        <article class="portfolio_detail_window">
+          <!-- 상단 신호등 -->
+          <header class="portfolio_detail_header">
+            <div class="portfolio_detail_lights">
+              <button
+                type="button"
+                class="portfolio_detail_close"
+                aria-label="Close"
+              ></button>
+
+              <span class="portfolio_detail_yellow"></span>
+              <span class="portfolio_detail_green"></span>
+            </div>
+            <h2 class="portfolio_detail_filename" hidden></h2>
+            <button type="button" class="portfolio_video_next" hidden>
+              다음 영상 <span aria-hidden="true">→</span>
+            </button>
+          </header>
+
+          <!-- 상세 내용 -->
+          <div class="portfolio_detail_content">
+            <!-- 왼쪽 이미지 2장 슬라이드 -->
+            <div class="portfolio_detail_visual">
+              <div class="portfolio_detail_scroll">
+                <img class="portfolio_detail_image" alt="" hidden />
+              </div>
+
+              <span class="portfolio_detail_placeholder"> Project Image </span>
+
+              <button
+                type="button"
+                class="portfolio_detail_previous_image"
+                aria-label="Previous image"
+              >
+                ‹
+              </button>
+
+              <!-- 다음 이미지 -->
+              <button
+                type="button"
+                class="portfolio_detail_next"
+                aria-label="Next image"
+              >
+                ›
+              </button>
+            </div>
+
+            <!-- 오른쪽 프로젝트 정보 -->
+            <div class="portfolio_detail_info">
+              <div class="portfolio_detail_heading">
+                <!-- 프로젝트 제목 -->
+                <h2 id="portfolioDetailTitle">C.P COMPANY ARCHIVE</h2>
+
+                <!-- 프로젝트 유형 -->
+                <p class="portfolio_detail_project_type">
+                  Team Project · Brand Archive Website
+                </p>
+
+                <!-- 제작 일정 -->
+                <p class="portfolio_detail_period"></p>
+              </div>
+
+              <div class="portfolio_detail_divider"></div>
+
+              <!-- 프로젝트 소개 -->
+              <section class="portfolio_detail_section">
+                <h3>Project Introduction</h3>
+
+                <p class="portfolio_detail_description"></p>
+              </section>
+
+              <!-- 담당 역할 -->
+              <section class="portfolio_detail_section">
+                <h3 class="portfolio_detail_role_heading">My Role</h3>
+
+                <p class="portfolio_detail_role"></p>
+              </section>
+
+              <!-- 사용 프로그램 -->
+              <section class="portfolio_detail_section">
+                <h3>Tools</h3>
+
+                <div class="portfolio_detail_tools"></div>
+              </section>
+
+              <!-- 하단 버튼 -->
+              <div class="portfolio_detail_actions">
+                <a
+                  class="portfolio_detail_site_link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="#"
+                >
+                  사이트 바로가기
+                </a>
+
+                <button type="button" class="portfolio_detail_plan_button">
+                  기획안 보기
+                </button>
+                <button
+                  type="button"
+                  class="portfolio_detail_work_button portfolio_detail_previous_work"
+                >
+                  이전 작업물 보기
+                </button>
+                <button
+                  type="button"
+                  class="portfolio_detail_work_button portfolio_detail_next_work"
+                >
+                  다음 작업물 보기
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section class="portfolio_video_intro" hidden>
+            <div class="portfolio_video_intro_inner">
+              <section>
+                <h3>Project Introduction</h3>
+                <p class="portfolio_video_intro_text"></p>
+              </section>
+              <section>
+                <h3>CREATIVE DIRECTION</h3>
+                <p class="portfolio_video_direction"></p>
+              </section>
+              <section>
+                <h3>MY ROLE</h3>
+                <p class="portfolio_video_role"></p>
+              </section>
+              <section class="portfolio_video_tools_section">
+                <h3>Tools</h3>
+                <div class="portfolio_video_tools"></div>
+              </section>
+              <button type="button" class="portfolio_video_play_button">
+                영상 재생하기
+              </button>
+            </div>
+          </section>
+
+          <section class="portfolio_video_playback" hidden>
+            <video
+              class="portfolio_video_player"
+              controls
+              controlslist="nodownload noplaybackrate noremoteplayback"
+              disablepictureinpicture
+              playsinline
+              preload="metadata"
+            ></video>
+          </section>
+        </article>
+      </div>
+
+      <!-- ========================================
+     PLAN PAGE
+======================================== -->
+
+      <div class="portfolio_plan_overlay" hidden>
+        <article class="portfolio_plan_window">
+          <!-- 기획안 상단 -->
+          <header class="portfolio_plan_header">
+            <div class="portfolio_plan_lights">
+              <button
+                type="button"
+                class="portfolio_plan_close"
+                aria-label="Close plan"
+              ></button>
+
+              <span class="portfolio_plan_yellow"></span>
+              <span class="portfolio_plan_green"></span>
+            </div>
+
+            <h2 class="portfolio_plan_title">C.P COMPANY 기획안</h2>
+
+            <!-- 사이트 바로가기 -->
+            <a
+              class="portfolio_plan_site_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="#"
+            >
+              사이트 바로가기
+            </a>
+          </header>
+
+          <!-- 기획안 내용 -->
+          <div class="portfolio_plan_content">
+            <!-- 왼쪽 썸네일 -->
+            <aside class="portfolio_plan_sidebar">
+              <p class="portfolio_plan_sidebar_title">페이지 목록</p>
+
+              <div class="portfolio_plan_thumbnails"></div>
+            </aside>
+
+            <!-- 오른쪽 큰 이미지 -->
+            <div class="portfolio_plan_preview">
+              <img class="portfolio_plan_preview_image" alt="" hidden />
+
+              <span class="portfolio_plan_preview_placeholder">
+                기획안 이미지를 등록해주세요.
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </body>
+</html>

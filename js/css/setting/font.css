@@ -1,0 +1,18 @@
+/* ========================================
+   FONT CSS
+   전체 사이트 폰트 설정
+======================================== */
+
+@font-face {
+    font-family: "WantedSansVariable";
+    src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030107@font-variable-1269/variable-1269/WantedSansVariable.woff2")
+        format("woff2");
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* 전체 사이트 폰트 */
+:root {
+    --font-main: "WantedSansVariable", sans-serif;
+}

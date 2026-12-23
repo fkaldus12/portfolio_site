@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>헤더</title>
+        <link rel="stylesheet" href="../css/style.css" />
+
+        <script src="../js/header.js"></script>
+    </head>
+    <body>
+        <header class="header">
+            <div class="inner">
+                <a href="./index.html" class="logo" aria-label="메인페이지로 이동">
+                    <img src="./img/logo.png" alt="메인 로고" />
+                </a>
+
+                <nav class="header-nav">
+                    <!-- Back -->
+                    <a href="/index.html" class="nav-item nav-back" data-portfolio-back>
+                        <span class="back-icon" aria-hidden="true">
+                            <svg class="back-arrow" viewBox="0 0 120 32">
+                                <!-- 아래로 처졌다가 고리를 만들고 올라가는 선 -->
+                                <path
+                                    class="back-line"
+                                    d="M 91 12
+           C 91 19 96 21 102 19
+           C 108 17 107 9 103 9
+           C 98 9 97 17 102 18
+           C 106 20 111 15 114 12"
+                                />
+
+                                <!-- 왼쪽 위를 향하는 비대칭 화살표 머리 -->
+                                <path class="back-head" d="M 88 18 L 91 12 Q 94 16 97 15" />
+                            </svg>
+
+                            <!-- 화살표 머리 -->
+                            <path class="back-head" d="M 89 21 L 92 17 L 95 21" />
+                        </span>
+
+                        <span>Back</span>
+                    </a>
+                    <!-- About -->
+                    <a href="./about.html" class="nav-item nav-about">
+                        <span class="about-icon" aria-hidden="true">
+                            <!-- 눈동자를 제거한 눈 테두리 이미지 -->
+                            <img src="/img/about_outline.png" alt="" />
+
+                            <!-- 왼쪽 눈동자 -->
+                            <span class="eye eye-left">
+                                <span class="pupil"></span>
+                            </span>
+
+                            <!-- 오른쪽 눈동자 -->
+                            <span class="eye eye-right">
+                                <span class="pupil"></span>
+                            </span>
+                        </span>
+
+                        <span>About</span>
+                    </a>
+                    <!-- Portfolio -->
+                    <a href="/portfolio.html" class="nav-item nav-portfolio">
+                        <img src="/img/port_img.png" alt="" />
+                        <span>Portfolio</span>
+                    </a>
+                    <!-- Work -->
+                    <a href="/work.html" class="nav-item nav-work" data-portfolio-open>
+                        <img src="/img/work_img.png" class="work-hammer" alt="" />
+
+                        <span class="work-text" aria-hidden="true"
+                            ><span>W</span><span>o</span><span>r</span><span>k</span></span
+                        >
+                    </a>
+                    <!-- Contact -->
+                    <a href="/contact.html" class="nav-item nav-contact">
+                        <span class="contact-icon">
+                            <img src="/img/contact_img.png" class="icon-default" alt="" />
+                            <img src="/img/contact_hover_img.png" class="icon-hover" alt="" />
+                        </span>
+                        <span>Contact</span>
+                    </a>
+                    <!-- Note -->
+                    <a href="/note.html" class="nav-item nav-note">
+                        <img src="/portfolio_site/img/work_img.png" alt="" />
+
+                        <span class="note-text">
+                            Note
+
+                            <!-- 낙서하는 선 -->
+                            <svg
+                                class="note-scribble"
+                                viewBox="0 0 100 34"
+                                preserveAspectRatio="none"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M 2 17
+       L 80 8
+       L 15 26
+       L 92 14
+       L 28 29
+       L 98 20"
+                                    pathLength="1"
+                                />
+                            </svg>
+                        </span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+    </body>
+</html>

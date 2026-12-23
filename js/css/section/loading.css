@@ -1,0 +1,254 @@
+/* ========================================
+   LOADING
+======================================== */
+
+body.is-loading {
+    overflow: hidden;
+}
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: transparent;
+    transition: opacity 0.85s;
+}
+
+#loading .inner {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========================================
+   CENTER
+======================================== */
+
+#loading .center {
+    position: relative;
+    width: min(518px, 100%);
+    aspect-ratio: 518 / 354;
+}
+
+/* ========================================
+   CIRCLE
+======================================== */
+
+#loading .circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform: translateX(-4.8%);
+}
+
+#loading .circle path {
+    stroke: #414040;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+#loading.start .circle path {
+    animation: draw 2.2s linear forwards;
+}
+
+/* ========================================
+   LOADING IMAGE
+======================================== */
+
+.loading-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 121px;
+    height: 40px;
+    object-fit: contain;
+
+    transform: translate(-50%, -50%);
+}
+
+/* ========================================
+   WALKER
+======================================== */
+
+.walker-area {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.walker-area .inner {
+    height: 100%;
+    padding-left: 2.8vw;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+}
+
+.walker {
+    position: relative;
+    left: 0;
+    bottom: 0.8vh;
+
+    width: 69px;
+    height: 176px;
+    flex-shrink: 0;
+}
+
+.walker_img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: clamp(85px, 8.65vw, 166px);
+    height: auto;
+    max-width: none;
+
+    clip-path: inset(38% 0 0);
+    transform-origin: 50% 90%;
+}
+
+@media (max-width: 480px) {
+    .walker-area .inner {
+        padding-left: 4vw;
+    }
+
+    .walker {
+        bottom: 2vh;
+    }
+}
+
+.walker_img .walker_arm_back,
+.walker_img .walker_leg_front {
+    transform-box: view-box;
+    transform-origin: 32.5% 51.9%;
+    transition: transform 180ms ease-out;
+    animation: limb-swing 260ms ease-in-out infinite alternate;
+}
+
+.walker_img .walker_arm_front,
+.walker_img .walker_leg_back {
+    transform-box: view-box;
+    transform-origin: 32.5% 51.9%;
+    transition: transform 180ms ease-out;
+    animation: limb-swing-reverse 260ms ease-in-out infinite alternate;
+}
+
+.walker_img .walker_leg_back,
+.walker_img .walker_leg_front {
+    transform-origin: 32.3% 67.8%;
+}
+
+/* 오른쪽 이동 */
+
+.walker.right {
+    animation: walk-right 2.2s linear forwards;
+}
+
+/* 왼쪽 이동 */
+
+.walker.left {
+    animation: walk-left 3.8s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+}
+
+/* 이동 종료 */
+
+.walker.stop {
+    left: 0;
+    animation: none;
+}
+
+.walker.stop .walker_img {
+    animation: none;
+    transform: none;
+}
+
+.walker.stop .walker_img .walker_arm_back,
+.walker.stop .walker_img .walker_arm_front,
+.walker.stop .walker_img .walker_leg_back,
+.walker.stop .walker_img .walker_leg_front {
+    animation: none;
+    transform: rotate(0deg);
+}
+
+/* ========================================
+   ANIMATION
+======================================== */
+
+/* 원 그리기 */
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* 오른쪽으로 조금만 이동 */
+
+@keyframes walk-right {
+    from {
+        left: 0;
+    }
+
+    to {
+        left: 220px;
+    }
+}
+
+/* 처음 위치로 돌아오기 */
+
+@keyframes walk-left {
+    from {
+        left: 220px;
+    }
+
+    to {
+        left: 0;
+    }
+}
+
+@keyframes limb-swing {
+    from {
+        transform: rotate(-8deg);
+    }
+    to {
+        transform: rotate(8deg);
+    }
+}
+
+@keyframes limb-swing-reverse {
+    from {
+        transform: rotate(8deg);
+    }
+    to {
+        transform: rotate(-8deg);
+    }
+}
+
+/* ========================================
+   MAIN TRANSITION
+======================================== */
+
+#loading.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+
+body.is-loading #main {
+    opacity: 0;
+    visibility: hidden;
+}
+
+body.is-loading #main.show {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.85s;
+}

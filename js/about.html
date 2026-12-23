@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+
+    <script>
+      if (new URLSearchParams(window.location.search).has("embedded")) {
+        document.documentElement.classList.add("about-embedded");
+      }
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="inner">
+        <a href="./index.html" class="logo" aria-label="메인페이지로 이동">
+          <img src="./img/logo.png" alt="메인 로고" />
+        </a>
+
+        <nav class="header-nav">
+          <!-- Back -->
+          <a href="/index.html" class="nav-item nav-back">
+            <span class="back-icon" aria-hidden="true">
+              <svg class="back-arrow" viewBox="0 0 120 32">
+                <!-- 아래로 처졌다가 고리를 만들고 올라가는 선 -->
+                <path
+                  class="back-line"
+                  d="M 91 12
+           C 91 19 96 21 102 19
+           C 108 17 107 9 103 9
+           C 98 9 97 17 102 18
+           C 106 20 111 15 114 12"
+                />
+
+                <!-- 왼쪽 위를 향하는 비대칭 화살표 머리 -->
+                <path class="back-head" d="M 88 18 L 91 12 Q 94 16 97 15" />
+              </svg>
+
+              <!-- 화살표 머리 -->
+              <path class="back-head" d="M 89 21 L 92 17 L 95 21" />
+            </span>
+
+            <span>Back</span>
+          </a>
+
+          <!-- About -->
+          <a href="./about.html" class="nav-item nav-about">
+            <span class="about-icon" aria-hidden="true">
+              <!-- 눈동자를 제거한 눈 테두리 이미지 -->
+              <img src="/img/about_outline.png" alt="" />
+
+              <!-- 왼쪽 눈동자 -->
+              <span class="eye eye-left">
+                <span class="pupil"></span>
+              </span>
+
+              <!-- 오른쪽 눈동자 -->
+              <span class="eye eye-right">
+                <span class="pupil"></span>
+              </span>
+            </span>
+
+            <span>About</span>
+          </a>
+
+          <!-- Portfolio -->
+          <a href="/portfolio.html" class="nav-item nav-portfolio">
+            <img src="/img/port_img.png" alt="" />
+            <span>Portfolio</span>
+          </a>
+
+          <!-- Work -->
+          <a href="/work.html" class="nav-item nav-work">
+            <img src="/img/work_img.png" class="work-hammer" alt="" />
+
+            <span class="work-text" aria-hidden="true"
+              ><span>W</span><span>o</span><span>r</span><span>k</span></span
+            >
+          </a>
+
+          <!-- Contact -->
+          <a href="/contact.html" class="nav-item nav-contact">
+            <span class="contact-icon">
+              <img src="/img/contact_img.png" class="icon-default" alt="" />
+              <img src="/img/contact_hover_img.png" class="icon-hover" alt="" />
+            </span>
+            <span>Contact</span>
+          </a>
+
+          <!-- Note -->
+          <a href="/note.html" class="nav-item nav-note">
+            <img src="/img/note_img.png" alt="" />
+
+            <span class="note-text">
+              Note
+
+              <!-- 낙서하는 선 -->
+              <svg
+                class="note-scribble"
+                viewBox="0 0 100 34"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 2 17
+       L 80 8
+       L 15 26
+       L 92 14
+       L 28 29
+       L 98 20"
+                  pathLength="1"
+                />
+              </svg>
+            </span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <main id="about" class="about">
+      <div class="inner about_inner">
+        <!-- 클립 메모지 -->
+        <div class="about_piece about_paper">
+          <img src="./img/about/memozi.png" alt="메모지" />
+
+          <!-- 메모지 내부 자기소개 -->
+          <div class="about_info">
+            <!-- 기본 정보 -->
+            <dl class="about_profile">
+              <dt>이름</dt>
+              <dd>라 미연</dd>
+
+              <dt>생년월일</dt>
+              <dd>2000.01.03</dd>
+
+              <dt>전화번호</dt>
+              <dd>+82 10 9126 4192</dd>
+
+              <dt>Email</dt>
+              <dd>fkaldus12@naver.com</dd>
+
+              <dt>License</dt>
+              <dd>GTQ그래픽기술자격 1급</dd>
+            </dl>
+
+            <!-- 자기소개 -->
+            <div class="about_description">
+              <h2>ABOUT ME</h2>
+
+              <p>
+                평소 관심 있는 것들을 직접 해보고 만들어보는 편입니다.<br />
+                콘텐츠를 기획하고 영상을 편집하거나,<br />
+                새로운 디자인을 시도하면서 제가 할 수 있는 것들을<br />
+                하나씩 넓혀가고 있습니다.
+              </p>
+            </div>
+
+            <!-- 성격 -->
+            <div class="about_character">
+              <h2>CHARACTER</h2>
+              <p>호기심 · 순발력 · 책임감 · 트렌드 감각 · 성장</p>
+            </div>
+
+            <!-- 사용 가능 프로그램 -->
+            <div class="about_skill">
+              <h2>Skill</h2>
+
+              <div class="about_skill_list">
+                <!-- Premiere Pro -->
+                <img src="./img/about/pr.png" alt="Premiere Pro" />
+
+                <!-- Photoshop -->
+                <img src="./img/about/ps.png" alt="Photoshop" />
+
+                <!-- After Effects -->
+                <img src="./img/about/ae.png" alt="After Effects" />
+
+                <!-- Figma -->
+                <img src="./img/about/figma.png" alt="Figma" />
+
+                <!-- Illustrator -->
+                <img src="./img/about/ai.png" alt="Illustrator" />
+
+                <!-- Visual Studio Code -->
+                <img src="./img/about/vscode.png" alt="Visual Studio Code" />
+
+                <!-- CSS -->
+                <img src="./img/about/css.png" alt="CSS" />
+
+                <!-- HTML -->
+                <img src="./img/about/html.png" alt="HTML" />
+
+                <!-- JavaScript -->
+                <img src="./img/about/js.png" alt="JavaScript" />
+              </div>
+            </div>
+
+            <p class="about_thanks">Thank you :)</p>
+          </div>
+        </div>
+
+        <!-- 폴라로이드 사진 -->
+        <img
+          class="about_piece about_photo"
+          src="./img/about/photo.png"
+          alt="어린 시절 사진"
+        />
+
+        <!-- About me 손글씨 -->
+        <img
+          class="about_piece about_title"
+          src="./img/about/about_me.png"
+          alt="About me"
+        />
+
+        <!-- 필름 -->
+        <img class="about_piece about_film" src="./img/home/film.png" alt="" />
+
+        <!-- 작은 손글씨 -->
+        <img
+          class="about_piece about_writing"
+          src="./img/about/writing.png"
+          alt=""
+        />
+
+        <!-- 우편 스탬프 -->
+        <img
+          class="about_piece about_stamp"
+          src="./img/about/stamp.png"
+          alt=""
+        />
+
+        <!-- 원형 색종이 -->
+        <img
+          class="about_piece about_dot dot_01"
+          src="./img/about/pink.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_02"
+          src="./img/about/yellow.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_03"
+          src="./img/about/yellow.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_04"
+          src="./img/about/pink.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_05"
+          src="./img/about/blue.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_06"
+          src="./img/about/pink.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_07"
+          src="./img/about/pink.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_08"
+          src="./img/about/yellow.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_09"
+          src="./img/about/blue.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_10"
+          src="./img/about/gray.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_11"
+          src="./img/about/yellow.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_12"
+          src="./img/about/blue.png"
+          alt=""
+        />
+
+        <img
+          class="about_piece about_dot dot_13"
+          src="./img/about/blue.png"
+          alt=""
+        />
+
+        <!-- Move 안내 손글씨 -->
+        <img class="about_move" src="./img/about/move.png" alt="Move" />
+      </div>
+
+      <!-- Contact 화면 쫄라맨과 같은 뷰포트 기준 위치의 말풍선 없는 이미지 -->
+      <img
+        class="about_stickman"
+        src="./img/home/stickman-scroll.svg?v=4"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+      />
+    </main>
+
+    <!-- JS -->
+    <script src="./js/header.js"></script>
+    <script src="./js/about.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+/* ========================================
+   COMMON CSS
+======================================== */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+}
+
+.inner {
+  width: 100%;
+  padding: 0 var(--inner-padding);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* NOTE 실행 중 스크롤 잠금 */
+
+html.note-scroll-locked {
+  overflow: hidden !important;
+  /* scrollbar-gutter: stable; */
+}
+
+/* 스크롤 잠금 중 고정 페이지를 브라우저 전체 폭으로 펼쳐 예약 공간을 덮음 */
+html.note-scroll-locked .portfolio_page,
+html.note-scroll-locked .about_embed_layer,
+html.note-scroll-locked .note,
+html.note-scroll-locked .contact,
+html.note-scroll-locked .work,
+html.note-scroll-locked .header {
+  right: auto;
+  width: 100vw;
+}

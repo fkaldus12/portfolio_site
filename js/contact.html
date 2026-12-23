@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>contact_page</title>
+    <!-- 공통 CSS -->
+
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- CONTACT JS -->
+
+    <script src="./js/contact.js" defer></script>
+  </head>
+  <body class="contact_preview_body">
+    <!-- ========================================
+    CONTACT
+======================================== -->
+
+    <section id="contact" class="contact" hidden>
+      <!-- 어두운 배경 -->
+
+      <div class="contact_backdrop"></div>
+
+      <div class="inner contact_inner">
+        <!-- 핸드폰 영역 -->
+
+        <div class="contact_phone">
+          <!-- 화면 OFF -->
+          <img
+            class="contact_phone_off"
+            src="./img/contact/phone.png"
+            alt=""
+            draggable="false"
+          />
+
+          <!-- 화면 ON -->
+          <div class="contact_power">
+            <img
+              class="contact_phone_on"
+              src="./img/contact/phone_hover.png"
+              alt=""
+              draggable="false"
+            />
+            <!-- 핸드폰 내부 입력 화면 -->
+
+            <div class="contact_screen">
+              <form class="contact_form" autocomplete="off">
+                <!-- 상단 메뉴 -->
+
+                <div class="contact_toolbar">
+                  <button type="button" class="contact_cancel">Cancel</button>
+
+                  <strong>New Message</strong>
+
+                  <button
+                    type="button"
+                    class="contact_send"
+                    aria-disabled="true"
+                  >
+                    Send
+                  </button>
+                </div>
+
+                <!-- 보내는 사람 -->
+
+                <label class="contact_row">
+                  <span>보내는 사람</span>
+                  <span>:</span>
+
+                  <input type="text" placeholder="이름 / 이메일 주소" />
+                </label>
+
+                <!-- 받는 사람 -->
+
+                <label class="contact_row">
+                  <span>받는 사람</span>
+                  <span>:</span>
+
+                  <input type="email" value="fkaldus12@naver.com" readonly />
+                </label>
+
+                <!-- 회사명 -->
+
+                <label class="contact_row">
+                  <span>회사명</span>
+                  <span>:</span>
+
+                  <input type="text" placeholder="소속 회사 또는 기관" />
+                </label>
+
+                <!-- 연락 목적 -->
+
+                <label class="contact_row">
+                  <span>연락 목적</span>
+                  <span>:</span>
+
+                  <input
+                    type="text"
+                    placeholder="채용 제안 / 면접 문의 / 기타"
+                  />
+                </label>
+
+                <!-- 메시지 입력 -->
+
+                <div class="contact_message_hint" aria-hidden="true">
+                  <strong>
+                    혹시 좋은 소식인가요?
+                    <img
+                      class="massage_icon"
+                      src="img/contact/icons8.png"
+                      alt=""
+                    />
+                  </strong>
+
+                  <span> 오늘의 가장 반가운 알림이 되어주세요. </span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Send 클릭 효과 -->
+
+      <div class="home_sparks contact_sparks" aria-hidden="true"></div>
+    </section>
+
+    <!-- CONTACT 끝 -->
+  </body>
+</html>

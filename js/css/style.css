@@ -1,0 +1,65 @@
+/* ========================================
+    01. SETTING
+======================================== */
+
+/* 외부 라이브러리 */
+@import url("https://unpkg.com/lenis@1.3.31/dist/lenis.css");
+
+/* 기본 설정 */
+@import url("./setting/reset.css");
+@import url("./setting/font.css");
+@import url("./setting/vars.css");
+
+/* ========================================
+    02. COMMON
+======================================== */
+
+@import url("./section/common.css");
+
+/* ========================================
+    03. COMPONENTS
+======================================== */
+
+@import url("./section/header.css");
+@import url("./section/loading.css");
+
+/* ========================================
+    04. PAGE SECTIONS
+======================================== */
+
+@import url("./section/home.css");
+@import url("./section/about.css");
+@import url("./section/portfolio.css");
+@import url("./section/work.css");
+@import url("./section/note.css");
+@import url("./section/contact.css");
+
+/* ========================================
+    05. GLOBAL BACKGROUND
+======================================== */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+
+  /* 기본 배경색 */
+  background-color: var(--color-bg);
+
+  /* 아이보리 오버레이 + 종이 질감 */
+  background-image:
+    linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay)),
+    url("../img/background.png");
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+
+  color: var(--color-text);
+  font-family: var(--font-main);
+}
