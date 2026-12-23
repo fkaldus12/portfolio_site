@@ -47,8 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const detailFileName = page.querySelector(".portfolio_detail_filename");
 
-    const videoNextButton = page.querySelector(".portfolio_video_next");
-
     const videoIntro = page.querySelector(".portfolio_video_intro");
 
     const videoPlayback = page.querySelector(".portfolio_video_playback");
@@ -68,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const detailImage = page.querySelector(".portfolio_detail_image");
 
     const detailVisual = page.querySelector(".portfolio_detail_visual");
+    const imageCount = detailVisual.querySelector(".portfolio_image_count");
 
     const detailScroll = page.querySelector(".portfolio_detail_scroll");
 
@@ -400,9 +399,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 videoTitle: "Motion_Graphic.mp4",
                 videoSrc: "img/portfolio/video/video_jennie01.mp4",
                 previewTime: 20,
-                intro: "제니의 ‘LIKE JENNIE’ 뮤직비디오를 활용해 음악의 강렬한 분위기를 타이포그래피로 표현한 모션그래픽 작업입니다.",
+                intro: "제니의 ‘LIKE JENNIE’ 뮤직비디오를 활용해 음악의 강렬한 분위기를\n**타이포그래피로 표현한 모션그래픽 작업.**",
                 direction:
-                    "뮤직비디오의 장면과 리듬에 맞춰 텍스트의 크기와 움직임에 변화를 주고, 강한 대비와 글자 구성을 활용해 역동적인 분위기를 연출했습니다.",
+                    "뮤직비디오의 장면과 리듬에 맞춰 텍스트의 크기와 움직임에 변화를 주고,\n**강한 대비와 콜라주 구성을 활용해 역동적인** 분위기를 연출하고자 했습니다.",
                 role: "개인 프로젝트 · 영상 소스 편집 · 타이포그래피 디자인 · 모션그래픽 제작",
                 tools: [{ name: "After Effects", src: "./img/about/ae.png" }],
             },
@@ -414,9 +413,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 videoTitle: "Shorts.mp4",
                 videoSrc: "img/portfolio/video/video_women01.mp4",
                 previewTime: 0.6,
-                intro: "파르티멘토 우먼의 클리어런스 세일을 알리기 위해 제작한 숏폼 프로모션 영상입니다. 브랜드와 할인 정보를 짧은 영상 안에 담아 전달하는 데 중점을 두었습니다.",
+                intro: "파르티멘토 우먼의 **클리어런스 세일을 알리기 위해 제작한 숏폼 프로모션 영상.**\n브랜드와 할인 정보를 짧은 영상 안에 담아 전달하는 데 중점을 둠.",
                 direction:
-                    "브랜드 이미지와 상품 컷을 중심으로 화면을 구성하고, 세일 문구와 상품 이미지를 순차적으로 보여주어 짧은 시간 안에 핵심 정보가 전달되도록 편집했습니다.",
+                    "브랜드 이미지와 상품 컷을 중심으로 화면을 구성하고, 세일 문구와 상품 이미지를\n순차적으로 보여주어 **짧은 시간 안에 핵심 정보가 전달되도록 편집.**",
                 role: "개인 프로젝트 · 콘텐츠 구성 · 이미지 편집 · 영상 디자인 및 편집",
                 tools: [{ name: "Premiere Pro", src: "./img/about/pr.png" }],
             },
@@ -944,6 +943,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         detailNext.hidden = images.length < 2;
         detailPreviousImage.hidden = images.length < 2;
+        imageCount.hidden = currentDetailProject.category !== "graphic" || !images.length;
 
         /* 이미지가 없는 경우 */
         if (images.length === 0) {
@@ -953,6 +953,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         currentDetailImageIndex = currentDetailImageIndex % images.length;
+        if (!imageCount.hidden) {
+            imageCount.textContent = `${currentDetailImageIndex + 1} / ${images.length}`;
+        }
 
         setDetailImage(images[currentDetailImageIndex], currentDetailProject.name);
     }
@@ -960,6 +963,17 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ========================================
      21. DETAIL OPEN
   ======================================== */
+
+    // 포트폴리오 공통 강조: **강조할 문구**를 여러 번 사용할 수 있습니다.
+    function renderProjectText(element, text) {
+        const parts = (text ?? "").split(/\*\*([^*]+?)\*\*/g);
+        element.replaceChildren(...parts.map((part, index) => {
+            if (index % 2 === 0) return part;
+            const mark = document.createElement("mark");
+            mark.textContent = part;
+            return mark;
+        }));
+    }
 
     function openDetail(project) {
         window.clearTimeout(videoTransitionTimer);
@@ -970,19 +984,18 @@ document.addEventListener("DOMContentLoaded", () => {
         currentDetailImageIndex = 0;
 
         /* 제목 */
-        detailTitle.textContent = project.detailTitle || project.name;
+        renderProjectText(detailTitle, project.detailTitle || project.name);
         const detailPageIndex =
             project.category === "detail"
                 ? projects.detail.findIndex((item) => item.name === project.name) + 1
                 : 0;
         const isVideoProject = project.category === "video";
-        detailFileName.hidden = !detailPageIndex && !isVideoProject;
         detailFileName.textContent = detailPageIndex
             ? `Detail_0${detailPageIndex}.jpg`
             : isVideoProject
               ? project.videoTitle
-              : "";
-        videoNextButton.hidden = !isVideoProject;
+              : project.thumbnailName ?? project.name;
+        detailFileName.hidden = !detailFileName.textContent;
         detailWindow.classList.toggle("is-video", isVideoProject);
         detailContent.hidden = isVideoProject;
         videoIntro.hidden = !isVideoProject;
@@ -998,9 +1011,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 videoElement.currentTime = project.previewTime ?? 0;
             };
             videoElement.src = project.videoSrc;
-            videoIntroText.textContent = project.intro;
-            videoDirection.textContent = project.direction;
-            videoRole.textContent = project.role;
+            renderProjectText(videoIntroText, project.intro);
+            renderProjectText(videoDirection, project.direction);
+            renderProjectText(videoRole, project.role);
             videoTools.replaceChildren();
             (project.tools || []).forEach((tool) => {
                 const image = document.createElement("img");
@@ -1011,14 +1024,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         /* 제작 기간 */
-        detailProjectType.textContent = project.projectType ?? defaultProjectType;
-        detailPeriod.textContent = project.period || "";
+        renderProjectText(detailProjectType, project.projectType ?? defaultProjectType);
+        renderProjectText(detailPeriod, project.period);
 
         /* 프로젝트 소개 */
-        detailDescription.textContent = project.intro || project.description || "";
+        renderProjectText(detailDescription, isVideoProject ? "" : project.intro || project.description);
 
         /* 담당 역할 */
-        detailRole.textContent = project.role || "";
+        renderProjectText(detailRole, project.role);
         detailRoleHeading.textContent =
             project.category === "graphic"
                 ? "Design Keyword"
@@ -1119,7 +1132,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const images = project.planImages || [];
 
         /* 제목 */
-        planTitle.textContent = project.planTitle || `${project.name} 기획안`;
+        planTitle.textContent = project.openPlanDirectly && project.thumbnailName
+            ? project.thumbnailName
+            : project.planTitle || `${project.name} 기획안`;
 
         /* 사이트 바로가기 */
         setExternalLink(planSiteLink, project.siteLink || project.link || "");
@@ -1437,8 +1452,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     detailPreviousWork.addEventListener("click", () => movePortfolioProject(-1));
     detailNextWork.addEventListener("click", () => movePortfolioProject(1));
-
-    videoNextButton.addEventListener("click", () => movePortfolioProject(1));
 
     videoPlayButton.addEventListener("click", () => {
         if (!currentDetailProject?.videoSrc) return;

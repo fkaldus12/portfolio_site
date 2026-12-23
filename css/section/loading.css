@@ -2,6 +2,10 @@
    LOADING
 ======================================== */
 
+html:has(body.is-loading) {
+    overflow: hidden;
+}
+
 body.is-loading {
     --walker-size: clamp(100px, 8.65vw, 166px);
     overflow: hidden;
@@ -13,7 +17,6 @@ body.is-loading {
     z-index: 9999;
 
     background: transparent;
-    transition: opacity 200ms ease;
 }
 
 #loading .inner {
@@ -186,8 +189,19 @@ body.is-loading {
 ======================================== */
 
 #loading.hide {
-    opacity: 0;
+    animation: loading-fade 200ms ease forwards;
     pointer-events: none;
+}
+
+@keyframes loading-fade {
+    to { opacity: 0; }
+}
+
+body.loading-paused #loading,
+body.loading-paused #loading .circle path,
+body.loading-paused .walker,
+body.loading-paused .walker_img g {
+    animation-play-state: paused;
 }
 
 body.is-loading #main {

@@ -12,6 +12,14 @@ const lenis = new Lenis({
     wheelMultiplier: 0.8,
 });
 
+if (document.body.classList.contains("is-loading")) {
+    lenis.stop();
+    document.addEventListener("home:ready", () => {
+        lenis.start();
+        lenis.scrollTo(0, { immediate: true, force: true });
+    }, { once: true });
+}
+
 function initHome() {
     const home = document.querySelector("#home");
 

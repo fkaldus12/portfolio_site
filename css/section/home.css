@@ -45,7 +45,7 @@ body.is-loading.is-greeting .home_scroll_bubble {
 body.is-greeting .home_scroll_bubble {
     transition: opacity 150ms ease, bottom 450ms ease;
 }
-body:has(.home_sticky.is-scrolled) .home_scroll_bubble,
+body:not(.is-loading):has(.home_sticky.is-scrolled) .home_scroll_bubble,
 body:is(.portfolio_is_open, .about_is_open, .contact_is_open, .note_is_open, .is-work-open) .home_scroll_bubble {
     opacity: 0;
     visibility: hidden;

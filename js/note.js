@@ -377,7 +377,8 @@
     noteButton?.addEventListener("click", (e) => {
         e.preventDefault();
 
-        openNote();
+        if (state === "open") closeNote();
+        else if (state === "closed") openNote();
     });
 
     backButton?.addEventListener("click", (e) => {

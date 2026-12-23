@@ -1355,28 +1355,6 @@
     background-color: #333333;
 }
 
-.portfolio_video_next {
-    position: absolute;
-    top: 50%;
-    right: 27px;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #333333;
-    font: inherit;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.portfolio_video_next span {
-    font-size: 17px;
-    line-height: 1;
-}
-
 .portfolio_video_intro,
 .portfolio_video_playback {
     grid-area: 2 / 1;
@@ -1433,6 +1411,16 @@
     line-height: 1.5;
     white-space: pre-line;
     word-break: keep-all;
+}
+
+.portfolio_page mark {
+    background-color: #fffc9e;
+    color: #000;
+    font-weight: 500;
+    padding: 0 2px;
+    text-shadow: none;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
 }
 
 .portfolio_video_tools {
@@ -1629,6 +1617,21 @@
     background-color: #eeeeee;
 
     overflow: hidden;
+}
+
+.portfolio_image_count {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 5px 12px;
+    border-radius: 50px;
+    background: rgb(0 0 0 / 60%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
 }
 
 .portfolio_detail_visual.is-scrollable {

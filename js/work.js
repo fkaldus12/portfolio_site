@@ -971,6 +971,7 @@ workOpenButton?.addEventListener("click", (e) => {
 
   // WORK 페이지 열기
   openWork();
+  setWorkCategory("instagram");
 
   // Back 버튼 표시
   if (workBackButton) {
