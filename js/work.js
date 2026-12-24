@@ -17,7 +17,6 @@ const workLine = document.querySelector(".work_line");
 
 const workDots = document.querySelectorAll(".work_dot");
 
-
 const workIntro = document.querySelector(".work_intro");
 const workDetail = document.querySelector(".work_detail");
 
@@ -86,14 +85,14 @@ let slideAnimation = null;
 const workTrack = workPage.querySelector(".work_inner");
 workTrack.className = "work_track";
 const workPanels = [workCard, workIntro, workDetail].map((content) => {
-  const panel = document.createElement("div");
-  panel.className = "work_panel";
-  const inner = document.createElement("div");
-  inner.className = "work_inner";
-  inner.append(content);
-  panel.append(inner);
-  workTrack.append(panel);
-  return panel;
+    const panel = document.createElement("div");
+    panel.className = "work_panel";
+    const inner = document.createElement("div");
+    inner.className = "work_inner";
+    inner.append(content);
+    panel.append(inner);
+    workTrack.append(panel);
+    return panel;
 });
 let lastWorkWheel = -Infinity;
 
@@ -184,29 +183,29 @@ const workUp = `
 ======================================== */
 
 function drawWorkShape(bend) {
-  const targetShape = bend >= 0 ? workDown : workUp;
+    const targetShape = bend >= 0 ? workDown : workUp;
 
-  const amount = Math.min(Math.abs(bend), 1);
+    const amount = Math.min(Math.abs(bend), 1);
 
-  const numbers = /-?\d+(?:\.\d+)?/g;
+    const numbers = /-?\d+(?:\.\d+)?/g;
 
-  const targetNumbers = targetShape.match(numbers).map(Number);
+    const targetNumbers = targetShape.match(numbers).map(Number);
 
-  let index = 0;
+    let index = 0;
 
-  const shape = workNormal.replace(numbers, (number) => {
-    const start = Number(number);
+    const shape = workNormal.replace(numbers, (number) => {
+        const start = Number(number);
 
-    const end = targetNumbers[index++];
+        const end = targetNumbers[index++];
 
-    return start + (end - start) * amount;
-  });
+        return start + (end - start) * amount;
+    });
 
-  // 이미지 클리핑 영역
-  workShape.setAttribute("d", shape);
+    // 이미지 클리핑 영역
+    workShape.setAttribute("d", shape);
 
-  // 테두리
-  workLine.setAttribute("d", shape);
+    // 테두리
+    workLine.setAttribute("d", shape);
 }
 
 /* ========================================
@@ -214,14 +213,13 @@ function drawWorkShape(bend) {
 ======================================== */
 
 function updateWorkDots() {
+    workDots.forEach((dot, index) => {
+        const active = index === workIndex;
 
-  workDots.forEach((dot, index) => {
-    const active = index === workIndex;
+        dot.classList.toggle("active", active);
 
-    dot.classList.toggle("active", active);
-
-    dot.setAttribute("aria-current", active);
-  });
+        dot.setAttribute("aria-current", active);
+    });
 }
 
 /* ========================================
@@ -229,19 +227,19 @@ function updateWorkDots() {
 ======================================== */
 
 function showWork() {
-  const position = ((workPosition % workLength) + workLength) % workLength;
+    const position = ((workPosition % workLength) + workLength) % workLength;
 
-  // 이미지 세로 이동
-  workSlides.style.transform = `translateY(${-position}px)`;
+    // 이미지 세로 이동
+    workSlides.style.transform = `translateY(${-position}px)`;
 
-  // 현재 이미지 번호
-  const index = Math.round(position / workHeight) % workTotal;
+    // 현재 이미지 번호
+    const index = Math.round(position / workHeight) % workTotal;
 
-  if (index !== workIndex) {
-    workIndex = index;
+    if (index !== workIndex) {
+        workIndex = index;
 
-    updateWorkDots();
-  }
+        updateWorkDots();
+    }
 }
 
 /* ========================================
@@ -249,54 +247,54 @@ function showWork() {
 ======================================== */
 
 function animateWork() {
-  const distance = workTarget - workPosition;
+    const distance = workTarget - workPosition;
 
-  const move = distance * workSmooth;
+    const move = distance * workSmooth;
 
-  // 이미지 이동
-  workPosition += move;
-
-  showWork();
-
-  // 스크롤 방향에 따른 테두리 변형
-  const power = Math.min(Math.abs(move) / 28, 1);
-
-  const nextBend = power * workDirection;
-
-  workBend += (nextBend - workBend) * 0.18;
-
-  // 테두리 모양 변경
-  drawWorkShape(workBend);
-
-  // 박스 크기 변화
-  let scale = 1;
-
-  if (workBend > 0) {
-    scale = 1 + workBend * workGrow;
-  } else {
-    scale = 1 + workBend * workShrink;
-  }
-
-  workCard.style.setProperty("--work-scale", scale);
-
-  // 움직임 종료
-  if (Math.abs(distance) < 0.2 && Math.abs(workBend) < 0.002) {
-    workPosition = workTarget;
-
-    workBend = 0;
+    // 이미지 이동
+    workPosition += move;
 
     showWork();
 
-    drawWorkShape(0);
+    // 스크롤 방향에 따른 테두리 변형
+    const power = Math.min(Math.abs(move) / 28, 1);
 
-    workCard.style.setProperty("--work-scale", 1);
+    const nextBend = power * workDirection;
 
-    workFrameId = null;
+    workBend += (nextBend - workBend) * 0.18;
 
-    return;
-  }
+    // 테두리 모양 변경
+    drawWorkShape(workBend);
 
-  workFrameId = requestAnimationFrame(animateWork);
+    // 박스 크기 변화
+    let scale = 1;
+
+    if (workBend > 0) {
+        scale = 1 + workBend * workGrow;
+    } else {
+        scale = 1 + workBend * workShrink;
+    }
+
+    workCard.style.setProperty("--work-scale", scale);
+
+    // 움직임 종료
+    if (Math.abs(distance) < 0.2 && Math.abs(workBend) < 0.002) {
+        workPosition = workTarget;
+
+        workBend = 0;
+
+        showWork();
+
+        drawWorkShape(0);
+
+        workCard.style.setProperty("--work-scale", 1);
+
+        workFrameId = null;
+
+        return;
+    }
+
+    workFrameId = requestAnimationFrame(animateWork);
 }
 
 /* ========================================
@@ -304,9 +302,9 @@ function animateWork() {
 ======================================== */
 
 function startWork() {
-  if (workFrameId !== null) return;
+    if (workFrameId !== null) return;
 
-  workFrameId = requestAnimationFrame(animateWork);
+    workFrameId = requestAnimationFrame(animateWork);
 }
 
 /* ========================================
@@ -314,20 +312,20 @@ function startWork() {
 ======================================== */
 
 function snapWork() {
-  let nextIndex = Math.round(workTarget / workHeight);
+    let nextIndex = Math.round(workTarget / workHeight);
 
-  // 조금만 스크롤해도 다음 이미지로 이동
-  if (nextIndex === workStart && Math.abs(workWheel) > 25) {
-    nextIndex = workStart + Math.sign(workWheel);
-  }
+    // 조금만 스크롤해도 다음 이미지로 이동
+    if (nextIndex === workStart && Math.abs(workWheel) > 25) {
+        nextIndex = workStart + Math.sign(workWheel);
+    }
 
-  workTarget = Math.max(0, Math.min(workTotal - 1, nextIndex)) * workHeight;
+    workTarget = Math.max(0, Math.min(workTotal - 1, nextIndex)) * workHeight;
 
-  workWheel = 0;
+    workWheel = 0;
 
-  workWheelTimer = null;
+    workWheelTimer = null;
 
-  startWork();
+    startWork();
 }
 
 /* ========================================
@@ -335,47 +333,45 @@ function snapWork() {
 ======================================== */
 
 function resetWork() {
-  cancelAnimationFrame(workFrameId);
+    cancelAnimationFrame(workFrameId);
 
-  clearTimeout(workWheelTimer);
+    clearTimeout(workWheelTimer);
 
+    workFrameId = null;
 
+    workWheelTimer = null;
 
-  workFrameId = null;
+    lastWorkWheel = -Infinity;
 
-  workWheelTimer = null;
+    workIndex = 0;
 
-  lastWorkWheel = -Infinity;
+    workPosition = 0;
 
-  workIndex = 0;
+    workTarget = 0;
 
-  workPosition = 0;
+    workBend = 0;
 
-  workTarget = 0;
+    workDirection = 1;
 
-  workBend = 0;
+    workWheel = 0;
 
-  workDirection = 1;
+    workStart = 0;
 
-  workWheel = 0;
+    // 이미지 위치 초기화
+    showWork();
 
-  workStart = 0;
+    // 테두리 초기화
+    drawWorkShape(0);
 
-  // 이미지 위치 초기화
-  showWork();
+    // 박스 크기 초기화
+    workCard.style.setProperty("--work-scale", 1);
 
-  // 테두리 초기화
-  drawWorkShape(0);
+    updateWorkDots();
 
-  // 박스 크기 초기화
-  workCard.style.setProperty("--work-scale", 1);
-
-  updateWorkDots();
-
-  // 쫄라맨 표시 초기화
-  if (workGuide) {
-    workGuide.classList.remove("is-hidden");
-  }
+    // 쫄라맨 표시 초기화
+    if (workGuide) {
+        workGuide.classList.remove("is-hidden");
+    }
 }
 
 /* ========================================
@@ -385,128 +381,123 @@ function resetWork() {
 // 썸네일 클릭 - 프로젝트 소개 화면
 
 function stopWorkSlides() {
-  // 썸네일 스크롤 정지
-  cancelAnimationFrame(workFrameId);
+    // 썸네일 스크롤 정지
+    cancelAnimationFrame(workFrameId);
 
-  clearTimeout(workWheelTimer);
+    clearTimeout(workWheelTimer);
 
-  workFrameId = null;
+    workFrameId = null;
 
-  workWheelTimer = null;
+    workWheelTimer = null;
 
-  workWheel = 0;
+    workWheel = 0;
 
-  // 현재 이미지 위치 정렬
-  workPosition = Math.round(workPosition / workHeight) * workHeight;
+    // 현재 이미지 위치 정렬
+    workPosition = Math.round(workPosition / workHeight) * workHeight;
 
-  workTarget = workPosition;
+    workTarget = workPosition;
 
-  workBend = 0;
+    workBend = 0;
 
-  showWork();
+    showWork();
 
-  drawWorkShape(0);
+    drawWorkShape(0);
 
-  workCard.style.setProperty("--work-scale", 1);
-
+    workCard.style.setProperty("--work-scale", 1);
 }
 
 function slideWork(nextView, onFinish) {
-  const index = { list: 0, intro: 1, detail: 2 };
-  const start = index[workView];
-  const end = index[nextView];
-  const duration = workView === "list" && nextView === "intro" ? 480 : workTransition;
-  workView = "changing";
-  const position = (i) => "translate3d(" + (-100 * i) + "%, 0, 0)";
-  workPanels.forEach((panel) => { panel.inert = true; });
-  workTrack.style.transform = position(end);
-  const animation = workTrack.animate(
-    [{ transform: position(start) }, { transform: position(end) }],
-    {
-      duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : duration,
-      easing: "cubic-bezier(.42,0,.22,1)",
-    },
-  );
-  slideAnimation = animation;
-  animation.onfinish = () => {
-    if (slideAnimation !== animation) return;
-    slideAnimation = null;
-    workPanels[end].inert = false;
-    workView = nextView;
-    if (nextView === "detail") {
-      const scroller = document.querySelector('[data-work-scroller="' + workCategory + '"]');
-      updateWorkDetailProgress(scroller);
-      updateWorkGuide(scroller);
-    }
-    onFinish?.();
-  };
+    const index = { list: 0, intro: 1, detail: 2 };
+    const start = index[workView];
+    const end = index[nextView];
+    const duration = workView === "list" && nextView === "intro" ? 480 : workTransition;
+    workView = "changing";
+    const position = (i) => "translate3d(" + -100 * i + "%, 0, 0)";
+    workPanels.forEach((panel) => {
+        panel.inert = true;
+    });
+    workTrack.style.transform = position(end);
+    const animation = workTrack.animate(
+        [{ transform: position(start) }, { transform: position(end) }],
+        {
+            duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : duration,
+            easing: "cubic-bezier(.42,0,.22,1)",
+        },
+    );
+    slideAnimation = animation;
+    animation.onfinish = () => {
+        if (slideAnimation !== animation) return;
+        slideAnimation = null;
+        workPanels[end].inert = false;
+        workView = nextView;
+        if (nextView === "detail") {
+            const scroller = document.querySelector('[data-work-scroller="' + workCategory + '"]');
+            updateWorkDetailProgress(scroller);
+            updateWorkGuide(scroller);
+        }
+        onFinish?.();
+    };
 }
 function shakeWorkIntroTabs() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  workIntro.querySelectorAll(".work_detail_tab").forEach((tab, index) => {
-    window.setTimeout(() => {
-      tab.animate(
-        [0, -1.5, 1.5, -1.2, 1, -0.7, 0.45, -0.2, 0].map((angle) => ({
-          transform: `translateX(${angle * 2}px) rotate(${angle}deg)`,
-        })),
-        { duration: 300, composite: "add", easing: "linear" },
-      );
-    }, index * 80);
-  });
+    workIntro.querySelectorAll(".work_detail_tab").forEach((tab, index) => {
+        window.setTimeout(() => {
+            tab.animate(
+                [0, -1.5, 1.5, -1.2, 1, -0.7, 0.45, -0.2, 0].map((angle) => ({
+                    transform: `translateX(${angle * 2}px) rotate(${angle}deg)`,
+                })),
+                { duration: 300, composite: "add", easing: "linear" },
+            );
+        }, index * 80);
+    });
 }
 
 function openWorkIntro() {
-  if (workView !== "list") return;
-  stopWorkSlides();
-  slideWork("intro", shakeWorkIntroTabs);
+    if (workView !== "list") return;
+    stopWorkSlides();
+    slideWork("intro", shakeWorkIntroTabs);
 }
 
 function backWorkList() {
-  if (workView !== "intro") return;
-  slideWork("list");
+    if (workView !== "intro") return;
+    slideWork("list");
 }
 
 function openWorkDetail(category = "instagram") {
-  if (workView !== "intro") return;
-  slideWork("detail");
-  setWorkCategory(category);
-  siteHeader?.classList.add("is-work-detail");
+    if (workView !== "intro") return;
+    slideWork("detail");
+    setWorkCategory(category);
+    siteHeader?.classList.add("is-work-detail");
 }
 /* ========================================
    16. HANDWRITTEN NUMBER
 ======================================== */
 
 function renderWorkHandNumber(element, value) {
-  if (!element) return;
+    if (!element) return;
 
-  const rotations = [-8, 5, -4, 7, -6, 3, -9];
+    const rotations = [-8, 5, -4, 7, -6, 3, -9];
 
-  const heights = [1, -1, 2, -2, 1, -2, 2];
+    const heights = [1, -1, 2, -2, 1, -2, 2];
 
-  element.replaceChildren();
+    element.replaceChildren();
 
-  String(value)
-    .split("")
-    .forEach((digit, index) => {
-      const span = document.createElement("span");
+    String(value)
+        .split("")
+        .forEach((digit, index) => {
+            const span = document.createElement("span");
 
-      span.className = "work_hand_digit";
+            span.className = "work_hand_digit";
 
-      span.textContent = digit;
+            span.textContent = digit;
 
-      span.style.setProperty(
-        "--digit-rotate",
-        `${rotations[index % rotations.length]}deg`,
-      );
+            span.style.setProperty("--digit-rotate", `${rotations[index % rotations.length]}deg`);
 
-      span.style.setProperty(
-        "--digit-y",
-        `${heights[index % heights.length]}px`,
-      );
+            span.style.setProperty("--digit-y", `${heights[index % heights.length]}px`);
 
-      element.appendChild(span);
-    });
+            element.appendChild(span);
+        });
 }
 
 /* ========================================
@@ -514,70 +505,69 @@ function renderWorkHandNumber(element, value) {
 ======================================== */
 
 function updateWorkDetailProgress(scroller) {
-  if (!scroller || scroller.hidden) return;
+    if (!scroller || scroller.hidden) return;
 
-  const items = [...scroller.querySelectorAll(".work_detail_item")];
+    const items = [...scroller.querySelectorAll(".work_detail_item")];
 
-  const total = items.length;
+    const total = items.length;
 
-  if (!total) return;
+    if (!total) return;
 
-  /* ----------------------------------------
+    /* ----------------------------------------
        01. SCROLL PROGRESS
     ---------------------------------------- */
 
-  const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
 
-  const currentScroll = scroller.scrollLeft;
+    const currentScroll = scroller.scrollLeft;
 
-  const progress =
-    maxScroll > 0 ? Math.min(Math.max(currentScroll / maxScroll, 0), 1) : 0;
+    const progress = maxScroll > 0 ? Math.min(Math.max(currentScroll / maxScroll, 0), 1) : 0;
 
-  /* ----------------------------------------
+    /* ----------------------------------------
        02. VERTICAL LINE MOVEMENT
     ---------------------------------------- */
 
-  const lineTravel = Math.min(800, Math.max(0, workDetail.clientWidth - 900));
+    const lineTravel = Math.min(800, Math.max(0, workDetail.clientWidth - 900));
 
-  const lineMove = progress * lineTravel;
+    const lineMove = progress * lineTravel;
 
-  // 세로선 이동
-  if (workDetailLine) {
-    workDetailLine.style.transform = `translate3d(${lineMove}px, 0, 0)`;
-  }
+    // 세로선 이동
+    if (workDetailLine) {
+        workDetailLine.style.transform = `translate3d(${lineMove}px, 0, 0)`;
+    }
 
-  // 페이지 숫자도 같은 거리만큼 이동
-  if (workDetailProgress) {
-    workDetailProgress.style.transform = `translate3d(${lineMove}px, 0, 0)`;
-  }
+    // 페이지 숫자도 같은 거리만큼 이동
+    if (workDetailProgress) {
+        workDetailProgress.style.transform = `translate3d(${lineMove}px, 0, 0)`;
+    }
 
-  /* ----------------------------------------
+    /* ----------------------------------------
        03. CURRENT PAGE NUMBER
     ---------------------------------------- */
 
-  // 실제 세로선 중앙 위치
-  const lineRect = workDetailLine.getBoundingClientRect();
+    // 실제 세로선 중앙 위치
+    const lineRect = workDetailLine.getBoundingClientRect();
 
-  const lineX = lineRect.left + lineRect.width / 2;
+    const lineX = lineRect.left + lineRect.width / 2;
 
-  let currentIndex = 0;
+    let currentIndex = 0;
 
-  items.forEach((item, index) => {
-    const itemLeft = item.getBoundingClientRect().left;
+    items.forEach((item, index) => {
+        const itemLeft = item.getBoundingClientRect().left;
 
-    // 이미지 시작점이 세로선을 지나면 번호 변경
-    if (itemLeft <= lineX) {
-      currentIndex = index;
-    }
-  });
+        // 이미지 시작점이 세로선을 지나면 번호 변경
+        if (itemLeft <= lineX) {
+            currentIndex = index;
+        }
+    });
 
-  /* ----------------------------------------
+    /* ----------------------------------------
        04. NUMBER OUTPUT
     ---------------------------------------- */
 
-  renderWorkHandNumber(workDetailCurrent, currentIndex + 1);
+    renderWorkHandNumber(workDetailCurrent, currentIndex + 1);
 
-  renderWorkHandNumber(workDetailTotal, total);
+    renderWorkHandNumber(workDetailTotal, total);
 }
 
 /* ========================================
@@ -587,13 +577,13 @@ function updateWorkDetailProgress(scroller) {
 // 첫 번째 콘텐츠에서만 쫄라맨 표시
 
 function updateWorkGuide(scroller) {
-  if (!workGuide || !scroller) return;
+    if (!workGuide || !scroller) return;
 
-  // 첫 번째 이미지 위치인지 확인
-  const isFirstPage = scroller.scrollLeft <= 5;
+    // 첫 번째 이미지 위치인지 확인
+    const isFirstPage = scroller.scrollLeft <= 5;
 
-  // 첫 번째 콘텐츠일 때만 표시
-  workGuide.classList.toggle("is-hidden", !isFirstPage);
+    // 첫 번째 콘텐츠일 때만 표시
+    workGuide.classList.toggle("is-hidden", !isFirstPage);
 }
 
 /* ========================================
@@ -601,45 +591,43 @@ function updateWorkGuide(scroller) {
 ======================================== */
 
 function setWorkCategory(category) {
-  workCategory = category;
+    workCategory = category;
 
-  // 선택된 버튼 변경
-  workDetailTabs.forEach((tab) => {
-    if (tab.closest(".work_detail")) {
-      tab.classList.toggle("active", tab.dataset.workCategory === category);
-    }
-  });
+    // 선택된 버튼 변경
+    workDetailTabs.forEach((tab) => {
+        if (tab.closest(".work_detail")) {
+            tab.classList.toggle("active", tab.dataset.workCategory === category);
+        }
+    });
 
-  // 카테고리 화면 전환
-  workDetailScrollers.forEach((scroller) => {
-    const active = scroller.dataset.workScroller === category;
+    // 카테고리 화면 전환
+    workDetailScrollers.forEach((scroller) => {
+        const active = scroller.dataset.workScroller === category;
 
-    scroller.hidden = !active;
+        scroller.hidden = !active;
 
-    if (active) {
-      scroller.scrollLeft = 0;
-    }
-  });
+        if (active) {
+            scroller.scrollLeft = 0;
+        }
+    });
 
-  // 화면 표시 후 세로선 / 숫자 / 쫄라맨 갱신
-  requestAnimationFrame(() => {
-    const activeScroller = document.querySelector(
-      `[data-work-scroller="${category}"]`,
-    );
+    // 화면 표시 후 세로선 / 숫자 / 쫄라맨 갱신
+    requestAnimationFrame(() => {
+        const activeScroller = document.querySelector(`[data-work-scroller="${category}"]`);
 
-    updateWorkDetailProgress(activeScroller);
+        updateWorkDetailProgress(activeScroller);
 
-    updateWorkGuide(activeScroller);
-  });
+        updateWorkGuide(activeScroller);
+    });
 }
 
 function scrollWorkDetailBy(scroller, delta) {
-  const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
-  const nextScroll = scroller.scrollLeft + delta * 1.3;
+    const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+    const nextScroll = scroller.scrollLeft + delta * 1.3;
 
-  scroller.scrollLeft = Math.max(0, Math.min(nextScroll, maxScroll));
-  updateWorkDetailProgress(scroller);
-  updateWorkGuide(scroller);
+    scroller.scrollLeft = Math.max(0, Math.min(nextScroll, maxScroll));
+    updateWorkDetailProgress(scroller);
+    updateWorkGuide(scroller);
 }
 
 /* ========================================
@@ -647,14 +635,14 @@ function scrollWorkDetailBy(scroller, delta) {
 ======================================== */
 
 workDetailTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    if (workView === "intro") {
-      openWorkDetail(tab.dataset.workCategory);
-      return;
-    }
+    tab.addEventListener("click", () => {
+        if (workView === "intro") {
+            openWorkDetail(tab.dataset.workCategory);
+            return;
+        }
 
-    setWorkCategory(tab.dataset.workCategory);
-  });
+        setWorkCategory(tab.dataset.workCategory);
+    });
 });
 
 /* ========================================
@@ -662,16 +650,15 @@ workDetailTabs.forEach((tab) => {
 ======================================== */
 
 workDetailScrollers.forEach((scroller) => {
-  scroller.addEventListener("scroll", () => {
-    if (workView !== "detail" || scroller.hidden) return;
+    scroller.addEventListener("scroll", () => {
+        if (workView !== "detail" || scroller.hidden) return;
 
-    // 세로선과 페이지 숫자 업데이트
-    updateWorkDetailProgress(scroller);
+        // 세로선과 페이지 숫자 업데이트
+        updateWorkDetailProgress(scroller);
 
-    // 쫄라맨 표시 여부 업데이트
-    updateWorkGuide(scroller);
-
-  });
+        // 쫄라맨 표시 여부 업데이트
+        updateWorkGuide(scroller);
+    });
 });
 
 /* ========================================
@@ -681,41 +668,41 @@ workDetailScrollers.forEach((scroller) => {
 // 마우스 휠 / 트랙패드 가로 이동
 
 workDetailScrollers.forEach((scroller) => {
-  scroller.addEventListener(
-    "wheel",
-    (e) => {
-      if (workView !== "detail" || scroller.hidden) return;
+    scroller.addEventListener(
+        "wheel",
+        (e) => {
+            if (workView !== "detail" || scroller.hidden) return;
 
-      // 가로 트랙패드와 일반 세로 휠을 모두 가로 이동으로 사용
-      let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            // 가로 트랙패드와 일반 세로 휠을 모두 가로 이동으로 사용
+            let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
 
-      // 휠 단위 보정
-      if (e.deltaMode === 1) {
-        delta *= 16;
-      } else if (e.deltaMode === 2) {
-        delta *= scroller.clientWidth;
-      }
+            // 휠 단위 보정
+            if (e.deltaMode === 1) {
+                delta *= 16;
+            } else if (e.deltaMode === 2) {
+                delta *= scroller.clientWidth;
+            }
 
-      if (Math.abs(delta) < 1) return;
+            if (Math.abs(delta) < 1) return;
 
-      // 상세페이지 첫 위치에서 위로 스크롤하면 소개 화면으로 복귀
-      if (delta < 0 && scroller.scrollLeft <= 2) {
-        e.preventDefault();
-        e.stopPropagation();
+            // 상세페이지 첫 위치에서 위로 스크롤하면 소개 화면으로 복귀
+            if (delta < 0 && scroller.scrollLeft <= 2) {
+                e.preventDefault();
+                e.stopPropagation();
 
-        backWorkIntro();
+                backWorkIntro();
 
-        return;
-      }
+                return;
+            }
 
-      // 상세페이지에서는 브라우저 세로 스크롤 대신 가로 스크롤만 허용
-      e.preventDefault();
-      e.stopPropagation();
+            // 상세페이지에서는 브라우저 세로 스크롤 대신 가로 스크롤만 허용
+            e.preventDefault();
+            e.stopPropagation();
 
-      scrollWorkDetailBy(scroller, delta);
-    },
-    { passive: false },
-  );
+            scrollWorkDetailBy(scroller, delta);
+        },
+        { passive: false },
+    );
 });
 
 /* ========================================
@@ -725,10 +712,10 @@ workDetailScrollers.forEach((scroller) => {
 // 상세페이지에서 위로 스크롤 - 소개 화면
 
 function backWorkIntro() {
-  if (workView !== "detail") return;
-  workGuide?.classList.remove("is-hidden");
-  siteHeader?.classList.remove("is-work-detail");
-  slideWork("intro");
+    if (workView !== "detail") return;
+    workGuide?.classList.remove("is-hidden");
+    siteHeader?.classList.remove("is-work-detail");
+    slideWork("intro");
 }
 
 /* ========================================
@@ -736,7 +723,7 @@ function backWorkIntro() {
 ======================================== */
 
 if (workDetailClose) {
-  workDetailClose.addEventListener("click", openWork);
+    workDetailClose.addEventListener("click", openWork);
 }
 
 /* ========================================
@@ -746,128 +733,125 @@ if (workDetailClose) {
 workBox.addEventListener("click", openWorkIntro);
 workIntro.querySelector(".work_intro_link").addEventListener("click", openWorkDetail);
 
-
 /* ========================================
    26. MAIN MOUSE WHEEL
 ======================================== */
 
 workPage.addEventListener(
-  "wheel",
-  (e) => {
-    if (workPage.hidden || e.ctrlKey) return;
-    const deltaAxis = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const newGesture = e.timeStamp - lastWorkWheel > 110;
-    lastWorkWheel = e.timeStamp;
+    "wheel",
+    (e) => {
+        if (workPage.hidden || e.ctrlKey) return;
+        const deltaAxis = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        const newGesture = e.timeStamp - lastWorkWheel > 110;
+        lastWorkWheel = e.timeStamp;
 
-    /* ----------------------------------------
+        /* ----------------------------------------
            DETAIL : 가로 스크롤
         ---------------------------------------- */
 
-    if (workView === "detail") {
-      const activeScroller = document.querySelector(
-        `[data-work-scroller="${workCategory}"]`,
-      );
+        if (workView === "detail") {
+            const activeScroller = document.querySelector(`[data-work-scroller="${workCategory}"]`);
 
-      if (!activeScroller || activeScroller.hidden) return;
+            if (!activeScroller || activeScroller.hidden) return;
 
-      let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+            let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
 
-      // 휠 단위 보정
-      if (e.deltaMode === 1) {
-        delta *= 16;
-      } else if (e.deltaMode === 2) {
-        delta *= activeScroller.clientWidth;
-      }
+            // 휠 단위 보정
+            if (e.deltaMode === 1) {
+                delta *= 16;
+            } else if (e.deltaMode === 2) {
+                delta *= activeScroller.clientWidth;
+            }
 
-      if (Math.abs(delta) < 0.5) return;
+            if (Math.abs(delta) < 0.5) return;
 
-      e.preventDefault();
-      e.stopPropagation();
+            e.preventDefault();
+            e.stopPropagation();
 
-      // 첫 번째 콘텐츠에서 위로 스크롤하면 소개 화면으로 복귀
-      if (delta < 0 && activeScroller.scrollLeft <= 2) {
-        backWorkIntro();
-        return;
-      }
+            // 첫 번째 콘텐츠에서 위로 스크롤하면 소개 화면으로 복귀
+            if (delta < 0 && activeScroller.scrollLeft <= 2) {
+                backWorkIntro();
+                return;
+            }
 
-      // 가로 스크롤 가능 범위
-      scrollWorkDetailBy(activeScroller, delta);
+            // 가로 스크롤 가능 범위
+            scrollWorkDetailBy(activeScroller, delta);
 
-      return;
-    }
+            return;
+        }
 
-    /* ----------------------------------------
+        /* ----------------------------------------
            화면 전환 중
         ---------------------------------------- */
 
-    if (workView === "changing") {
-      e.preventDefault();
-      e.stopPropagation();
-      return;
-    }
+        if (workView === "changing") {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
 
-    /* ----------------------------------------
+        /* ----------------------------------------
            INTRO
         ---------------------------------------- */
 
-    if (workView === "intro") {
-      e.preventDefault();
-      e.stopPropagation();
+        if (workView === "intro") {
+            e.preventDefault();
+            e.stopPropagation();
 
-      if (!newGesture) return;
-      if (deltaAxis > 0) {
-        openWorkDetail();
-      } else if (deltaAxis < 0) {
-        backWorkList();
-      }
+            if (!newGesture) return;
+            if (deltaAxis > 0) {
+                openWorkDetail();
+            } else if (deltaAxis < 0) {
+                backWorkList();
+            }
 
-      return;
-    }
+            return;
+        }
 
-    /* ----------------------------------------
+        /* ----------------------------------------
            MAIN THUMBNAIL
         ---------------------------------------- */
 
-    if (workView !== "list") return;
+        if (workView !== "list") return;
 
-    e.preventDefault();
-    e.stopPropagation();
+        e.preventDefault();
+        e.stopPropagation();
 
-    let delta = deltaAxis;
+        let delta = deltaAxis;
 
-    if (e.deltaMode === 1) {
-      delta *= 16;
-    } else if (e.deltaMode === 2) {
-      delta *= workHeight;
-    }
+        if (e.deltaMode === 1) {
+            delta *= 16;
+        } else if (e.deltaMode === 2) {
+            delta *= workHeight;
+        }
 
-    if (Math.abs(delta) < 0.1) return;
-    if (delta > 0 && workTarget >= workLength - workHeight) {
-      if (newGesture && workIndex === workTotal - 1 && workTarget - workPosition < 12) {
-        openWorkIntro();
-      }
-      return;
-    }
+        if (Math.abs(delta) < 0.1) return;
+        if (delta > 0 && workTarget >= workLength - workHeight) {
+            if (newGesture && workIndex === workTotal - 1 && workTarget - workPosition < 12) {
+                openWorkIntro();
+            }
+            return;
+        }
 
-    if (workWheelTimer === null) {
-      workStart = Math.round(workTarget / workHeight);
-    }
+        if (workWheelTimer === null) {
+            workStart = Math.round(workTarget / workHeight);
+        }
 
-    workDirection = delta > 0 ? 1 : -1;
+        workDirection = delta > 0 ? 1 : -1;
 
-    workWheel += delta;
-    workTarget = Math.max(0, Math.min(workLength - workHeight, workTarget + delta * workSpeed));
+        workWheel += delta;
+        workTarget = Math.max(0, Math.min(workLength - workHeight, workTarget + delta * workSpeed));
 
-    startWork();
+        startWork();
 
-    clearTimeout(workWheelTimer);
+        clearTimeout(workWheelTimer);
 
-    workWheelTimer = setTimeout(snapWork, 150);
-  },
-  {
-    passive: false,
-    capture: true,
-  },
+        workWheelTimer = setTimeout(snapWork, 150);
+    },
+    {
+        passive: false,
+        capture: true,
+    },
 );
 
 /* ========================================
@@ -875,23 +859,23 @@ workPage.addEventListener(
 ======================================== */
 
 workDots.forEach((dot, index) => {
-  dot.addEventListener("click", () => {
-    if (workView !== "list") return;
+    dot.addEventListener("click", () => {
+        if (workView !== "list") return;
 
-    clearTimeout(workWheelTimer);
+        clearTimeout(workWheelTimer);
 
-    workWheelTimer = null;
+        workWheelTimer = null;
 
-    workWheel = 0;
+        workWheel = 0;
 
-    const nextPosition = index * workHeight;
+        const nextPosition = index * workHeight;
 
-    workDirection = nextPosition > workPosition ? 1 : -1;
+        workDirection = nextPosition > workPosition ? 1 : -1;
 
-    workTarget = nextPosition;
+        workTarget = nextPosition;
 
-    startWork();
-  });
+        startWork();
+    });
 });
 
 /* ========================================
@@ -899,13 +883,13 @@ workDots.forEach((dot, index) => {
 ======================================== */
 
 function openWork() {
-  resetWork();
+    resetWork();
 
-  showWorkList();
+    showWorkList();
 
-  workPage.hidden = false;
+    workPage.hidden = false;
 
-  workPage.classList.add("is-open");
+    workPage.classList.add("is-open");
 }
 
 /* ========================================
@@ -913,18 +897,18 @@ function openWork() {
 ======================================== */
 
 function closeWork() {
-  workPage.hidden = true;
+    workPage.hidden = true;
 
-  workPage.classList.remove("is-open");
+    workPage.classList.remove("is-open");
 
-  // 헤더 복원
-  if (siteHeader) {
-    siteHeader.classList.remove("is-work-detail");
-  }
+    // 헤더 복원
+    if (siteHeader) {
+        siteHeader.classList.remove("is-work-detail");
+    }
 
-  resetWork();
+    resetWork();
 
-  showWorkList();
+    showWorkList();
 }
 
 /* ========================================
@@ -932,23 +916,25 @@ function closeWork() {
 ======================================== */
 
 function showWorkList() {
-  slideAnimation?.cancel();
-  slideAnimation = null;
-  workTrack.style.transform = "translate3d(0, 0, 0)";
-  workPanels.forEach((panel, index) => { panel.inert = index !== 0; });
-  workCard.hidden = workIntro.hidden = workDetail.hidden = false;
+    slideAnimation?.cancel();
+    slideAnimation = null;
+    workTrack.style.transform = "translate3d(0, 0, 0)";
+    workPanels.forEach((panel, index) => {
+        panel.inert = index !== 0;
+    });
+    workCard.hidden = workIntro.hidden = workDetail.hidden = false;
 
-  // 헤더 복원
-  if (siteHeader) {
-    siteHeader.classList.remove("is-work-detail");
-  }
+    // 헤더 복원
+    if (siteHeader) {
+        siteHeader.classList.remove("is-work-detail");
+    }
 
-  // 쫄라맨 표시
-  if (workGuide) {
-    workGuide.classList.remove("is-hidden");
-  }
+    // 쫄라맨 표시
+    if (workGuide) {
+        workGuide.classList.remove("is-hidden");
+    }
 
-  workView = "list";
+    workView = "list";
 }
 
 /* ========================================
@@ -974,68 +960,68 @@ const workBackButton = document.querySelector("[data-work-back]");
 /* WORK 메뉴 클릭 */
 
 workOpenButton?.addEventListener("click", (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  // 메인페이지 Lenis 스크롤 정지
-  if (workPage.hidden && typeof lenis !== "undefined") {
-    lenis.stop();
-  }
+    // 메인페이지 Lenis 스크롤 정지
+    if (workPage.hidden && typeof lenis !== "undefined") {
+        lenis.stop();
+    }
 
-  // WORK 페이지 열기
-  openWork();
-  setWorkCategory("instagram");
+    // WORK 페이지 열기
+    openWork();
+    setWorkCategory("instagram");
 
-  // Back 버튼 표시
-  if (workBackButton) {
-    workBackButton.hidden = false;
-  }
+    // Back 버튼 표시
+    if (workBackButton) {
+        workBackButton.hidden = false;
+    }
 
-  document.body.classList.add("is-work-open");
+    document.body.classList.add("is-work-open");
 });
 
 /* 메인페이지 복귀 */
 
 function returnFromWork() {
-  if (workPage.hidden) return;
+    if (workPage.hidden) return;
 
-  // WORK 페이지 닫기
-  closeWork();
+    // WORK 페이지 닫기
+    closeWork();
 
-  // Back 버튼 숨기기
-  if (workBackButton) {
-    workBackButton.hidden = true;
-  }
+    // Back 버튼 숨기기
+    if (workBackButton) {
+        workBackButton.hidden = true;
+    }
 
-  document.body.classList.remove("is-work-open");
+    document.body.classList.remove("is-work-open");
 
-  // 메인페이지 스크롤 재시작
-  if (typeof lenis !== "undefined") {
-    lenis.start();
-  }
+    // 메인페이지 스크롤 재시작
+    if (typeof lenis !== "undefined") {
+        lenis.start();
+    }
 }
 
 /* Back 버튼 클릭 */
 
 workBackButton?.addEventListener("click", (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  returnFromWork();
+    returnFromWork();
 });
 
 /* WORK에서 다른 헤더 페이지로 이동 */
 
 document.addEventListener(
-  "click",
-  (e) => {
-    if (workPage.hidden) return;
+    "click",
+    (e) => {
+        if (workPage.hidden) return;
 
-    if (
-      e.target.closest(
-        "[data-contact-open], [data-note-open], [data-about-open], [data-portfolio-open]",
-      )
-    ) {
-      returnFromWork();
-    }
-  },
-  true,
+        if (
+            e.target.closest(
+                "[data-contact-open], [data-note-open], [data-about-open], [data-portfolio-open]",
+            )
+        ) {
+            returnFromWork();
+        }
+    },
+    true,
 );

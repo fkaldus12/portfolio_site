@@ -347,7 +347,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 name: "Detail Page 01.jpg",
 
-                thumbnail: "img/portfolio/detail/smile_site.jpg",
+                thumbnail: "img/portfolio/detail/smile_site.webp",
 
                 detailTitle: "웃는 남자 이벤트 페이지",
                 detailImages: ["img/portfolio/detail/page_001.jpg"],
@@ -360,7 +360,7 @@ document.addEventListener("DOMContentLoaded", () => {
             {
                 name: "Detail Page 02.jpg",
 
-                thumbnail: "img/portfolio/detail/matin_site.jpg",
+                thumbnail: "img/portfolio/detail/matin_site.webp",
 
                 detailTitle: "MATIN KIM 할인 이벤트 페이지",
                 detailImages: ["img/portfolio/detail/page_002.jpg"],
@@ -1584,10 +1584,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // X 버튼 클릭
-  detailImageViewerClose.addEventListener("click", (event) => {
-    event.stopPropagation();
-    closeDetailImageViewer();
-  });
+    detailImageViewerClose.addEventListener("click", (event) => {
+        event.stopPropagation();
+        closeDetailImageViewer();
+    });
 
     // 이미지 바깥 영역 클릭
     detailImageViewer.addEventListener("click", (event) => {
