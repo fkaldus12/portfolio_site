@@ -30,6 +30,15 @@
     z-index: 900;
 }
 
+.portfolio_page.is-image-viewer-open {
+    z-index: 1100;
+}
+
+html.is-portfolio-image-viewer-open,
+html.is-portfolio-image-viewer-open body {
+    overflow: hidden !important;
+}
+
 .portfolio_page [hidden] {
     display: none !important;
 }
@@ -299,7 +308,7 @@
    SIDEBAR CATEGORY
 ======================================== */
 
-.portfolio_category {
+.portfolio_page .portfolio_category {
     position: relative;
 
     display: flex;
@@ -318,7 +327,7 @@
     background: transparent;
 
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500;
 
     text-align: left;
 
@@ -573,6 +582,10 @@
     margin-left: -12px;
 }
 
+.portfolio_view_button {
+    gap: 17px;
+}
+
 /* 보기 방식 */
 .icon_view {
     width: 22px;
@@ -712,6 +725,14 @@
 
     column-gap: 12px;
     row-gap: 35px;
+}
+
+.portfolio_items.has-single-item {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.portfolio_items.has-single-item > .portfolio_item {
+    justify-self: center;
 }
 
 /* ========================================
@@ -1300,6 +1321,11 @@
     overflow: hidden;
 }
 
+.portfolio_detail_overlay.is-video-playing {
+    background-color: rgb(0 0 0 / 70%);
+    transition: background-color 280ms ease;
+}
+
 /* ========================================
    DETAIL WINDOW
 
@@ -1414,7 +1440,7 @@
 }
 
 .portfolio_page mark {
-    background-color: #fffc9e;
+    background-color: #fefdd9;
     color: #000;
     font-weight: 500;
     padding: 0 2px;
@@ -1477,7 +1503,15 @@
     width: 100%;
     height: 100%;
     max-width: none;
-    background: #000000;
+    background-color: var(--color-bg);
+    background-image:
+        linear-gradient(var(--lightbox-backdrop), var(--lightbox-backdrop)),
+        linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay)),
+        url("../../img/background.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
     object-fit: contain;
 }
 
@@ -1617,6 +1651,130 @@
     background-color: #eeeeee;
 
     overflow: hidden;
+}
+
+.portfolio_detail_visual.is-detail-page::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgb(0 0 0 / 80%);
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+}
+
+.portfolio_detail_zoom_button {
+    display: none;
+}
+
+.portfolio_detail_visual.is-detail-page .portfolio_detail_zoom_button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity 220ms ease;
+    cursor: pointer;
+}
+
+.portfolio_detail_visual.is-detail-page:hover::after {
+    opacity: 1;
+}
+
+.portfolio_detail_visual.is-detail-page:hover .portfolio_detail_zoom_button {
+    opacity: 1;
+}
+
+.portfolio_detail_zoom_button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.portfolio_detail_image_viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none;
+    background-color: var(--color-bg);
+    background-image:
+        linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)),
+        linear-gradient(var(--color-bg-overlay), var(--color-bg-overlay)),
+        url("../../img/background.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    overscroll-behavior: contain;
+}
+
+.portfolio_detail_image_viewer::-webkit-scrollbar,
+.portfolio_detail_image_viewer::-webkit-scrollbar-track,
+.portfolio_detail_image_viewer::-webkit-scrollbar-thumb {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+
+.portfolio_detail_image_viewer_image {
+    display: block;
+    width: min(616px, calc(100% - 32px));
+    height: auto;
+    max-width: 616px;
+    margin: 0 auto;
+    margin-top: 70px;
+    object-fit: initial;
+}
+
+.portfolio_plan_image_stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+    width: min(1000px, calc(100% - 32px));
+  margin: 70px auto 70px;
+}
+
+.portfolio_plan_image_stack img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.portfolio_page .portfolio_detail_image_viewer_close {
+    position: sticky;
+    top: 16px;
+    z-index: 1;
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin: 70px auto 24px;
+    border: 0;
+    background: url("../../img/portfolio/detail/plus.webp") center / contain no-repeat;
+    transform: rotate(45deg);
+    cursor: pointer;
+}
+
+.portfolio_detail_image_viewer.is-scrolled .portfolio_detail_image_viewer_close {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .portfolio_image_count {
@@ -1858,15 +2016,28 @@
 }
 
 .portfolio_detail_info.is-cp-company #portfolioDetailTitle {
-    margin-bottom: 22px;
+    margin-bottom: 13px;
 }
 
 .portfolio_detail_info.is-cp-company .portfolio_detail_divider {
     margin-bottom: 18px;
 }
 
-.portfolio_detail_info.is-cp-company .portfolio_detail_section {
-    margin-bottom: 20px;
+.portfolio_detail_info.is-cp-company .portfolio_detail_section,
+.portfolio_detail_info.is-graphic .portfolio_detail_section,
+.portfolio_detail_info.is-detail-page .portfolio_detail_section {
+    margin-bottom: 25px;
+}
+
+.portfolio_detail_info.is-cp-company .portfolio_detail_section p,
+.portfolio_detail_info.is-graphic .portfolio_detail_section p,
+.portfolio_detail_info.is-detail-page .portfolio_detail_section p {
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.portfolio_detail_info.is-cp-company .portfolio_detail_actions {
+    flex: 0 0 auto;
 }
 
 /* 프로젝트 제목 */
@@ -1915,8 +2086,8 @@
 
     color: #222222;
 
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .portfolio_detail_section p {
@@ -1924,7 +2095,7 @@
 
     color: #555555;
 
-    font-size: 13px;
+    font-size: 15px;
     line-height: 1.6;
 
     white-space: pre-line;
@@ -2035,6 +2206,10 @@
     flex-direction: row;
     justify-content: space-between;
     gap: 16px;
+}
+
+.portfolio_detail_actions.is-graphic.is-first-graphic {
+    justify-content: flex-end;
 }
 
 .portfolio_detail_actions.is-detail-page {
@@ -2398,6 +2573,7 @@
 
     object-fit: contain;
     object-position: center;
+    cursor: zoom-in;
 }
 
 /* 이미지가 없을 때 */
@@ -2423,7 +2599,7 @@
 .portfolio_detail_project_type {
     display: block;
 
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 400;
     letter-spacing: 0px;
     line-height: 1.4;

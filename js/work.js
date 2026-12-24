@@ -411,7 +411,7 @@ function stopWorkSlides() {
 
 }
 
-function slideWork(nextView) {
+function slideWork(nextView, onFinish) {
   const index = { list: 0, intro: 1, detail: 2 };
   const start = index[workView];
   const end = index[nextView];
@@ -438,12 +438,28 @@ function slideWork(nextView) {
       updateWorkDetailProgress(scroller);
       updateWorkGuide(scroller);
     }
+    onFinish?.();
   };
 }
+function shakeWorkIntroTabs() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  workIntro.querySelectorAll(".work_detail_tab").forEach((tab, index) => {
+    window.setTimeout(() => {
+      tab.animate(
+        [0, -1.5, 1.5, -1.2, 1, -0.7, 0.45, -0.2, 0].map((angle) => ({
+          transform: `translateX(${angle * 2}px) rotate(${angle}deg)`,
+        })),
+        { duration: 300, composite: "add", easing: "linear" },
+      );
+    }, index * 80);
+  });
+}
+
 function openWorkIntro() {
   if (workView !== "list") return;
   stopWorkSlides();
-  slideWork("intro");
+  slideWork("intro", shakeWorkIntroTabs);
 }
 
 function backWorkList() {
@@ -451,10 +467,10 @@ function backWorkList() {
   slideWork("list");
 }
 
-function openWorkDetail() {
+function openWorkDetail(category = "instagram") {
   if (workView !== "intro") return;
   slideWork("detail");
-  setWorkCategory("instagram");
+  setWorkCategory(category);
   siteHeader?.classList.add("is-work-detail");
 }
 /* ========================================
@@ -589,7 +605,9 @@ function setWorkCategory(category) {
 
   // 선택된 버튼 변경
   workDetailTabs.forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.workCategory === category);
+    if (tab.closest(".work_detail")) {
+      tab.classList.toggle("active", tab.dataset.workCategory === category);
+    }
   });
 
   // 카테고리 화면 전환
@@ -599,7 +617,6 @@ function setWorkCategory(category) {
     scroller.hidden = !active;
 
     if (active) {
-      // 새 카테고리는 첫 번째 콘텐츠부터
       scroller.scrollLeft = 0;
     }
   });
@@ -616,12 +633,26 @@ function setWorkCategory(category) {
   });
 }
 
+function scrollWorkDetailBy(scroller, delta) {
+  const maxScroll = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+  const nextScroll = scroller.scrollLeft + delta * 1.3;
+
+  scroller.scrollLeft = Math.max(0, Math.min(nextScroll, maxScroll));
+  updateWorkDetailProgress(scroller);
+  updateWorkGuide(scroller);
+}
+
 /* ========================================
    20. CATEGORY BUTTON
 ======================================== */
 
 workDetailTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
+    if (workView === "intro") {
+      openWorkDetail(tab.dataset.workCategory);
+      return;
+    }
+
     setWorkCategory(tab.dataset.workCategory);
   });
 });
@@ -632,13 +663,14 @@ workDetailTabs.forEach((tab) => {
 
 workDetailScrollers.forEach((scroller) => {
   scroller.addEventListener("scroll", () => {
-    if (workView !== "detail") return;
+    if (workView !== "detail" || scroller.hidden) return;
 
     // 세로선과 페이지 숫자 업데이트
     updateWorkDetailProgress(scroller);
 
     // 쫄라맨 표시 여부 업데이트
     updateWorkGuide(scroller);
+
   });
 });
 
@@ -680,14 +712,7 @@ workDetailScrollers.forEach((scroller) => {
       e.preventDefault();
       e.stopPropagation();
 
-      const maxScroll = Math.max(
-        0,
-        scroller.scrollWidth - scroller.clientWidth,
-      );
-
-      const nextScroll = scroller.scrollLeft + delta * 1.3;
-
-      scroller.scrollLeft = Math.max(0, Math.min(nextScroll, maxScroll));
+      scrollWorkDetailBy(scroller, delta);
     },
     { passive: false },
   );
@@ -766,20 +791,7 @@ workPage.addEventListener(
       }
 
       // 가로 스크롤 가능 범위
-      const maxScroll = Math.max(
-        0,
-        activeScroller.scrollWidth - activeScroller.clientWidth,
-      );
-
-      // 이미지와 정보 이동
-      activeScroller.scrollLeft = Math.max(
-        0,
-        Math.min(activeScroller.scrollLeft + delta * 1.3, maxScroll),
-      );
-
-      // 세로선, 숫자, 쫄라맨 갱신
-      updateWorkDetailProgress(activeScroller);
-      updateWorkGuide(activeScroller);
+      scrollWorkDetailBy(activeScroller, delta);
 
       return;
     }

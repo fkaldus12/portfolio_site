@@ -14,10 +14,14 @@ const lenis = new Lenis({
 
 if (document.body.classList.contains("is-loading")) {
     lenis.stop();
-    document.addEventListener("home:ready", () => {
-        lenis.start();
-        lenis.scrollTo(0, { immediate: true, force: true });
-    }, { once: true });
+    document.addEventListener(
+        "home:ready",
+        () => {
+            lenis.start();
+            lenis.scrollTo(0, { immediate: true, force: true });
+        },
+        { once: true },
+    );
 }
 
 function initHome() {
@@ -181,7 +185,7 @@ function initHome() {
             size: [251.24, 188.43],
             frames: [
                 [1542, 650, -103],
-                [2100, 1110, -65],
+                [600, 500, -55],
                 [160, 900, -65],
             ],
         },
@@ -192,7 +196,7 @@ function initHome() {
             visualScale: 0.95,
             frames: [
                 [1567, 691, -73],
-                [-280, 1100, -20],
+                [1345, 650, -20],
                 [173, 930, -25],
             ],
         },
@@ -202,7 +206,7 @@ function initHome() {
             size: [97.59, 246.94],
             frames: [
                 [1514, 592, -163],
-                [2250, 690, -100],
+                [1150, 820, -100],
                 [153, 824, -145],
             ],
         },
@@ -408,7 +412,7 @@ function initHome() {
 
         current = reduceMotion.matches
             ? target
-            : lerp(current, target, 1 - Math.exp(-deltaTime / 85));
+            : lerp(current, target, 1 - Math.exp(-deltaTime / 60));
 
         if (Math.abs(target - current) < 0.001) {
             current = target;

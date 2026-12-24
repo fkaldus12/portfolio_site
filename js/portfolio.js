@@ -68,6 +68,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const detailVisual = page.querySelector(".portfolio_detail_visual");
     const imageCount = detailVisual.querySelector(".portfolio_image_count");
 
+    const detailImageViewer = page.querySelector(".portfolio_detail_image_viewer");
+    const detailImageViewerImage = page.querySelector(".portfolio_detail_image_viewer_image");
+    const planImageStack = page.querySelector(".portfolio_plan_image_stack");
+    const detailImageViewerClose = page.querySelector(".portfolio_detail_image_viewer_close");
+    const detailImageZoomButton = page.querySelector(".portfolio_detail_zoom_button");
+    let detailImageViewerReturnFocus = detailImageZoomButton;
+
     const detailScroll = page.querySelector(".portfolio_detail_scroll");
 
     const detailPlaceholder = page.querySelector(".portfolio_detail_placeholder");
@@ -218,7 +225,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 detailImageFit: "contain",
 
                 /* 프로젝트 소개 */
-                intro: "2인 팀 프로젝트로 진행한 C.P. COMPANY 브랜드 아카이브 웹사이트입니다. 브랜드 분석부터 기획, 디자인, 웹 구현까지 전 제작 과정에 참여했으며, 팀원과의 지속적인 의견 공유를 통해 일관된 디자인 콘셉트와 사용자 경험을 구현했습니다. 특히 기획안 전체를 직접 제작하며 프로젝트의 방향성과 콘텐츠 구성, 디자인 전략을 체계적으로 구체화했습니다.",
+                intro: "**2인 팀 프로젝트로 진행**한 C.P. COMPANY 브랜드 아카이브 웹사이트입니다.<br>**브랜드 분석부터 기획, 디자인, 웹 구현까지 전 제작 과정에 참여**했으며, 팀원과의 지속적인 의견 공유를 통해 일관된 디자인 콘셉트와 사용자 경험을 구현했습니다.<br> 특히 **기획안 전체를 직접 제작**하며 프로젝트의 방향성과 콘텐츠 구성, 디자인 전략을 체계적으로 구체화했습니다.",
 
                 /* 담당 역할 */
                 role: "공동 기획 · 페이지별 디자인 · 웹사이트 제작",
@@ -255,29 +262,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 planTitle: "C.P COMPANY 기획안",
             },
-
-            /* ------------------------------------
-         PERSONAL PORTFOLIO
-
-         상세 팝업 없이 기획안으로 바로 이동
-      ------------------------------------ */
-
-            {
-                name: "기획안",
-                thumbnailName: "기획안.pdf",
-
-                thumbnail: "img/portfolio/webdesign/c_p_tum.png",
-
-                image: "",
-
-                openPlanDirectly: true,
-
-                planImages: makePlanImages("personal-portfolio", 29),
-
-                planTitle: "기획안",
-
-                siteLink: "",
-            },
         ],
 
         /* ========================================
@@ -291,12 +275,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 thumbnail: "img/portfolio/graphic/banner03_mockup_001.jpg",
 
-                detailTitle: "MUSINSA BLACK FRIDAY",
+                detailTitle: "무신'사랑해' 할인 배너",
                 detailImages: [
                     "img/portfolio/graphic/banner03_mockup_001.jpg",
                     "img/portfolio/graphic/banner03_mockup_02.jpg",
                 ],
-                intro: "할인 혜택을 효과적으로 전달하기 위해 영수증을 모티브로 제작한 배너입니다. 실제 결제 내역과 유사한 레이아웃으로 할인 체감도를 높이고, 무신사 행택 문구와 붉은색을 활용해 혜택이 눈에 띄도록 표현했습니다.",
+                intro: "할인 혜택을 효과적으로 전달하기 위해 **영수증을 모티브로 제작한 배너입니다.**<br> 실제 결제 내역과 유사한 레이아웃으로 할인 체감도를 높이고, 무신사 행택 문구와 붉은색을 활용해 혜택이 눈에 띄도록 표현했습니다.",
                 role: "영수증 모티브 · 타이포그래피 · 컬러 대비",
                 period: "개인 프로젝트 · 프로모션 배너 디자인\n제작 기간 : 2일",
                 tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
@@ -308,13 +292,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 thumbnail: "img/portfolio/graphic/banner02_mockup_01.jpg",
 
-                detailTitle: "MUSINSA DAILY SALE",
+                detailTitle: "MUSINSA 특가 이벤트 배너",
                 detailImages: [
                     "img/portfolio/graphic/banner02_mockup_01.jpg",
 
                     "img/portfolio/graphic/banner02_mockup_03.jpg",
                 ],
-                intro: "매일 달라지는 할인 상품을 조금 더 재미있게 보여주고 싶어 뜯어가는 전단지 디자인을 활용했습니다. 요일마다 다른 상품을 배치해 어떤 상품이 할인되는지 한눈에 확인할 수 있도록 제작했습니다.",
+                intro: "매일 달라지는 할인 상품을 조금 더 재미있게 보여주고 싶어 **뜯어가는 전단지 디자인을 활용했습니다.** 요일마다 다른 상품을 배치해 어떤 상품이 할인되는지 한눈에 확인할 수 있도록 제작했습니다.",
                 role: "페이퍼 텍스처 · 직관적인 정보 전달 · 콜라주",
                 period: "개인 프로젝트 · 프로모션 배너 디자인\n제작 기간 : 2일",
                 tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
@@ -331,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     "img/portfolio/graphic/poster_02.jpg",
                     "img/portfolio/graphic/Poster_03.jpg",
                 ],
-                intro: "장바구니를 메인 오브제로 활용해 플리마켓의 분위기를 직관적으로 표현했습니다. 다양한 패션 아이템을 콜라주 형태로 배치하고, 큼지막한 타이포그래피와 선명한 색상 대비를 더해 자유롭고 활기찬 느낌을 담았습니다.",
+                intro: "**장바구니를 메인 오브제로 활용해 플리마켓의 분위기를 직관적으로 표현했습니다.**<br> 다양한 패션 아이템을 콜라주 형태로 배치하고, 큼지막한 타이포그래피와 선명한 색상 대비를 더해 자유롭고 활기찬 느낌을 담았습니다.",
                 role: "오브제 콜라주 · 빅 타이포그래피 · 컬러 대비 · 플리마켓",
                 period: "개인 프로젝트 · 프로모션 포스터 디자인\n제작 기간 : 2일",
                 tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
@@ -343,12 +327,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 thumbnail: "img/portfolio/graphic/banner_mockup_01.jpg",
 
-                detailTitle: "MUSINSA WEEK",
+                detailTitle: "MUSINSA WEEK 행사 배너",
                 detailImages: [
                     "img/portfolio/graphic/banner_mockup_03.jpg",
                     "img/portfolio/graphic/banner_mockup_04.jpg",
                 ],
-                intro: "다양한 패션과 뷰티 상품을 하나의 패키지에 담아 보여주면 재미있겠다는 생각에서 시작한 디자인입니다. 장난감 패키지처럼 상품을 배치하고 강렬한 오렌지 컬러를 사용해 세일 행사의 활기찬 분위기를 표현했습니다.",
+                intro: "다양한 패션과 뷰티 상품을 하나의 패키지에 담아 보여주면 재미있겠다는 생각에서 <br>시작한 디자인입니다. **장난감 패키지처럼 상품을 배치**하고 강렬한 오렌지 컬러를<br> 사용해 세일 행사의 활기찬 분위기를 표현했습니다.",
                 role: "패키지 디자인 · 장난감 · 비비드 컬러 · 트렌디",
                 period: "개인 프로젝트 · 프로모션 배너 디자인\n제작 기간 : 2일",
                 tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
@@ -367,8 +351,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 detailTitle: "웃는 남자 이벤트 페이지",
                 detailImages: ["img/portfolio/detail/page_001.jpg"],
-                intro: "영화 속 사라진 그윈플렌의 포스터를 찾는다는 설정을 활용한 CGV 참여형 이벤트 페이지입니다.\n관객이 영화의 이야기를 따라가듯 이벤트에 참여하고, 자연스럽게 경품과 상영관 정보를 확인할 수 있도록 구성했습니다.",
-                role: "영화의 어둡고 미스터리한 분위기를 전달하기 위해 블랙을 중심으로 찢어진 종이 질감과 붉은색 포인트를 활용했습니다.\n단서를 찾아가는 듯한 시각적 연출과 이미지 배치로 영화의 몰입감을 이벤트 페이지까지 확장했습니다.",
+                intro: "영화 속 사라진 그윈플렌의 포스터를 찾는다는 설정을 활용한 **CGV 참여형 이벤트 페이지입니다.**\n관객이 영화의 이야기를 따라가듯 이벤트에 참여하고, 자연스럽게 경품과 상영관 정보를 확인할 수 있도록 구성했습니다.",
+                role: "영화의 어둡고 미스터리한 분위기를 전달하기 위해 블랙을 중심으로 찢어진 종이 질감과 붉은색 포인트를 활용했습니다.\n**단서를 찾아가는 듯한 시각적 연출과 이미지 배치로 영화의 몰입감을 이벤트 페이지까지 확장했습니다.**",
                 period: "개인 프로젝트 · 상세페이지 디자인\n제작 기간 : 3일",
                 tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
             },
@@ -380,8 +364,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 detailTitle: "MATIN KIM 할인 이벤트 페이지",
                 detailImages: ["img/portfolio/detail/page_002.jpg"],
-                intro: "마뗑킴의 최대 80% 할인 프로모션을 소개하는 온라인 이벤트 페이지입니다.\nMD 추천 상품부터 인기 상품, 구매 금액별 사은품까지 단계적으로 배치해 할인 상품과 구매 혜택을 한눈에 확인할 수 있도록 구성했습니다.",
-                role: "브랜드 특유의 미니멀한 분위기를 유지하기 위해 차콜과 베이지를 기본 색상으로 활용했습니다.\n상품은 그리드 형태로 정돈해 쇼핑의 편의성을 높이고, 구매 이벤트 영역에는 강렬한 레드 컬러를 적용해 주요 혜택을 강조했습니다.",
+                intro: "**마뗑킴의 최대 80% 할인 프로모션을 소개하는 온라인 이벤트 페이지입니다.**\nMD 추천 상품부터 인기 상품, 구매 금액별 사은품까지 단계적으로 배치해 할인 상품과 구매 혜택을 한눈에 확인할 수 있도록 구성했습니다.",
+                role: "**브랜드 특유의 미니멀한 분위기를 유지하기 위해 차콜과 베이지를 기본 색상으로 활용했습니다.**\n상품은 그리드 형태로 정돈해 쇼핑의 편의성을 높이고, 구매 이벤트 영역에는 강렬한 레드 컬러를 적용해 주요 혜택을 강조했습니다.",
                 period: "개인 프로젝트 · 상세페이지 디자인\n제작 기간 : 1일",
                 tools: [{ name: "Photoshop", src: "./img/about/ps.png" }],
             },
@@ -530,9 +514,9 @@ document.addEventListener("DOMContentLoaded", () => {
   ======================================== */
 
     const inactiveIcons = [
-        ".icon_grid",
+        ".icon_view",
 
-        ".icon_sort",
+        ".icon_view_arrow",
 
         ".icon_share",
 
@@ -654,6 +638,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const currentItems = getCurrentItems().filter((item) =>
             [item.name, item.thumbnailName].some((label) => label?.toLowerCase().includes(keyword)),
+        );
+        items.classList.toggle(
+            "has-single-item",
+            currentFolder === "web" && currentItems.length === 1,
         );
 
         currentItems.forEach((item) => {
@@ -939,7 +927,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateDetailImage() {
         if (!currentDetailProject) return;
 
-        const images = currentDetailProject.detailImages || [];
+        const images =
+            currentDetailProject.category === "detail"
+                ? [currentDetailProject.thumbnail].filter(Boolean)
+                : currentDetailProject.detailImages || [];
 
         detailNext.hidden = images.length < 2;
         detailPreviousImage.hidden = images.length < 2;
@@ -966,17 +957,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 포트폴리오 공통 강조: **강조할 문구**를 여러 번 사용할 수 있습니다.
     function renderProjectText(element, text) {
-        const parts = (text ?? "").split(/\*\*([^*]+?)\*\*/g);
-        element.replaceChildren(...parts.map((part, index) => {
-            if (index % 2 === 0) return part;
-            const mark = document.createElement("mark");
-            mark.textContent = part;
-            return mark;
-        }));
+        const fragment = document.createDocumentFragment();
+        const lines = (text ?? "").split(/<br\s*\/?>/i);
+
+        lines.forEach((line, lineIndex) => {
+            if (lineIndex > 0) fragment.appendChild(document.createElement("br"));
+
+            const parts = line.split(/\*\*([^*]+?)\*\*/g);
+            parts.forEach((part, partIndex) => {
+                if (partIndex % 2 === 0) {
+                    fragment.appendChild(document.createTextNode(part));
+                    return;
+                }
+
+                const mark = document.createElement("mark");
+                mark.textContent = part;
+                fragment.appendChild(mark);
+            });
+        });
+
+        element.replaceChildren(fragment);
     }
 
     function openDetail(project) {
         window.clearTimeout(videoTransitionTimer);
+        detailImageViewer.hidden = true;
+        detailImageViewerImage.hidden = false;
+        planImageStack.replaceChildren();
+        planImageStack.hidden = true;
         videoPlayButton.disabled = false;
         videoIntro.classList.remove("is-leaving");
         currentDetailProject = project;
@@ -994,9 +1002,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ? `Detail_0${detailPageIndex}.jpg`
             : isVideoProject
               ? project.videoTitle
-              : project.thumbnailName ?? project.name;
+              : (project.thumbnailName ?? project.name);
         detailFileName.hidden = !detailFileName.textContent;
         detailWindow.classList.toggle("is-video", isVideoProject);
+        detailOverlay.classList.remove("is-video-playing");
         detailContent.hidden = isVideoProject;
         videoIntro.hidden = !isVideoProject;
         videoPlayback.hidden = !isVideoProject;
@@ -1028,7 +1037,10 @@ document.addEventListener("DOMContentLoaded", () => {
         renderProjectText(detailPeriod, project.period);
 
         /* 프로젝트 소개 */
-        renderProjectText(detailDescription, isVideoProject ? "" : project.intro || project.description);
+        renderProjectText(
+            detailDescription,
+            isVideoProject ? "" : project.intro || project.description,
+        );
 
         /* 담당 역할 */
         renderProjectText(detailRole, project.role);
@@ -1055,13 +1067,21 @@ document.addEventListener("DOMContentLoaded", () => {
         const isGraphicProject = project.category === "graphic";
         const isDetailPageProject = project.category === "detail";
         detailInfo.classList.toggle("is-cp-company", project.name === "C.P. COMPANY");
+        detailInfo.classList.toggle("is-graphic", isGraphicProject);
+        detailInfo.classList.toggle("is-detail-page", isDetailPageProject);
         detailActions.classList.toggle("is-graphic", isGraphicProject);
+        detailActions.classList.toggle(
+            "is-first-graphic",
+            project.thumbnailName?.toLowerCase() === "banner01.jpg",
+        );
         detailActions.classList.toggle("is-detail-page", isDetailPageProject);
-        detailVisual.classList.toggle("is-scrollable", isDetailPageProject);
+        detailVisual.classList.remove("is-scrollable");
+        detailVisual.classList.toggle("is-detail-page", isDetailPageProject);
         detailVisual.classList.toggle("is-graphic", isGraphicProject);
         detailVisual.classList.toggle("is-contain", project.detailImageFit === "contain");
         detailSiteLink.hidden = isGraphicProject || isDetailPageProject || isVideoProject;
-        detailPreviousWork.hidden = !isGraphicProject;
+        detailPreviousWork.hidden =
+            !isGraphicProject || project.thumbnailName?.toLowerCase() === "banner01.jpg";
         detailNextWork.hidden = !(isGraphicProject || isDetailPageProject);
         detailPlanButton.hidden =
             isGraphicProject || isDetailPageProject || isVideoProject || detailPlanButton.hidden;
@@ -1084,6 +1104,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeDetail() {
         window.clearTimeout(videoTransitionTimer);
+        detailImageViewer.hidden = true;
+        detailImageViewerImage.removeAttribute("src");
+        detailImageViewerImage.hidden = false;
+        planImageStack.replaceChildren();
+        planImageStack.hidden = true;
+        page.classList.remove("is-image-viewer-open");
+        document.documentElement.classList.remove("is-portfolio-image-viewer-open");
+        detailOverlay.classList.remove("is-video-playing");
         videoPlayButton.disabled = false;
         videoElement.pause();
         detailOverlay.hidden = true;
@@ -1115,8 +1143,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (src) {
             planPreview.src = src;
+            planPreview.alt = "기획안 페이지 크게 보기";
+            planPreview.setAttribute("role", "button");
+            planPreview.setAttribute("tabindex", "0");
         } else {
             planPreview.removeAttribute("src");
+            planPreview.removeAttribute("role");
+            planPreview.removeAttribute("tabindex");
         }
     }
 
@@ -1132,9 +1165,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const images = project.planImages || [];
 
         /* 제목 */
-        planTitle.textContent = project.openPlanDirectly && project.thumbnailName
-            ? project.thumbnailName
-            : project.planTitle || `${project.name} 기획안`;
+        planTitle.textContent =
+            project.openPlanDirectly && project.thumbnailName
+                ? project.thumbnailName
+                : project.planTitle || `${project.name} 기획안`;
 
         /* 사이트 바로가기 */
         setExternalLink(planSiteLink, project.siteLink || project.link || "");
@@ -1210,20 +1244,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!currentDetailProject.planImages?.length) return;
 
-        planReturnToDetail = true;
-
-        /* 기획안 데이터 생성 */
-        renderPlan(currentDetailProject);
-
-        /* 상세 팝업 숨김 */
-        detailOverlay.hidden = true;
-
-        /* 기획안 표시 */
-        planOverlay.hidden = false;
-
-        planClose.focus({
-            preventScroll: true,
-        });
+        const images = currentDetailProject.planImages;
+        planImageStack.replaceChildren(
+            ...images.map((src, index) => {
+                const image = document.createElement("img");
+                image.src = src;
+                image.alt = `C.P. COMPANY 기획안 ${String(index + 1).padStart(2, "0")}`;
+                image.loading = index < 2 ? "eager" : "lazy";
+                return image;
+            }),
+        );
+        detailImageViewerImage.hidden = true;
+        planImageStack.hidden = false;
+        detailImageViewerReturnFocus = detailPlanButton;
+        detailImageViewer.hidden = false;
+        detailImageViewer.scrollTop = 0;
+        detailImageViewer.classList.remove("is-scrolled");
+        page.classList.add("is-image-viewer-open");
+        document.documentElement.classList.add("is-portfolio-image-viewer-open");
+        detailImageViewerClose.focus({ preventScroll: true });
     }
 
     /* ========================================
@@ -1348,6 +1387,8 @@ document.addEventListener("DOMContentLoaded", () => {
         currentView = currentView === "grid" ? "list" : "grid";
 
         items.classList.toggle("is_list", currentView === "list");
+        viewButton.querySelector(".icon_grid img").src =
+            currentView === "list" ? "img/portfolio/icon_list.svg" : "img/portfolio/icon_grid.png";
 
         viewButton.setAttribute("aria-pressed", String(currentView === "list"));
     });
@@ -1458,6 +1499,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (videoPlayButton.disabled) return;
 
         videoPlayButton.disabled = true;
+        detailOverlay.classList.add("is-video-playing");
         videoIntro.classList.add("is-leaving");
         videoElement.onloadedmetadata = null;
         videoElement.currentTime = 0;
@@ -1475,7 +1517,112 @@ document.addEventListener("DOMContentLoaded", () => {
      39. DETAIL CLOSE X
   ======================================== */
 
+    /* ========================================
+   39. DETAIL CLOSE X
+======================================== */
+
     detailClose.addEventListener("click", closeDetail);
+
+    detailImageZoomButton.addEventListener("click", () => {
+        if (currentDetailProject?.category !== "detail") return;
+
+        const image = currentDetailProject.detailImages?.[0];
+        if (!image) return;
+
+        detailImageViewerReturnFocus = detailImageZoomButton;
+        detailImageViewerImage.src = image;
+        detailImageViewerImage.alt = currentDetailProject.detailTitle || currentDetailProject.name;
+        detailImageViewer.hidden = false;
+        detailImageViewer.scrollTop = 0;
+        detailImageViewer.classList.remove("is-scrolled");
+        page.classList.add("is-image-viewer-open");
+        document.documentElement.classList.add("is-portfolio-image-viewer-open");
+        detailImageViewerClose.focus({ preventScroll: true });
+    });
+    function closeDetailImageViewer() {
+        // 이미지 확대 창만 닫기
+        detailImageViewer.hidden = true;
+
+        // 이미지 초기화
+        detailImageViewerImage.removeAttribute("src");
+        detailImageViewerImage.hidden = false;
+        planImageStack.replaceChildren();
+        planImageStack.hidden = true;
+
+        // 확대 창 활성화 상태 해제
+        page.classList.remove("is-image-viewer-open");
+
+        document.documentElement.classList.remove("is-portfolio-image-viewer-open");
+
+        // 기존 상세페이지의 확대 버튼으로 포커스 복귀
+        detailImageViewerReturnFocus?.focus({
+            preventScroll: true,
+        });
+    }
+
+    function openPlanImageViewer() {
+        const src = planPreview.getAttribute("src");
+        if (!src || planPreview.hidden) return;
+
+        detailImageViewerReturnFocus = planPreview;
+        detailImageViewerImage.src = src;
+        detailImageViewerImage.alt = planPreview.alt || "기획안 이미지";
+        detailImageViewer.hidden = false;
+        detailImageViewer.scrollTop = 0;
+        detailImageViewer.classList.remove("is-scrolled");
+        page.classList.add("is-image-viewer-open");
+        document.documentElement.classList.add("is-portfolio-image-viewer-open");
+        detailImageViewerClose.focus({ preventScroll: true });
+    }
+
+    planPreview.addEventListener("click", openPlanImageViewer);
+    planPreview.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openPlanImageViewer();
+        }
+    });
+
+    // X 버튼 클릭
+  detailImageViewerClose.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closeDetailImageViewer();
+  });
+
+    // 이미지 바깥 영역 클릭
+    detailImageViewer.addEventListener("click", (event) => {
+        if (event.target !== detailImageViewer) {
+            return;
+        }
+
+        event.stopPropagation();
+
+        closeDetailImageViewer();
+    });
+    detailImageViewer.addEventListener("scroll", () => {
+        detailImageViewer.classList.toggle("is-scrolled", detailImageViewer.scrollTop > 0);
+    });
+    detailImageViewer.addEventListener(
+        "wheel",
+        (event) => {
+            event.preventDefault();
+            detailImageViewer.scrollTop += event.deltaY;
+        },
+        { passive: false },
+    );
+
+    detailOverlay.addEventListener("click", (event) => {
+        // 상세 팝업 내부 클릭은 무시
+        if (detailWindow.contains(event.target)) {
+            return;
+        }
+
+        // 상위 클릭 이벤트로 전달 방지
+        event.stopPropagation();
+
+        // 상세 팝업만 닫기
+        closeDetail();
+    });
 
     /* ========================================
      40. PLAN CLOSE X
@@ -1505,6 +1652,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || page.hidden) return;
+        if (!detailImageViewer.hidden) {
+            closeDetailImageViewer();
+            return;
+        }
         if (!planOverlay.hidden || !detailOverlay.hidden || !searchArea.hidden)
             event.preventDefault();
 
@@ -1544,6 +1695,7 @@ document.addEventListener("DOMContentLoaded", () => {
         currentDetailProject = null;
         currentView = "grid";
         items.classList.remove("is_list");
+        viewButton.querySelector(".icon_grid img").src = "img/portfolio/icon_grid.png";
         viewButton.setAttribute("aria-pressed", "false");
         goToFolder("desktop");
     });

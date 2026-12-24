@@ -90,12 +90,17 @@
     pointer-events: none;
 }
 
-.work_all { transform: rotate(-3deg); }
-.work_star { transform: rotate(-12deg); }
+.work_all {
+    transform: rotate(-3deg);
+}
+.work_star {
+    transform: rotate(-12deg);
+}
 
 .work_hint {
     width: auto;
-    height: 34px;
+    height: 66px;
+    margin-bottom: 10px;
 }
 /* ========================================
    썸네일 박스
@@ -392,7 +397,7 @@
 .work_intro {
     position: absolute;
 
-    top: 302px;
+    top: 195px;
     left: 50%;
 
     width: 1000px;
@@ -486,7 +491,7 @@
 
     font-size: 18px;
     font-weight: 400;
-    line-height: 27px;
+    line-height: 23px;
 
     color: var(--color-text);
 
@@ -495,6 +500,22 @@
 
 .work_intro_text p {
     margin: 0;
+}
+
+.work_intro_tabs {
+    width: max-content;
+    justify-content: center;
+    margin: 75px auto 0;
+}
+
+.work_intro_tabs.work_detail_tabs {
+    gap: 12px;
+    background: transparent;
+    border-radius: 0;
+}
+
+.work_intro_tabs .work_detail_tab {
+    background-color: #eee8d5;
 }
 
 .work_detail {
@@ -572,7 +593,9 @@
     position: absolute;
 
     top: 23.5px;
-    right: 45px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
 
     display: flex;
     align-items: center;
