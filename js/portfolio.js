@@ -273,12 +273,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 name: "MUSINSA BLACK FRIDAY",
                 thumbnailName: "Banner02.jpg",
 
-                thumbnail: "img/portfolio/graphic/banner03_mockup_001.jpg",
+                thumbnail: "img/portfolio/graphic/banner03_mockup_001.webp",
 
                 detailTitle: "무신'사랑해' 할인 배너",
                 detailImages: [
-                    "img/portfolio/graphic/banner03_mockup_001.jpg",
-                    "img/portfolio/graphic/banner03_mockup_02.jpg",
+                    "img/portfolio/graphic/banner03_mockup_001.webp",
+                    "img/portfolio/graphic/banner03_mockup_02.webp",
                 ],
                 intro: "할인 혜택을 효과적으로 전달하기 위해 **영수증을 모티브로 제작한 배너입니다.**<br> 실제 결제 내역과 유사한 레이아웃으로 할인 체감도를 높이고, 무신사 행택 문구와 붉은색을 활용해 혜택이 눈에 띄도록 표현했습니다.",
                 role: "영수증 모티브 · 타이포그래피 · 컬러 대비",
@@ -290,13 +290,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 name: "MUSINSA DAILY SALE",
                 thumbnailName: "Banner03.jpg",
 
-                thumbnail: "img/portfolio/graphic/banner02_mockup_01.jpg",
+                thumbnail: "img/portfolio/graphic/banner02_mockup_01.webp",
 
                 detailTitle: "MUSINSA 특가 이벤트 배너",
                 detailImages: [
-                    "img/portfolio/graphic/banner02_mockup_01.jpg",
+                    "img/portfolio/graphic/banner02_mockup_01.webp",
 
-                    "img/portfolio/graphic/banner02_mockup_03.jpg",
+                    "img/portfolio/graphic/banner02_mockup_03.webp",
                 ],
                 intro: "매일 달라지는 할인 상품을 조금 더 재미있게 보여주고 싶어 **뜯어가는 전단지 디자인을 활용했습니다.** 요일마다 다른 상품을 배치해 어떤 상품이 할인되는지 한눈에 확인할 수 있도록 제작했습니다.",
                 role: "페이퍼 텍스처 · 직관적인 정보 전달 · 콜라주",
@@ -308,12 +308,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 name: "MUSINSA DAILY SALE POSTER",
                 thumbnailName: "Poster.jpg",
 
-                thumbnail: "img/portfolio/graphic/poster_02.jpg",
+                thumbnail: "img/portfolio/graphic/poster_02.webp",
 
                 detailTitle: "플리마켓 포스터",
                 detailImages: [
-                    "img/portfolio/graphic/poster_02.jpg",
-                    "img/portfolio/graphic/Poster_03.jpg",
+                    "img/portfolio/graphic/poster_02.webp",
+                    "img/portfolio/graphic/Poster_03.webp",
                 ],
                 intro: "**장바구니를 메인 오브제로 활용해 플리마켓의 분위기를 직관적으로 표현했습니다.**<br> 다양한 패션 아이템을 콜라주 형태로 배치하고, 큼지막한 타이포그래피와 선명한 색상 대비를 더해 자유롭고 활기찬 느낌을 담았습니다.",
                 role: "오브제 콜라주 · 빅 타이포그래피 · 컬러 대비 · 플리마켓",
@@ -325,12 +325,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 name: "MUSINSA WEEK",
                 thumbnailName: "Banner01.jpg",
 
-                thumbnail: "img/portfolio/graphic/banner_mockup_01.jpg",
+                thumbnail: "img/portfolio/graphic/banner_mockup_01.webp",
 
                 detailTitle: "MUSINSA WEEK 행사 배너",
                 detailImages: [
-                    "img/portfolio/graphic/banner_mockup_03.jpg",
-                    "img/portfolio/graphic/banner_mockup_04.jpg",
+                    "img/portfolio/graphic/banner_mockup_03.webp",
+                    "img/portfolio/graphic/banner_mockup_04.webp",
                 ],
                 intro: "다양한 패션과 뷰티 상품을 하나의 패키지에 담아 보여주면 재미있겠다는 생각에서 <br>시작한 디자인입니다. **장난감 패키지처럼 상품을 배치**하고 강렬한 오렌지 컬러를<br> 사용해 세일 행사의 활기찬 분위기를 표현했습니다.",
                 role: "패키지 디자인 · 장난감 · 비비드 컬러 · 트렌디",

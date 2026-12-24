@@ -2193,15 +2193,6 @@ html.is-portfolio-image-viewer-open body {
         transform 260ms ease;
 }
 
-.portfolio_page .portfolio_detail_plan_button {
-    background: transparent;
-}
-
-.portfolio_page .portfolio_detail_plan_button:hover {
-    background: transparent;
-    color: #777777;
-}
-
 .portfolio_detail_actions.is-graphic {
     flex-direction: row;
     justify-content: space-between;
