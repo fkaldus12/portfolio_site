@@ -72,6 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const detailImageViewerImage = page.querySelector(".portfolio_detail_image_viewer_image");
     const planImageStack = page.querySelector(".portfolio_plan_image_stack");
     const detailImageViewerClose = page.querySelector(".portfolio_detail_image_viewer_close");
+    const detailImageViewerTop = page.querySelector(".portfolio_detail_image_viewer_top");
     const detailImageZoomButton = page.querySelector(".portfolio_detail_zoom_button");
     let detailImageViewerReturnFocus = detailImageZoomButton;
 
@@ -1259,6 +1260,7 @@ document.addEventListener("DOMContentLoaded", () => {
         detailImageViewerReturnFocus = detailPlanButton;
         detailImageViewer.hidden = false;
         detailImageViewer.scrollTop = 0;
+        detailImageViewerTop.hidden = false;
         detailImageViewer.classList.remove("is-scrolled");
         page.classList.add("is-image-viewer-open");
         document.documentElement.classList.add("is-portfolio-image-viewer-open");
@@ -1354,7 +1356,7 @@ document.addEventListener("DOMContentLoaded", () => {
     page.addEventListener("click", (event) => {
         if (
             event.target.closest(
-                ".portfolio_finder, .portfolio_detail_window, .portfolio_plan_window",
+                ".portfolio_finder, .portfolio_detail_window, .portfolio_plan_window, .portfolio_detail_image_viewer",
             )
         )
             return;
@@ -1534,6 +1536,7 @@ document.addEventListener("DOMContentLoaded", () => {
         detailImageViewerImage.alt = currentDetailProject.detailTitle || currentDetailProject.name;
         detailImageViewer.hidden = false;
         detailImageViewer.scrollTop = 0;
+        detailImageViewerTop.hidden = false;
         detailImageViewer.classList.remove("is-scrolled");
         page.classList.add("is-image-viewer-open");
         document.documentElement.classList.add("is-portfolio-image-viewer-open");
@@ -1569,6 +1572,7 @@ document.addEventListener("DOMContentLoaded", () => {
         detailImageViewerImage.alt = planPreview.alt || "기획안 이미지";
         detailImageViewer.hidden = false;
         detailImageViewer.scrollTop = 0;
+        detailImageViewerTop.hidden = true;
         detailImageViewer.classList.remove("is-scrolled");
         page.classList.add("is-image-viewer-open");
         document.documentElement.classList.add("is-portfolio-image-viewer-open");
@@ -1576,6 +1580,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     planPreview.addEventListener("click", openPlanImageViewer);
+
+    detailImageViewerTop.addEventListener("click", () => {
+        detailImageViewerClose.focus({ preventScroll: true });
+        detailImageViewer.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        });
+    });
     planPreview.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
